@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shinobi-rx/contracts/mission.schema.json",
+  "title": "Shinobi Rx mission",
+  "type": "object",
+  "required": ["id", "title", "levelId", "objectives"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
+    "title": { "type": "string", "maxLength": 120 },
+    "levelId": { "type": "string", "maxLength": 120 },
+    "allowedCast": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$" }
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "target"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["gather", "infiltrate", "rescue", "deliver", "synthesize", "eliminate"] },
+          "target": { "type": "string" },
+          "count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "rewards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["itemId", "count"],
+        "properties": {
+          "itemId": { "type": "string" },
+          "count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

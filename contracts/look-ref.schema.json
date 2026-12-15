@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shinobi-rx/contracts/look-ref.schema.json",
+  "title": "Look composition reference for generators",
+  "type": "object",
+  "required": ["artStyleId", "outfitIds"],
+  "additionalProperties": false,
+  "properties": {
+    "artStyleId": { "type": "string", "pattern": "^look\\.[a-z0-9.-]+$" },
+    "outfitIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^look\\.[a-z0-9.-]+$" }
+    },
+    "excludeIdentity": {
+      "type": "boolean",
+      "description": "When true, prompts must not copy a named face from character plates",
+      "default": true
+    },
+    "notes": { "type": "string", "maxLength": 2000 }
+  }
+}

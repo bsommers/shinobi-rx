@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+out/
+dist/
+build/
+.godot/
+*.log
+.env
+.env.*
+.DS_Store

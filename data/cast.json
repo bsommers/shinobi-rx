@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "members": [
+    {
+      "id": "ned",
+      "libraryAssetId": "shinobi.ned.reference",
+      "role": "guild-master",
+      "lookIds": ["look.mams-club-cyber-shinobi-uniform", "look.inked-feudal-character-art"],
+      "playable": true
+    },
+    {
+      "id": "neo",
+      "libraryAssetId": "shinobi.neo.reference",
+      "role": "infiltrator",
+      "lookIds": ["look.mams-club-cyber-shinobi-uniform"],
+      "playable": true
+    },
+    {
+      "id": "kiko",
+      "libraryAssetId": "shinobi.kiko.reference",
+      "role": "demolitions-flora",
+      "lookIds": ["look.inked-feudal-character-art"],
+      "playable": true
+    },
+    {
+      "id": "benkai",
+      "libraryAssetId": "shinobi.benkai.reference",
+      "role": "vanguard",
+      "lookIds": ["look.inked-feudal-character-art"],
+      "playable": true
+    },
+    {
+      "id": "orochi",
+      "libraryAssetId": "shinobi.orochi.reference",
+      "role": "antagonist",
+      "lookIds": ["look.shogun-samurai-armor", "look.inked-feudal-character-art"],
+      "playable": false
+    }
+  ]
+}

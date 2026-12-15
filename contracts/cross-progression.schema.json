@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shinobi-rx/contracts/cross-progression.schema.json",
+  "title": "Unlock payload from Pallet Runner into Shinobi Rx",
+  "type": "object",
+  "required": ["sourceGame", "key", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "sourceGame": { "const": "pallet-runner" },
+    "key": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$" },
+    "kind": { "enum": ["potion", "weapon-skin", "inventory-slot", "cosmetic"] },
+    "payload": { "type": "object" },
+    "earnedAt": { "type": "string", "maxLength": 40 }
+  }
+}

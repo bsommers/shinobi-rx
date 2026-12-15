@@ -1,0 +1,104 @@
+# Implementation Plan: Mam's Club — Shinobi Rx (MVP slice)
+
+## 1. Goal
+
+Deliver a **playable 3D third-person vertical slice** of Shinobi Rx: Club hub, one castle/bamboo infiltration level, stealth + synthesis + delivery loop, using shared `shinobi-rx-assets` characters and `look` packs. A zero-context agent can execute `tasks.md` without re-deriving intent.
+
+## 2. Motivation (Measured)
+
+- Observed: Gemini export is a single HTML blob; two games and reusable looks were tangled — agents would re-prompt characters each session.
+- Expected: contract-first dirs + asset library cut rework; library validate already green (`8 assets` indexed).
+
+## 3. Architecture Changes
+
+```
+Current:  spec/source HTML dump
+Proposed: shinobi-rx/ (this plan)
+            → Godot or factory 3D action scaffold (TBD in research.md)
+            → assets.lock.json ← [shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets) (character + look)
+            → data/levels, data/recipes, data/cast
+Pallet Runner remains a sibling dir; shared only via shinobi-rx-assets + cross-progression contract.
+```
+
+## 4. Contracts & Schemas
+
+See `contracts/` — authoritative seams:
+
+| Contract | Path | Consumer |
+|---|---|---|
+| Cast roster | `contracts/cast.schema.json` | character select, HUD, co-op slots |
+| Look apply | `contracts/look-ref.schema.json` | generators / Meshy prompts / art pipelines |
+| Level mission | `contracts/mission.schema.json` | level loader, botplay |
+| Synthesis recipe | `contracts/recipe.schema.json` | hub crafting |
+| Cross-game unlock | `contracts/cross-progression.schema.json` | Pallet Runner → Shinobi inventory |
+
+Surfaces (uniform): in-game HUD, pause/codex, headless botplay CLI, future MCP `mission.validate` (optional later).
+
+## 5. Global Constraints
+
+- Reuse [game-factory](https://github.com/bsommers/game-factory) library format; do not invent a parallel asset JSON
+- Characters and outfits come from [shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets) (`type: character|look`); no duplicate bible copies in `game/`
+- License metadata remains `needs-review` until cleared; public repos are for development sharing
+- Prefer factory genres/skills (`gameplay-3d-core`, `godot-runtime`, `find-reuse-assets`, `look-assets`) over bespoke engines
+- Deterministic botplay seed for CI screenshots
+- Sibling tooling: [game-factory](https://github.com/bsommers/game-factory) (`capturing-reusable-tooling`)
+
+## 6. Pre-Build Exhaustive Test Matrix
+
+| ID | Dimension | Scenario | Expected | Tier | Target |
+|---|---|---|---|---|---|
+| TC-01 | Happy | Load cast JSON with 4 heroes + Orochi ref | All ids resolve to library assets | unit | `tests/unit/test_cast.py` or `.gd` |
+| TC-02 | Happy | Mission Sagano harvest completes under bot | `status=cleared`, Night-Lotus count ≥ goal | system | `tests/system/test_mission_sagano.*` |
+| TC-03 | Boundary | Empty recipe ingredients | Typed validation error; no craft | unit | `tests/unit/test_recipe.*` |
+| TC-04 | Negative | Mission references unknown character id | Fail validate; do not start | unit | `tests/unit/test_mission.*` |
+| TC-05 | Idempotency | Replay same seed botplay twice | Byte-identical summary JSON | integration | `tests/integration/test_botplay_seed.*` |
+| TC-06 | Fault | Missing library asset on install | `library.verify` fails; game refuses start | integration | `tests/integration/test_assets_lock.*` |
+| TC-07 | Security | Path traversal in mission asset path | Rejected by safe path rules | security | `tests/security/test_paths.*` |
+
+## 7. Tasks
+
+### Task 1: Scaffold runtime + wire library
+**Files:** `game/` (scaffold), `assets.lock.json`, `README.md`
+**Produces:** Runnable project that installs `shinobi.*.reference` + looks
+- [ ] Write failing TC-06
+- [ ] Scaffold via game-factory (Godot action3d or agreed web 3D) per `research.md`
+- [ ] `library.install` from [shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets)
+- [ ] Verify: `library.verify` + project smoke
+
+### Task 2: Cast + look contracts
+**Files:** `data/cast.json`, `contracts/*`, tests
+**Produces:** Validated cast roster consuming library ids
+- [ ] Failing TC-01, TC-04
+- [ ] Implement loaders
+- [ ] Verify unit suite green
+
+### Task 3: Hub synthesis + one mission
+**Files:** `data/recipes/*`, `data/missions/sagano.json`, level scene
+**Produces:** Scout→synthesize→infiltrate→deliver loop for Sagano
+- [ ] Failing TC-02, TC-03, TC-05
+- [ ] Implement minimal loop
+- [ ] Verify system/integration
+
+### Task 4: Slice polish gate
+**Files:** docs screenshots, `scripts/verify.sh`
+**Produces:** Verify script covering matrix tiers present
+- [ ] Wire TC-07
+- [ ] `scripts/verify.sh` exit 0
+
+## 8. Threat & Failure Model
+
+| Threat | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Asset license unclear | High | Med | Private license + needs-review gate |
+| Scope explosion to full campaign | High | High | MVP = hub + one mission only |
+| Engine choice thrash | Med | High | Lock in `research.md` before Task 1 code |
+| Cast drift vs Pallet Runner | Med | Med | Single shinobi-rx-assets source of truth |
+
+## 9. Verification Plan
+
+```bash
+cd ../shinobi-rx-assets  # or: git clone https://github.com/bsommers/shinobi-rx-assets && node tools/library/validate-cli.mjs validate .
+cd ../shinobi-rx && scripts/verify.sh   # once scaffolded
+```
+
+Expected (post-scaffold): library OK; unit/integration/system counts match matrix rows present.
