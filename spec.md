@@ -12,7 +12,7 @@ The Gemini pitch locks a shared Mam's Club cast and Japanese-environment fantasy
 
 - Full open-world scale; shipping MVP is hub + 1–2 levels
 - Pallet Runner implementation (see `../pallet-runner/`)
-- Public asset relicensing (library stays `LicenseRef-Owner-Private` until review)
+- Changing license away from Apache-2.0 without updating `shinobi-rx-assets`
 
 ## Sources
 

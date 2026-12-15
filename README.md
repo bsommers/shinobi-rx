@@ -15,3 +15,5 @@
 
 Shared cast & looks: [bsommers/shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets).  
 Companion arcade: [bsommers/pallet-runner](https://github.com/bsommers/pallet-runner).
+
+License: [Apache-2.0](LICENSE).

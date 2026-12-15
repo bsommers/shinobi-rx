@@ -38,7 +38,7 @@ Surfaces (uniform): in-game HUD, pause/codex, headless botplay CLI, future MCP `
 
 - Reuse [game-factory](https://github.com/bsommers/game-factory) library format; do not invent a parallel asset JSON
 - Characters and outfits come from [shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets) (`type: character|look`); no duplicate bible copies in `game/`
-- License metadata remains `needs-review` until cleared; public repos are for development sharing
+- Shared library + games licensed Apache-2.0 for now (`shinobi-rx-assets` `licenseInfo.status: self-owned`)
 - Prefer factory genres/skills (`gameplay-3d-core`, `godot-runtime`, `find-reuse-assets`, `look-assets`) over bespoke engines
 - Deterministic botplay seed for CI screenshots
 - Sibling tooling: [game-factory](https://github.com/bsommers/game-factory) (`capturing-reusable-tooling`)
@@ -89,7 +89,7 @@ Surfaces (uniform): in-game HUD, pause/codex, headless botplay CLI, future MCP `
 
 | Threat | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Asset license unclear | High | Med | Private license + needs-review gate |
+| Asset license drift | Med | Low | Apache-2.0 + public license audit gate |
 | Scope explosion to full campaign | High | High | MVP = hub + one mission only |
 | Engine choice thrash | Med | High | Lock in `research.md` before Task 1 code |
 | Cast drift vs Pallet Runner | Med | Med | Single shinobi-rx-assets source of truth |
