@@ -1,0 +1,15 @@
+{
+  "id": "orochi",
+  "name": "Shogun Orochi",
+  "title": "Shogun of the Shadow Plague",
+  "role": "antagonist",
+  "games": [
+    "shinobi-rx",
+    "pallet-runner"
+  ],
+  "appearance": {
+    "form": "anthropomorphic heavy-set orange tabby cat, green-amber eyes, bobbed striped tail",
+    "outfit": "black/crimson lacquered ō-yoroi, horned kabuto with orochi crescent, purple-gold jinbaori, daisho"
+  },
+  "notes": "Source cat reference plates image-4..7 were referenced in the Gemini export but are missing from the on-disk image folder."
+}

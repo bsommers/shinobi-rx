@@ -1,0 +1,26 @@
+{
+  "id": "ned",
+  "name": "Ned",
+  "title": "The Master Healer",
+  "role": "guild-master",
+  "games": [
+    "shinobi-rx",
+    "pallet-runner"
+  ],
+  "badge": [
+    "MAM'S CLUB",
+    "NED",
+    "NINJA LEADER"
+  ],
+  "appearance": {
+    "face": "shoulder-length light-brown hair, full beard, no glasses, master ear communicator",
+    "outfit": "royal navy/midnight master shinobi robes, gold-trimmed armor, cybernetic left arm, sweeping midnight cape with ornate clasps",
+    "weapons": [
+      "ornate cyber-ninjatō"
+    ]
+  },
+  "playstyle": {
+    "shinobiRx": "tactical support, antidote smoke, cyber-HUD analysis, tranquilizer ninjatō",
+    "palletRunner": "antidote spray power-up clears toxins on a tier"
+  }
+}

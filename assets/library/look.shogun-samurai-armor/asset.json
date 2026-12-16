@@ -1,0 +1,83 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "look.shogun-samurai-armor",
+  "type": "look",
+  "name": "Shogun Samurai Armor",
+  "description": "Layered black/crimson lacquered ō-yoroi, horned kabuto, gold trim, purple-gold jinbaori — outfit only, no character identity.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Non",
+  "tags": [
+    "look:armor",
+    "look:shogun",
+    "universe:mams-club",
+    "period:feudal-japan"
+  ],
+  "palette": [
+    "#262428",
+    "#9E2A2B",
+    "#4B3468",
+    "#D5A951"
+  ],
+  "format": "png",
+  "preview": "preview.png",
+  "look": {
+    "kind": "armor",
+    "guidelines": "Capture layered black and crimson lacquered samurai armor (o-yoroi), horned kabuto helmet, gold trim, and purple-and-gold brocade jinbaori surcoat without copying any character.",
+    "palette": [
+      "#262428",
+      "#9E2A2B",
+      "#4B3468",
+      "#D5A951"
+    ],
+    "combineWith": [
+      "look.inked-feudal-character-art"
+    ],
+    "slots": [
+      "helmet",
+      "sode",
+      "do",
+      "kusazuri",
+      "suneate",
+      "jinbaori",
+      "obi",
+      "daisho"
+    ]
+  },
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Gemini chat export 2026-12-14",
+    "generator": "gemini",
+    "note": "Reusable look; not a character identity."
+  },
+  "licenseInfo": {
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "redistribute": true,
+    "commercialUse": true,
+    "attribution": {
+      "required": true,
+      "text": "Copyright Non. Licensed under the Apache License, Version 2.0.",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "evidence": [
+      "Owner declared Apache-2.0 for development release 2026-12-14"
+    ],
+    "verifiedBy": "Non",
+    "verifiedAt": "2026-12-15"
+  },
+  "files": [
+    {
+      "path": "look.json",
+      "sha256": "d344005d932135babebfedb7d85e7ff3d03e2acad75444e2c0a06288eb437cbe",
+      "bytes": 522
+    },
+    {
+      "path": "preview.png",
+      "sha256": "c819485d5a4ebbec665d022d2fced4f5cb010d8d63b2e442193b1372d48f25da",
+      "bytes": 475078
+    }
+  ],
+  "hash": "107f6ee43b93586345394f8094d078c39c9e1da4b41cfa2f846b570e6031e826",
+  "contentId": "107f6ee43b93586345394f8094d078c39c9e1da4b41cfa2f846b570e6031e826"
+}

@@ -57,13 +57,13 @@ Surfaces (uniform): in-game HUD, pause/codex, headless botplay CLI, future MCP `
 
 ## 7. Tasks
 
-### Task 1: Scaffold runtime + wire library
+### Task 1: Scaffold runtime + wire library — DONE
 **Files:** `game/` (scaffold), `assets.lock.json`, `README.md`
 **Produces:** Runnable project that installs `shinobi.*.reference` + looks
-- [ ] Write failing TC-06
-- [ ] Scaffold via game-factory (Godot action3d or agreed web 3D) per `research.md`
-- [ ] `library.install` from [shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets)
-- [ ] Verify: `library.verify` + project smoke
+- [x] Write failing-then-passing TC-06 (`test/integration/assets-lock.test.mjs`; Godot `AssetGate` + `game/tests/test_asset_gate.gd`)
+- [x] Scaffold via game-factory `--genre mystery-action-3d` (Godot 4.7 under `game/`) per locked `research.md`
+- [x] `library.install --all` from sibling `../assets-library` (8 assets → `assets/library/` + `assets.lock.json`)
+- [x] Verify: `scripts/verify.sh` → library.verify + TC-06 + `tools/run_tests.sh` (25 passed)
 
 ### Task 2: Cast + look contracts
 **Files:** `data/cast.json`, `contracts/*`, tests

@@ -1,0 +1,26 @@
+{
+  "id": "benkai",
+  "name": "Benkai",
+  "title": "The Heavy Courier",
+  "role": "vanguard",
+  "games": [
+    "shinobi-rx",
+    "pallet-runner"
+  ],
+  "badge": [
+    "MAM'S CLUB",
+    "BENKAI",
+    "VANGUARD"
+  ],
+  "appearance": {
+    "face": "late 40s–50s, grizzled dark beard with grey, topknot, battle scars",
+    "outfit": "heavy navy padded armor with iron/lacquer plates, huge courier pack frame with lockboxes, war-tabi",
+    "weapons": [
+      "giant kanabō / medicine pestle"
+    ]
+  },
+  "playstyle": {
+    "shinobiRx": "high health, shields, crowd clear, haul crates",
+    "palletRunner": "heavy/bruiser; slow climb, smashes small barrels on contact"
+  }
+}

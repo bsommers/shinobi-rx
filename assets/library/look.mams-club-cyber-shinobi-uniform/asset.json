@@ -1,0 +1,84 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "look.mams-club-cyber-shinobi-uniform",
+  "type": "look",
+  "name": "Mam's Club Cyber-Shinobi Uniform",
+  "description": "Royal blue Mam's Club pharmacy vest + badge over navy shinobi gi, carbon tactical plating, cyber arm, serum belt, tabi; includes master cape variant notes.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Non",
+  "tags": [
+    "look:uniform",
+    "look:clothing",
+    "clan:mams-club",
+    "universe:mams-club"
+  ],
+  "palette": [
+    "#1E4D8C",
+    "#1A2230",
+    "#2C2F36",
+    "#D4AF37"
+  ],
+  "format": "png",
+  "preview": "preview.png",
+  "look": {
+    "kind": "uniform",
+    "guidelines": "Royal blue zippered Mam's Club pharmacy vest and name badge layered over a dark navy shinobi gi, carbon-black tactical armor plating, cybernetic arm detailing, serum vial belt, and tabi boots. Master-rank variant adds a long midnight cape with ornate clasps. Do not bake a specific face into this look.",
+    "palette": [
+      "#1E4D8C",
+      "#1A2230",
+      "#2C2F36",
+      "#D4AF37"
+    ],
+    "combineWith": [
+      "look.inked-feudal-character-art"
+    ],
+    "slots": [
+      "vest",
+      "badge",
+      "gi",
+      "pauldrons",
+      "cyber-arm",
+      "belt",
+      "tabi",
+      "cape-optional",
+      "ninjato"
+    ]
+  },
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Gemini chat export 2026-12-14",
+    "generator": "gemini",
+    "note": "Reusable look; not a character identity."
+  },
+  "licenseInfo": {
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "redistribute": true,
+    "commercialUse": true,
+    "attribution": {
+      "required": true,
+      "text": "Copyright Non. Licensed under the Apache License, Version 2.0.",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "evidence": [
+      "Owner declared Apache-2.0 for development release 2026-12-14"
+    ],
+    "verifiedBy": "Non",
+    "verifiedAt": "2026-12-15"
+  },
+  "files": [
+    {
+      "path": "look.json",
+      "sha256": "05fe3f77fae27fc73d8ac46c3d173cb262f0c79097d0603a9fd9eff0700a093c",
+      "bytes": 681
+    },
+    {
+      "path": "preview.png",
+      "sha256": "15b0c507d05d5c2f1c64813058a17c04198985479350f117e76e2cd86475e4e6",
+      "bytes": 259100
+    }
+  ],
+  "hash": "b955b5eaf7afef1293ecd4daa9f1ad73d1f902228ca9caebc89f2da907eff42f",
+  "contentId": "b955b5eaf7afef1293ecd4daa9f1ad73d1f902228ca9caebc89f2da907eff42f"
+}

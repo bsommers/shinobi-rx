@@ -1,0 +1,68 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "shinobi.neo.reference",
+  "type": "character",
+  "name": "Neo — Pharmacy Shinobi",
+  "description": "Stealth extraction specialist: blue Mam's Club cyber-ninja with minimal weapons, beanie + ocular scanner, single cyber-ninjatō.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Non",
+  "tags": [
+    "character:neo",
+    "game:shinobi-rx",
+    "game:pallet-runner",
+    "role:hero",
+    "clan:mams-club",
+    "look:cyber-shinobi"
+  ],
+  "palette": [
+    "#1E4D8C",
+    "#1A2230",
+    "#2C2F36",
+    "#D4AF37",
+    "#8A5A36"
+  ],
+  "format": "png",
+  "preview": "preview.png",
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Gemini chat export 2026-12-14",
+    "generator": "gemini",
+    "note": "Plate image-0.png"
+  },
+  "licenseInfo": {
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "redistribute": true,
+    "commercialUse": true,
+    "attribution": {
+      "required": true,
+      "text": "Copyright Non. Licensed under the Apache License, Version 2.0.",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "evidence": [
+      "Owner declared Apache-2.0 for development release 2026-12-14"
+    ],
+    "verifiedBy": "Non",
+    "verifiedAt": "2026-12-15"
+  },
+  "files": [
+    {
+      "path": "bible.json",
+      "sha256": "a6983d15c6390e771b669aa6f1666a31b63220a552c6bfa58b39e66f1ff34661",
+      "bytes": 776
+    },
+    {
+      "path": "preview.png",
+      "sha256": "15b0c507d05d5c2f1c64813058a17c04198985479350f117e76e2cd86475e4e6",
+      "bytes": 259100
+    },
+    {
+      "path": "reference.png",
+      "sha256": "15b0c507d05d5c2f1c64813058a17c04198985479350f117e76e2cd86475e4e6",
+      "bytes": 259100
+    }
+  ],
+  "hash": "3f948f25cd345114eb2649cb2d82c4dabaf7cac74b39cbb7128a496a689c6158",
+  "contentId": "3f948f25cd345114eb2649cb2d82c4dabaf7cac74b39cbb7128a496a689c6158"
+}

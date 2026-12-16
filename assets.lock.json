@@ -1,0 +1,222 @@
+{
+  "assets": [
+    {
+      "dest": "assets/library/look.inked-feudal-character-art",
+      "files": [
+        {
+          "bytes": 514,
+          "path": "look.json",
+          "sha256": "8d8f3910059367460666644c710cf1e8dea5da1bb149c0d21fcf863c170ae879"
+        },
+        {
+          "bytes": 475078,
+          "path": "preview.png",
+          "sha256": "c819485d5a4ebbec665d022d2fced4f5cb010d8d63b2e442193b1372d48f25da"
+        }
+      ],
+      "hash": "e8527b517bead8ead1be3cb5e883b74e889682323f01512a501d90e11baa0f0e",
+      "id": "look.inked-feudal-character-art",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "look",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "assets/library/look.mams-club-cyber-shinobi-uniform",
+      "files": [
+        {
+          "bytes": 681,
+          "path": "look.json",
+          "sha256": "05fe3f77fae27fc73d8ac46c3d173cb262f0c79097d0603a9fd9eff0700a093c"
+        },
+        {
+          "bytes": 259100,
+          "path": "preview.png",
+          "sha256": "15b0c507d05d5c2f1c64813058a17c04198985479350f117e76e2cd86475e4e6"
+        }
+      ],
+      "hash": "b955b5eaf7afef1293ecd4daa9f1ad73d1f902228ca9caebc89f2da907eff42f",
+      "id": "look.mams-club-cyber-shinobi-uniform",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "look",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "assets/library/look.shogun-samurai-armor",
+      "files": [
+        {
+          "bytes": 522,
+          "path": "look.json",
+          "sha256": "d344005d932135babebfedb7d85e7ff3d03e2acad75444e2c0a06288eb437cbe"
+        },
+        {
+          "bytes": 475078,
+          "path": "preview.png",
+          "sha256": "c819485d5a4ebbec665d022d2fced4f5cb010d8d63b2e442193b1372d48f25da"
+        }
+      ],
+      "hash": "107f6ee43b93586345394f8094d078c39c9e1da4b41cfa2f846b570e6031e826",
+      "id": "look.shogun-samurai-armor",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "look",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "assets/library/shinobi.benkai.reference",
+      "files": [
+        {
+          "bytes": 673,
+          "path": "bible.json",
+          "sha256": "77c6674ce1751e9cf26e8acf1c7bebdae04959b123388847e3f8c646c5868944"
+        },
+        {
+          "bytes": 403012,
+          "path": "preview.png",
+          "sha256": "3b5748216c1751bf590715f75b403073e348aeeddbc6c6b18f5f34d14bd75913"
+        },
+        {
+          "bytes": 403012,
+          "path": "reference.png",
+          "sha256": "3b5748216c1751bf590715f75b403073e348aeeddbc6c6b18f5f34d14bd75913"
+        }
+      ],
+      "hash": "d41620ceab6ecfe71a19f12d70d042ddbb60dd3f8ad9e56c2102bb3b24f517a9",
+      "id": "shinobi.benkai.reference",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "character",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "assets/library/shinobi.kiko.reference",
+      "files": [
+        {
+          "bytes": 783,
+          "path": "bible.json",
+          "sha256": "06c261b13266681f6c5f2c1b995c19252005a092fd9a4c1c963e8eeaf627930b"
+        },
+        {
+          "bytes": 278852,
+          "path": "preview.png",
+          "sha256": "73f98a52cd474305b2c3ca5007b54b84a2cf2bcb18559ac35bf4461ca0c343a1"
+        },
+        {
+          "bytes": 278852,
+          "path": "reference.png",
+          "sha256": "73f98a52cd474305b2c3ca5007b54b84a2cf2bcb18559ac35bf4461ca0c343a1"
+        }
+      ],
+      "hash": "27187ad8995129bfe7094f10cc1cea361a0b537a4389e897a4916dcc6fb314fd",
+      "id": "shinobi.kiko.reference",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "character",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "assets/library/shinobi.ned.reference",
+      "files": [
+        {
+          "bytes": 718,
+          "path": "bible.json",
+          "sha256": "16847cc03a82d0b60e5690f1bb7018ecd64670a5dd42c9477b5b2312ecd85125"
+        },
+        {
+          "bytes": 315054,
+          "path": "preview.png",
+          "sha256": "07d5657a2b87c9a275e4016282b2be974421d1a6b1045e105ce91d3e5559c4c9"
+        },
+        {
+          "bytes": 315054,
+          "path": "reference.png",
+          "sha256": "07d5657a2b87c9a275e4016282b2be974421d1a6b1045e105ce91d3e5559c4c9"
+        }
+      ],
+      "hash": "b77373741a79b86a7ac48eb085b57a56393b050806ac6053763fbb94e115afe0",
+      "id": "shinobi.ned.reference",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "character",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "assets/library/shinobi.neo.reference",
+      "files": [
+        {
+          "bytes": 776,
+          "path": "bible.json",
+          "sha256": "a6983d15c6390e771b669aa6f1666a31b63220a552c6bfa58b39e66f1ff34661"
+        },
+        {
+          "bytes": 259100,
+          "path": "preview.png",
+          "sha256": "15b0c507d05d5c2f1c64813058a17c04198985479350f117e76e2cd86475e4e6"
+        },
+        {
+          "bytes": 259100,
+          "path": "reference.png",
+          "sha256": "15b0c507d05d5c2f1c64813058a17c04198985479350f117e76e2cd86475e4e6"
+        }
+      ],
+      "hash": "3f948f25cd345114eb2649cb2d82c4dabaf7cac74b39cbb7128a496a689c6158",
+      "id": "shinobi.neo.reference",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "character",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "assets/library/shinobi.orochi.reference",
+      "files": [
+        {
+          "bytes": 542,
+          "path": "bible.json",
+          "sha256": "afe537408b08d43f062191a41843d68afad882fa66c59500e53b99a27e9ec50d"
+        },
+        {
+          "bytes": 475078,
+          "path": "preview.png",
+          "sha256": "c819485d5a4ebbec665d022d2fced4f5cb010d8d63b2e442193b1372d48f25da"
+        },
+        {
+          "bytes": 475078,
+          "path": "reference.png",
+          "sha256": "c819485d5a4ebbec665d022d2fced4f5cb010d8d63b2e442193b1372d48f25da"
+        }
+      ],
+      "hash": "c15e97f4c55097f80f9ecb4cadda6106f7aaa38904ce42ce2096352231e93a58",
+      "id": "shinobi.orochi.reference",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "character",
+      "version": "1.0.0"
+    }
+  ],
+  "lockVersion": 1
+}

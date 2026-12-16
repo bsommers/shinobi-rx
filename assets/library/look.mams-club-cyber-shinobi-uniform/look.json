@@ -1,0 +1,25 @@
+{
+  "handle": "@mams_club_cyber_shinobi_uniform",
+  "kind": "uniform",
+  "guidelines": "Royal blue zippered Mam's Club pharmacy vest and name badge layered over a dark navy shinobi gi, carbon-black tactical armor plating, cybernetic arm detailing, serum vial belt, and tabi boots. Master-rank variant adds a long midnight cape with ornate clasps. Do not bake a specific face into this look.",
+  "palette": [
+    "#1E4D8C",
+    "#1A2230",
+    "#2C2F36",
+    "#D4AF37"
+  ],
+  "combineWith": [
+    "look.inked-feudal-character-art"
+  ],
+  "slots": [
+    "vest",
+    "badge",
+    "gi",
+    "pauldrons",
+    "cyber-arm",
+    "belt",
+    "tabi",
+    "cape-optional",
+    "ninjato"
+  ]
+}

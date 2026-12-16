@@ -1,0 +1,16 @@
+{
+  "handle": "@inked_feudal_character_art",
+  "kind": "art-style",
+  "guidelines": "Detailed dark-inked stylized character illustration featuring crisp black linework, subtle cross-hatching for fabric and surface textures, and rich painterly shading. Apply linework and shading without copying a specific character.",
+  "palette": [
+    "#2B282C",
+    "#9E2A2B",
+    "#4A3566",
+    "#D4A84F"
+  ],
+  "combineWith": [
+    "look.shogun-samurai-armor",
+    "look.mams-club-cyber-shinobi-uniform"
+  ],
+  "slots": []
+}

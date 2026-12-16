@@ -9,11 +9,16 @@
 | arthurian stud open-world | arthurian (local sibling) | Stud/block aesthetic; wrong art direction |
 | clubpharmacy / pharma3D | same universe | Lore/brand reuse; not stealth ninja |
 
-## Decision (provisional)
+## Decision (LOCKED — Task 1)
 
-**Prefer Godot 4 action3d scaffold** from game-factory for third-person camera, levels, and headless tests — unless the first implementation sprint explicitly chooses web three.js for faster art iteration.
+**Godot 4 via game-factory `--genre mystery-action-3d`.**
 
-Lock before Task 1 implementation. Revisit if GPU screenshot CI on om1 is required immediately (web path has stronger existing shot tooling).
+- Engine: Godot 4.7 (project-local via `tools/install_godot.sh`, or `GODOT_BIN`)
+- Layout: Godot project under `game/` (godot-action3d base + mystery-action-3d overlay)
+- Style seed: `victorian-gaslight` from the genre (replace with Mam's Club look packs in later tasks)
+- Why not web Three.js: third-person camera, headless tests, and factory godot-runtime/parity tooling are ready now; web 3D would reinvent locomotion/camera/level load for stealth
+
+Revisit only if GPU screenshot CI on om1 must ship before Godot shot tooling is usable — web path still has stronger existing shot tooling for Canvas/WebGL.
 
 ## Looks vs styles
 

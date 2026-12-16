@@ -6,7 +6,13 @@ out/
 dist/
 build/
 .godot/
+.tools/
+.tracker/
+assets-cache/
 *.log
 .env
 .env.*
 .DS_Store
+docs/CHECKPOINT.md
+docs/swarm/prompts/
+docs/swarm/progress/

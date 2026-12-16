@@ -1,0 +1,24 @@
+{
+  "handle": "@shogun_samurai_armor",
+  "kind": "armor",
+  "guidelines": "Capture layered black and crimson lacquered samurai armor (o-yoroi), horned kabuto helmet, gold trim, and purple-and-gold brocade jinbaori surcoat without copying any character.",
+  "palette": [
+    "#262428",
+    "#9E2A2B",
+    "#4B3468",
+    "#D5A951"
+  ],
+  "combineWith": [
+    "look.inked-feudal-character-art"
+  ],
+  "slots": [
+    "helmet",
+    "sode",
+    "do",
+    "kusazuri",
+    "suneate",
+    "jinbaori",
+    "obi",
+    "daisho"
+  ]
+}

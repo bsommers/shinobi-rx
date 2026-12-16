@@ -1,0 +1,67 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "shinobi.benkai.reference",
+  "type": "character",
+  "name": "Benkai — Heavy Courier / Vanguard",
+  "description": "Vanguard courier: massive lacquered blue armor, modular cargo pack, giant kanabō pestle-club.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Non",
+  "tags": [
+    "character:benkai",
+    "game:shinobi-rx",
+    "game:pallet-runner",
+    "role:hero",
+    "clan:mams-club",
+    "look:heavy-courier"
+  ],
+  "palette": [
+    "#1E4D8C",
+    "#262428",
+    "#D4AF37",
+    "#2C2F36"
+  ],
+  "format": "png",
+  "preview": "preview.png",
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Gemini chat export 2026-12-14",
+    "generator": "gemini",
+    "note": "Plate image-3.png"
+  },
+  "licenseInfo": {
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "redistribute": true,
+    "commercialUse": true,
+    "attribution": {
+      "required": true,
+      "text": "Copyright Non. Licensed under the Apache License, Version 2.0.",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "evidence": [
+      "Owner declared Apache-2.0 for development release 2026-12-14"
+    ],
+    "verifiedBy": "Non",
+    "verifiedAt": "2026-12-15"
+  },
+  "files": [
+    {
+      "path": "bible.json",
+      "sha256": "77c6674ce1751e9cf26e8acf1c7bebdae04959b123388847e3f8c646c5868944",
+      "bytes": 673
+    },
+    {
+      "path": "preview.png",
+      "sha256": "3b5748216c1751bf590715f75b403073e348aeeddbc6c6b18f5f34d14bd75913",
+      "bytes": 403012
+    },
+    {
+      "path": "reference.png",
+      "sha256": "3b5748216c1751bf590715f75b403073e348aeeddbc6c6b18f5f34d14bd75913",
+      "bytes": 403012
+    }
+  ],
+  "hash": "d41620ceab6ecfe71a19f12d70d042ddbb60dd3f8ad9e56c2102bb3b24f517a9",
+  "contentId": "d41620ceab6ecfe71a19f12d70d042ddbb60dd3f8ad9e56c2102bb3b24f517a9"
+}

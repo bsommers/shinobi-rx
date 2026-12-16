@@ -1,0 +1,67 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "shinobi.ned.reference",
+  "type": "character",
+  "name": "Ned — Master Shinobi / Ninja Leader",
+  "description": "Grandmaster of the clan: navy master robes, cybernetic left arm with gold accents, long flowing cape, master ninjatō.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Non",
+  "tags": [
+    "character:ned",
+    "game:shinobi-rx",
+    "game:pallet-runner",
+    "role:hero",
+    "clan:mams-club",
+    "look:cyber-shinobi"
+  ],
+  "palette": [
+    "#1E4D8C",
+    "#1A2230",
+    "#D4AF37",
+    "#2C2F36"
+  ],
+  "format": "png",
+  "preview": "preview.png",
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Gemini chat export 2026-12-14",
+    "generator": "gemini",
+    "note": "Plate image-1.png"
+  },
+  "licenseInfo": {
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "redistribute": true,
+    "commercialUse": true,
+    "attribution": {
+      "required": true,
+      "text": "Copyright Non. Licensed under the Apache License, Version 2.0.",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "evidence": [
+      "Owner declared Apache-2.0 for development release 2026-12-14"
+    ],
+    "verifiedBy": "Non",
+    "verifiedAt": "2026-12-15"
+  },
+  "files": [
+    {
+      "path": "bible.json",
+      "sha256": "16847cc03a82d0b60e5690f1bb7018ecd64670a5dd42c9477b5b2312ecd85125",
+      "bytes": 718
+    },
+    {
+      "path": "preview.png",
+      "sha256": "07d5657a2b87c9a275e4016282b2be974421d1a6b1045e105ce91d3e5559c4c9",
+      "bytes": 315054
+    },
+    {
+      "path": "reference.png",
+      "sha256": "07d5657a2b87c9a275e4016282b2be974421d1a6b1045e105ce91d3e5559c4c9",
+      "bytes": 315054
+    }
+  ],
+  "hash": "b77373741a79b86a7ac48eb085b57a56393b050806ac6053763fbb94e115afe0",
+  "contentId": "b77373741a79b86a7ac48eb085b57a56393b050806ac6053763fbb94e115afe0"
+}

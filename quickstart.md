@@ -1,23 +1,40 @@
 # Quickstart: Shinobi Rx
 
-## Today (specs only)
+## Prerequisites
+
+- Sibling asset library at `../assets-library` (or clone [shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets))
+- Node 22+ (for TC-06 / factory CLI)
+- Godot 4.7 via `tools/install_godot.sh` (or `GODOT_BIN`)
+
+## Verify (Task 1 gate)
 
 ```bash
-# Shared assets
-cd ../shinobi-rx-assets  # or: git clone https://github.com/bsommers/shinobi-rx-assets
+# Shared assets (optional if already installed into this repo)
+cd ../assets-library
 node tools/library/validate-cli.mjs validate .
-node tools/library/validate-cli.mjs index . --check
 
-# Read contracts
-ls contracts/
+cd ../shinobi-rx
+scripts/verify.sh
+# → library.verify OK (8 assets)
+# → TC-06 node:test pass
+# → Godot headless RESULT N passed, 0 failed
 ```
 
-## After scaffold (Task 1)
+## Play
 
 ```bash
-# Expected once game/ exists:
-scripts/verify.sh
-# Play hub → Sagano slice per README in game/
+tools/install_godot.sh   # once
+tools/godot.sh --path game
+# Main scene refuses start if assets.lock / shinobi.neo.reference are missing (TC-06)
+# Demo district look: open game/scenes/district_demo.tscn
+```
+
+## Re-install library assets
+
+```bash
+/path/to/game-factory/bin/factory library install \
+  --project . --library ../assets-library --all --yes
+factory library verify --project .
 ```
 
 ## Related

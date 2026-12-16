@@ -1,0 +1,68 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "shinobi.kiko.reference",
+  "type": "character",
+  "name": "Kiko — Botany Shinobi",
+  "description": "Herbologist bomber: long brown hair, indigo/forest apothecary shinobi gear, bamboo specimen basket, kama and powder bombs.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Non",
+  "tags": [
+    "character:kiko",
+    "game:shinobi-rx",
+    "game:pallet-runner",
+    "role:hero",
+    "clan:mams-club",
+    "look:herbologist"
+  ],
+  "palette": [
+    "#1E4D8C",
+    "#1B4D3E",
+    "#2C2F36",
+    "#D4AF37",
+    "#5A3B25"
+  ],
+  "format": "png",
+  "preview": "preview.png",
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Gemini chat export 2026-12-14",
+    "generator": "gemini",
+    "note": "Plate image-2.png"
+  },
+  "licenseInfo": {
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "redistribute": true,
+    "commercialUse": true,
+    "attribution": {
+      "required": true,
+      "text": "Copyright Non. Licensed under the Apache License, Version 2.0.",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "evidence": [
+      "Owner declared Apache-2.0 for development release 2026-12-14"
+    ],
+    "verifiedBy": "Non",
+    "verifiedAt": "2026-12-15"
+  },
+  "files": [
+    {
+      "path": "bible.json",
+      "sha256": "06c261b13266681f6c5f2c1b995c19252005a092fd9a4c1c963e8eeaf627930b",
+      "bytes": 783
+    },
+    {
+      "path": "preview.png",
+      "sha256": "73f98a52cd474305b2c3ca5007b54b84a2cf2bcb18559ac35bf4461ca0c343a1",
+      "bytes": 278852
+    },
+    {
+      "path": "reference.png",
+      "sha256": "73f98a52cd474305b2c3ca5007b54b84a2cf2bcb18559ac35bf4461ca0c343a1",
+      "bytes": 278852
+    }
+  ],
+  "hash": "27187ad8995129bfe7094f10cc1cea361a0b537a4389e897a4916dcc6fb314fd",
+  "contentId": "27187ad8995129bfe7094f10cc1cea361a0b537a4389e897a4916dcc6fb314fd"
+}

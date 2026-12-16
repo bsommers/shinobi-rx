@@ -1,0 +1,29 @@
+{
+  "id": "kiko",
+  "name": "Kiko",
+  "title": "The Herbologist Bomber",
+  "role": "demolitions-flora",
+  "games": [
+    "shinobi-rx",
+    "pallet-runner"
+  ],
+  "badge": [
+    "MAM'S CLUB",
+    "KIKO",
+    "BOTANY SHINOBI"
+  ],
+  "appearance": {
+    "face": "long thick dark warm brown hair half-up with kanzashi, athletic build, herbal smudges",
+    "outfit": "indigo/navy and forest green kosode-haori with armored fabric, hakama cargo trousers, bamboo field-basket, vial bandoliers",
+    "weapons": [
+      "harvesting kama",
+      "kunai",
+      "herbal smoke bombs",
+      "blow-dart powder tubes"
+    ]
+  },
+  "playstyle": {
+    "shinobiRx": "area control, gas traps, flash powder, healing totems",
+    "palletRunner": "utility/jump; floaty jump + free smoke-bomb stun"
+  }
+}

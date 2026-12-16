@@ -1,0 +1,26 @@
+{
+  "id": "neo",
+  "name": "Neo",
+  "title": "The Silent Extraction Specialist",
+  "role": "infiltrator",
+  "games": [
+    "shinobi-rx",
+    "pallet-runner"
+  ],
+  "badge": [
+    "MAM'S CLUB",
+    "NEO",
+    "PHARMACY SHINOBI"
+  ],
+  "appearance": {
+    "face": "spectacles with amber ocular scanner, bushy reddish-brown beard, winter beanie with cyber earpiece",
+    "outfit": "navy/royal-blue armored tactical ninja vest over black stealth undersuit; cybernetic left arm; tekkō on right; serum utility belt; dark cargo pants; tabi boots",
+    "weapons": [
+      "single cyber-ninjatō on back"
+    ]
+  },
+  "playstyle": {
+    "shinobiRx": "pure stealth, wall climb, grappling IV-wire, knockout darts",
+    "palletRunner": "balanced/speed; fast ladders + double-jump"
+  }
+}

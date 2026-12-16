@@ -1,0 +1,18 @@
+{
+  "genre": "mystery-action-3d",
+  "engine": "godot",
+  "style": {
+    "id": "victorian-gaslight",
+    "version": "1.0.0",
+    "theme": null,
+    "tags": [
+      "3d",
+      "godot",
+      "victorian",
+      "gaslight",
+      "fog",
+      "photoreal",
+      "mystery"
+    ]
+  }
+}
