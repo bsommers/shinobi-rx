@@ -1,0 +1,13 @@
+{
+  "id": "hub-scout",
+  "title": "Club Hub Scout (Task 2 fixture)",
+  "levelId": "club-hub",
+  "allowedCast": ["neo", "kiko", "benkai", "ned"],
+  "objectives": [
+    {
+      "id": "scout-pharmacy",
+      "kind": "infiltrate",
+      "target": "pharmacy-aisle"
+    }
+  ]
+}

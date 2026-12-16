@@ -1,0 +1,6 @@
+{
+  "artStyleId": "look.inked-feudal-character-art",
+  "outfitIds": ["look.mams-club-cyber-shinobi-uniform"],
+  "excludeIdentity": true,
+  "notes": "Generator ref for cyber-shinobi plates — do not copy a named face."
+}

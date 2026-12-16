@@ -65,12 +65,12 @@ Surfaces (uniform): in-game HUD, pause/codex, headless botplay CLI, future MCP `
 - [x] `library.install --all` from sibling `../assets-library` (8 assets → `assets/library/` + `assets.lock.json`)
 - [x] Verify: `scripts/verify.sh` → library.verify + TC-06 + `tools/run_tests.sh` (25 passed)
 
-### Task 2: Cast + look contracts
+### Task 2: Cast + look contracts — DONE
 **Files:** `data/cast.json`, `contracts/*`, tests
 **Produces:** Validated cast roster consuming library ids
-- [ ] Failing TC-01, TC-04
-- [ ] Implement loaders
-- [ ] Verify unit suite green
+- [x] Failing-then-passing TC-01, TC-04 (`test/unit/cast.test.mjs`, `test/unit/mission.test.mjs`; Godot `test_cast_loader.gd` / `test_mission_loader.gd`)
+- [x] Implement loaders (`src/core/cast.js`, `look-ref.js`, `mission.js`; Godot `game/scripts/cast/*`; `tools/validate-cast.mjs`)
+- [x] Verify unit suite green (`scripts/verify.sh` includes cast validate + node unit + Godot)
 
 ### Task 3: Hub synthesis + one mission
 **Files:** `data/recipes/*`, `data/missions/sagano.json`, level scene

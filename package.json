@@ -1,0 +1,10 @@
+{
+  "name": "shinobi-rx",
+  "private": true,
+  "type": "module",
+  "description": "Mam's Club: Shinobi Rx — Godot 4 third-person stealth",
+  "scripts": {
+    "test": "node --test test/unit/*.test.mjs test/integration/*.test.mjs",
+    "verify": "bash scripts/verify.sh"
+  }
+}

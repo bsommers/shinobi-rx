@@ -6,19 +6,18 @@
 - Node 22+ (for TC-06 / factory CLI)
 - Godot 4.7 via `tools/install_godot.sh` (or `GODOT_BIN`)
 
-## Verify (Task 1 gate)
+## Verify (Tasks 1–2 gate)
 
 ```bash
-# Shared assets (optional if already installed into this repo)
-cd ../assets-library
-node tools/library/validate-cli.mjs validate .
-
 cd ../shinobi-rx
 scripts/verify.sh
 # → library.verify OK (8 assets)
-# → TC-06 node:test pass
+# → cast validate (TC-01) + unit contracts (TC-01/04)
+# → TC-06 assets.lock
 # → Godot headless RESULT N passed, 0 failed
 ```
+
+Cast roster: `data/cast.json` (ned/neo/kiko/benkai + orochi). Look-ref sample: `data/look-refs/cyber-shinobi.json`. Mission cast binding rejects unknown `allowedCast` ids (TC-04).
 
 ## Play
 
