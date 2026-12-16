@@ -11,11 +11,17 @@ echo "== library.verify =="
 echo "== cast validate (TC-01) =="
 node tools/validate-cast.mjs
 
-echo "== unit contracts (TC-01 / TC-04 / look-ref) =="
+echo "== unit contracts (TC-01 / TC-03 / TC-04 / look-ref) =="
 node --test test/unit/*.test.mjs
 
-echo "== TC-06 assets.lock (node:test) =="
-node --test test/integration/assets-lock.test.mjs
+echo "== system Sagano (TC-02) =="
+node --test test/system/*.test.mjs
+
+echo "== integration botplay seed (TC-05) + assets.lock (TC-06) =="
+node --test test/integration/*.test.mjs
+
+echo "== botplay-sagano CLI =="
+node tools/botplay-sagano.mjs --seed 1 --cast neo >/dev/null
 
 echo "== godot headless tests =="
 tools/run_tests.sh

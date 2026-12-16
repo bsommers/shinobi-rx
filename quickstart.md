@@ -19,6 +19,18 @@ scripts/verify.sh
 
 Cast roster: `data/cast.json` (ned/neo/kiko/benkai + orochi). Look-ref sample: `data/look-refs/cyber-shinobi.json`. Mission cast binding rejects unknown `allowedCast` ids (TC-04).
 
+## Sagano slice (Task 3)
+
+```bash
+node tools/botplay-sagano.mjs --seed 1 --cast neo
+# → {"status":"cleared","nightLotus":N,"lotusGoal":3,...}
+
+# Godot level scene
+tools/godot.sh --path game game/scenes/sagano.tscn
+```
+
+Loop: scout hub → craft `scout-tonic` → infiltrate `sagano-bamboo` → gather Night-Lotus → deliver to Wholesome Fort.
+
 ## Play
 
 ```bash

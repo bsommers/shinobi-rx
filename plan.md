@@ -72,12 +72,12 @@ Surfaces (uniform): in-game HUD, pause/codex, headless botplay CLI, future MCP `
 - [x] Implement loaders (`src/core/cast.js`, `look-ref.js`, `mission.js`; Godot `game/scripts/cast/*`; `tools/validate-cast.mjs`)
 - [x] Verify unit suite green (`scripts/verify.sh` includes cast validate + node unit + Godot)
 
-### Task 3: Hub synthesis + one mission
+### Task 3: Hub synthesis + one mission — DONE
 **Files:** `data/recipes/*`, `data/missions/sagano.json`, level scene
 **Produces:** Scout→synthesize→infiltrate→deliver loop for Sagano
-- [ ] Failing TC-02, TC-03, TC-05
-- [ ] Implement minimal loop
-- [ ] Verify system/integration
+- [x] Failing-then-passing TC-02, TC-03, TC-05 (`test/system/sagano-mission.test.mjs`, `test/unit/recipe.test.mjs`, `test/integration/botplay-seed.test.mjs`; Godot craft/sagano tests)
+- [x] Implement minimal loop (`src/sim/sagano-loop.js`, `tools/botplay-sagano.mjs`, `game/scripts/hub/craft_station.gd`, `game/scenes/sagano.tscn` + `data/levels/sagano-bamboo.json`)
+- [x] Verify system/integration (`scripts/verify.sh` includes Sagano botplay + unit/system/integration)
 
 ### Task 4: Slice polish gate
 **Files:** docs screenshots, `scripts/verify.sh`

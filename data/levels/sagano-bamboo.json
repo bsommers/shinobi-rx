@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "sagano-bamboo",
+  "name": "Bamboo Sea of Sagano",
+  "bounds": {
+    "min": [-20, -1, -20],
+    "max": [20, 8, 20]
+  },
+  "nav": { "cellSize": 0.5 },
+  "pieces": [
+    {
+      "id": "grove-floor",
+      "type": "box",
+      "pos": [0, -0.5, 0],
+      "size": [40, 1, 40]
+    },
+    {
+      "id": "bamboo-ridge",
+      "type": "box",
+      "pos": [0, 0.5, -8],
+      "size": [12, 1, 4]
+    },
+    {
+      "id": "lotus-bank",
+      "type": "box",
+      "pos": [6, 0.2, 6],
+      "size": [6, 0.4, 6]
+    }
+  ],
+  "spawns": [
+    { "id": "player", "kind": "player", "pos": [0, 0.1, 12] },
+    { "id": "extract", "kind": "extract", "pos": [0, 0.1, -14] }
+  ],
+  "triggers": [
+    {
+      "id": "lotus-zone",
+      "shape": "box",
+      "event": "gather-night-lotus",
+      "pos": [6, 0.5, 6],
+      "size": [4, 2, 4],
+      "once": false
+    },
+    {
+      "id": "extract-zone",
+      "shape": "box",
+      "event": "deliver",
+      "pos": [0, 0.5, -14],
+      "size": [3, 2, 3],
+      "once": true
+    }
+  ],
+  "hazards": [
+    {
+      "id": "scout-patrol",
+      "kind": "patrol",
+      "shape": "box",
+      "pos": [-4, 0.5, 0],
+      "size": [2, 2, 8],
+      "dps": 0,
+      "startActive": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "ridge",
+      "pos": [0, 1.2, -8],
+      "radius": 2,
+      "respawn": "player"
+    }
+  ]
+}
