@@ -20,6 +20,9 @@ node --test test/system/*.test.mjs
 echo "== integration botplay seed (TC-05) + assets.lock (TC-06) =="
 node --test test/integration/*.test.mjs
 
+echo "== security paths (TC-07) =="
+node --test test/security/*.test.mjs
+
 echo "== botplay-sagano CLI =="
 node tools/botplay-sagano.mjs --seed 1 --cast neo >/dev/null
 

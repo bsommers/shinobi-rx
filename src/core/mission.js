@@ -1,7 +1,10 @@
 /**
  * Mission loader — runtime mirror of contracts/mission.schema.json, plus cast id binding (TC-04).
  * Unknown allowedCast ids fail validation so the mission must not start.
+ * levelId must be a safe single-segment id (TC-07 path traversal).
  */
+import { missionLevelRel } from './paths.js';
+
 const ID_RE = /^[a-z][a-z0-9-]{0,63}$/;
 const CAST_ID_RE = /^[a-z][a-z0-9-]{0,31}$/;
 const OBJ_KINDS = new Set(['gather', 'infiltrate', 'rescue', 'deliver', 'synthesize', 'eliminate']);
@@ -21,8 +24,10 @@ export function validateMissionShape(def) {
   if (typeof def.title !== 'string' || !def.title || def.title.length > 120) {
     errors.push('title must be a non-empty string <= 120 chars');
   }
-  if (typeof def.levelId !== 'string' || !def.levelId || def.levelId.length > 120) {
-    errors.push('levelId must be a non-empty string <= 120 chars');
+  if (typeof def.levelId !== 'string' || !def.levelId) {
+    errors.push('levelId must be a non-empty string');
+  } else if (missionLevelRel(def.levelId) == null) {
+    errors.push('levelId failed safe path rules (must be a single safe segment; no traversal)');
   }
   if (def.allowedCast !== undefined) {
     if (!Array.isArray(def.allowedCast)) errors.push('allowedCast must be an array');

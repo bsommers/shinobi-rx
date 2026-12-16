@@ -82,8 +82,8 @@ Surfaces (uniform): in-game HUD, pause/codex, headless botplay CLI, future MCP `
 ### Task 4: Slice polish gate
 **Files:** docs screenshots, `scripts/verify.sh`
 **Produces:** Verify script covering matrix tiers present
-- [ ] Wire TC-07
-- [ ] `scripts/verify.sh` exit 0
+- [x] Wire TC-07 (`src/core/paths.js`, `test/security/paths.test.mjs`, Godot `SafePaths`)
+- [x] `scripts/verify.sh` exit 0 (unit/system/integration/security + Godot)
 
 ## 8. Threat & Failure Model
 

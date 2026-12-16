@@ -6,14 +6,15 @@
 - Node 22+ (for TC-06 / factory CLI)
 - Godot 4.7 via `tools/install_godot.sh` (or `GODOT_BIN`)
 
-## Verify (Tasks 1–2 gate)
+## Verify (Tasks 1–4 gate)
 
 ```bash
 cd ../shinobi-rx
 scripts/verify.sh
 # → library.verify OK (8 assets)
-# → cast validate (TC-01) + unit contracts (TC-01/04)
-# → TC-06 assets.lock
+# → cast validate (TC-01) + unit contracts (TC-01/03/04)
+# → system Sagano (TC-02) + botplay seed (TC-05) + assets.lock (TC-06)
+# → security paths (TC-07)
 # → Godot headless RESULT N passed, 0 failed
 ```
 

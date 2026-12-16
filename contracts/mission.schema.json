@@ -8,7 +8,11 @@
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
     "title": { "type": "string", "maxLength": 120 },
-    "levelId": { "type": "string", "maxLength": 120 },
+    "levelId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+      "description": "Single safe path segment under data/levels/<levelId>.json (TC-07)"
+    },
     "allowedCast": {
       "type": "array",
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$" }

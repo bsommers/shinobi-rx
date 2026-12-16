@@ -29,3 +29,18 @@ func test_fixture_hub_scout_can_start() -> void:
 	var v: Dictionary = MissionLoader.validate_mission(mission, loaded.cast)
 	check(v.ok == true, "fixture should start: %s" % [v.errors])
 	check(v.can_start == true, "can_start")
+
+
+func test_traversal_level_id_rejected() -> void:
+	## TC-07 companion: path traversal in levelId must not start.
+	var loaded: Dictionary = CastLoader.load_cast()
+	var mission := {
+		"id": "evil",
+		"title": "Evil",
+		"levelId": "../etc/passwd",
+		"allowedCast": ["neo"],
+		"objectives": [{"id": "a", "kind": "infiltrate", "target": "y"}],
+	}
+	var v: Dictionary = MissionLoader.validate_mission(mission, loaded.cast)
+	check(v.ok == false, "traversal levelId must fail")
+	check(v.can_start == false, "must not start")

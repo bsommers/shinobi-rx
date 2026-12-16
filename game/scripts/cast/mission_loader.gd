@@ -1,5 +1,8 @@
 extends RefCounted
 ## Mission validate + cast binding (TC-04). Unknown allowedCast ids → can_start false.
+## levelId must pass SafePaths (TC-07).
+
+const SafePathsScript: GDScript = preload("res://scripts/core/safe_paths.gd")
 
 const OBJ_KINDS := {
 	"gather": true,
@@ -17,8 +20,11 @@ static func validate_mission(mission: Dictionary, cast: Dictionary) -> Dictionar
 		errors.append("id required")
 	if str(mission.get("title", "")) == "":
 		errors.append("title required")
-	if str(mission.get("levelId", "")) == "":
+	var level_id := str(mission.get("levelId", ""))
+	if level_id == "":
 		errors.append("levelId required")
+	elif SafePathsScript.mission_level_rel(level_id) == "":
+		errors.append("levelId failed safe path rules (no traversal)")
 	var objectives: Variant = mission.get("objectives", [])
 	if typeof(objectives) != TYPE_ARRAY or objectives.is_empty():
 		errors.append("objectives must be a non-empty array")

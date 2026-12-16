@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Mam's Club: Shinobi Rx — Godot 4 third-person stealth",
   "scripts": {
-    "test": "node --test test/unit/*.test.mjs test/system/*.test.mjs test/integration/*.test.mjs",
+    "test": "node --test test/unit/*.test.mjs test/system/*.test.mjs test/integration/*.test.mjs test/security/*.test.mjs",
     "botplay": "node tools/botplay-sagano.mjs --seed 1",
     "verify": "bash scripts/verify.sh"
   }
