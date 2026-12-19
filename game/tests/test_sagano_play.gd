@@ -1,0 +1,121 @@
+extends "res://tests/test_base.gd"
+## SG-01..06: the playable Sagano scene under real physics (teleport-driven, guards frozen where noted).
+
+
+func _scene() -> Node3D:
+	var s: Node3D = (load("res://scenes/sagano.tscn") as PackedScene).instantiate()
+	tree.root.add_child(s)
+	return s
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await tree.physics_frame
+
+
+func _go(s: Node3D, pos: Vector3) -> void:
+	s.player.global_position = pos
+	s.player.velocity = Vector3.ZERO
+	await _frames(6)
+
+
+func _freeze_guards(s: Node3D) -> void:
+	for g: Node3D in s.guards:
+		g.active = false
+
+
+func _done(s: Node3D) -> void:
+	s.queue_free()
+	await tree.process_frame
+
+
+func test_scene_builds() -> void:
+	var s: Node3D = _scene()
+	await _frames(10)
+	check(s.player != null and s.player.global_position.distance_to(Vector3(0, 0.1, 12)) < 1.0, "player at spawn: %s" % s.player.global_position)
+	check(s.pickups.size() == 4, "1 fiber + 3 lotus pickups: %d" % s.pickups.size())
+	check(s.alembic != null, "alembic built")
+	check(s.guards.size() == 2, "2 guards: %d" % s.guards.size())
+	check(s.hud != null and s.state.lotus_goal == 3, "hud + goal 3")
+	check(s.state.phase == "playing", "playing at start")
+	await _done(s)
+
+
+func test_full_loop_wins() -> void:
+	var s: Node3D = _scene()
+	_freeze_guards(s)
+	await _frames(5)
+	await _go(s, Vector3(3, 0.1, 9.5))
+	check(s.state.count("bamboo-fiber") == 1, "fiber picked: %s" % s.state.inventory)
+	await _go(s, Vector3(-4, 0.1, 9.5))
+	check(s.alembic.target_inside, "inside alembic area")
+	check("craft" in s.hud.prompt.text.to_lower(), "craft prompt shown: %s" % s.hud.prompt.text)
+	s.interact()
+	check(s.state.count("scout-tonic") == 1, "tonic crafted: %s" % s.state.inventory)
+	for p: Vector3 in [Vector3(6, 0.5, 6), Vector3(-15, 0.1, -3), Vector3(14, 0.1, -8)]:
+		await _go(s, p)
+	check(s.state.count("night-lotus") == 3, "3 lotus: %s" % s.state.inventory)
+	await _go(s, Vector3(0, 0.1, -14))
+	check(s.state.phase == "won", "won: %s" % s.state.phase)
+	check(s.hud.banner.visible and "COMPLETE" in s.hud.banner_title.text, "win banner")
+	await _done(s)
+
+
+func _lone_guard(s: Node3D) -> Node3D:
+	_freeze_guards(s)
+	var g: Node3D = s.guards[0]
+	g.speed = 0.0
+	g.active = true
+	g.global_position = Vector3(-3, 0, -3)
+	g.rotation.y = PI  # faces +Z
+	return g
+
+
+func test_exposed_player_is_caught() -> void:
+	var s: Node3D = _scene()
+	await _frames(3)
+	var g: Node3D = _lone_guard(s)
+	await _go(s, Vector3(-3, 0.1, 1))
+	await _frames(90)
+	check(g.sees_target or s.state.phase == "caught", "guard sees exposed player")
+	check(s.state.phase == "caught", "caught within 1.5 s: %s alert=%s" % [s.state.phase, g.alert])
+	check(s.hud.banner.visible and "SPOTTED" in s.hud.banner_title.text, "spotted banner")
+	await _done(s)
+
+
+func test_cover_hides_player() -> void:
+	var s: Node3D = _scene()
+	await _frames(3)
+	var g: Node3D = _lone_guard(s)
+	await _go(s, Vector3(-3, 0.1, 4.5))
+	await _frames(120)
+	check(not g.sees_target, "bamboo clump blocks sight")
+	check(s.state.phase == "playing", "not caught behind cover: alert=%s" % g.alert)
+	await _done(s)
+
+
+func test_early_extract_then_deliver() -> void:
+	var s: Node3D = _scene()
+	_freeze_guards(s)
+	await _frames(3)
+	await _go(s, Vector3(0, 0.1, -14))
+	check(s.state.phase == "playing", "early extract does not win")
+	check("tonic" in s.hud.message.text.to_lower(), "tells the player why: %s" % s.hud.message.text)
+	await _go(s, Vector3(0, 0.1, 8))
+	s.state.pickup("bamboo-fiber")
+	s.state.craft()
+	for i in 3:
+		s.state.pickup("night-lotus")
+	await _go(s, Vector3(0, 0.1, -14))
+	check(s.state.phase == "won", "second extract visit wins: %s" % s.state.phase)
+	await _done(s)
+
+
+func test_falling_fails() -> void:
+	var s: Node3D = _scene()
+	_freeze_guards(s)
+	await _frames(3)
+	await _go(s, Vector3(0, -20, 0))
+	await tree.process_frame
+	check(s.state.phase == "fell", "fell: %s" % s.state.phase)
+	await _done(s)

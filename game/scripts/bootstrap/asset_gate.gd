@@ -4,8 +4,15 @@ class_name AssetGate
 ## Lock + installed files live at the repo root (sibling of game/), not under res://.
 
 static func project_root() -> String:
-	# res:// is .../shinobi-rx/game/; repo root is one level up.
-	return ProjectSettings.globalize_path("res://").get_base_dir().get_base_dir()
+	return root_for(OS.has_feature("template"), ProjectSettings.globalize_path("res://"), OS.get_executable_path())
+
+
+## Editor/headless: res:// is .../shinobi-rx/game/, repo root one level up.
+## Exported build: the lock and library ship next to the executable (tools/package_linux.sh).
+static func root_for(is_export: bool, res_global: String, exe_path: String) -> String:
+	if is_export:
+		return exe_path.get_base_dir()
+	return res_global.get_base_dir().get_base_dir()
 
 
 static func check(required_asset_id: String = "shinobi.neo.reference") -> Dictionary:

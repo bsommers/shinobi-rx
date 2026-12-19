@@ -22,8 +22,11 @@ git clone https://github.com/bsommers/shinobi-rx && cd shinobi-rx
 tools/install_godot.sh                          # once: Godot 4.7 into .tools/
 FACTORY_BIN=/path/to/factory scripts/verify.sh  # full gate → VERIFY OK
 node tools/botplay-sagano.mjs --seed 1          # headless mission run → JSON
-tools/godot.sh --path game                      # play
+tools/godot.sh --path game                      # play (title → Sagano mission)
+tools/package_linux.sh && tools/smoke_linux.sh  # tester tarball in dist/
 ```
+
+Playtesting: controls, mission steps and what to report are in [docs/TESTING.md](docs/TESTING.md).
 
 ## CLI reference
 
@@ -48,6 +51,7 @@ Full flags, environment variables and exit codes: [docs/running.md](docs/running
 | [docs/purpose.md](docs/purpose.md) | What and why, threat model |
 | [docs/architecture.md](docs/architecture.md) | Layers, module map, flows, storage |
 | [docs/running.md](docs/running.md) | Install, run, flags, env vars, exit codes |
+| [docs/TESTING.md](docs/TESTING.md) | Playtest guide: launch, controls, mission, what to report |
 | [docs/how-to.md](docs/how-to.md) | Recipes, debugging, troubleshooting |
 | [docs/subsystems/](docs/README.md#subsystems) | Mission loop, cross-progression, assets and safe paths |
 | [docs/diagrams/](docs/diagrams/README.md) | ASCII, Mermaid and draw.io diagrams |

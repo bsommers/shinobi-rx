@@ -1,0 +1,10 @@
+{
+  "id": "scout-tonic",
+  "name": "Scout Tonic",
+  "inputs": [
+    { "itemId": "spirit-water", "count": 1 },
+    { "itemId": "bamboo-fiber", "count": 1 }
+  ],
+  "output": { "itemId": "scout-tonic", "count": 1 },
+  "station": "alembic"
+}

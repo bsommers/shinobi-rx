@@ -10,7 +10,7 @@
     "level": 1,
     "contract": 5,
     "test": 7,
-    "tool": 24
+    "tool": 25
   },
   "entries": [
     {
@@ -100,7 +100,7 @@
       "category": "level",
       "id": "sagano-bamboo",
       "title": "Bamboo Sea of Sagano",
-      "summary": "3 pieces, 2 spawns, 2 triggers, 1 hazards, 1 checkpoints",
+      "summary": "16 pieces, 9 spawns, 2 triggers, 1 hazards, 1 checkpoints",
       "tags": [
         "level3d"
       ],
@@ -388,6 +388,16 @@
         "node"
       ],
       "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/minifig.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "package_linux.sh",
+      "title": "tools/package_linux.sh",
+      "summary": "tools/package_linux.sh [--debug]",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/package_linux.sh"
     },
     {
       "category": "tool",
