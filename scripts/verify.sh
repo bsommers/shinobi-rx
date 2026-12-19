@@ -11,7 +11,7 @@ echo "== library.verify =="
 echo "== cast validate (TC-01) =="
 node tools/validate-cast.mjs
 
-echo "== unit contracts (TC-01 / TC-03 / TC-04 / look-ref) =="
+echo "== unit contracts (TC-01 / TC-03 / TC-04 / look-ref / unlock consume) =="
 node --test test/unit/*.test.mjs
 
 echo "== system Sagano (TC-02) =="
@@ -25,6 +25,10 @@ node --test test/security/*.test.mjs
 
 echo "== botplay-sagano CLI =="
 node tools/botplay-sagano.mjs --seed 1 --cast neo >/dev/null
+
+echo "== consume-unlocks CLI (Task 5, fixture dir) =="
+node tools/consume-unlocks.mjs --dir test/fixtures/unlocks \
+  | grep -q '"applied":\["high-bay-bulk-aisle.cleared.neo"\]'
 
 echo "== godot headless tests =="
 tools/run_tests.sh

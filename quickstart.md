@@ -32,6 +32,19 @@ tools/godot.sh --path game game/scenes/sagano.tscn
 
 Loop: scout hub → craft `scout-tonic` → infiltrate `sagano-bamboo` → gather Night-Lotus → deliver to Wholesome Fort.
 
+## Pallet Runner unlocks (Task 5)
+
+```bash
+# In ../pallet-runner: clear a stage headlessly to drop out/unlocks/<key>.json
+node tools/write-unlock.mjs --level high-bay-bulk-aisle --seed 1 --cast neo
+
+# Here: read the drops and print the resulting state
+node tools/consume-unlocks.mjs            # default --dir ../pallet-runner/out/unlocks
+# → {"applied":["high-bay-bulk-aisle.cleared.neo"],"skipped":[],"state":{"inventory":{},"unlocks":{...},"slots":0}}
+```
+
+Cosmetic and weapon-skin unlocks are recorded only. Potions with `payload.itemId`/`count` go into inventory, and inventory-slot unlocks add a slot, once per key. Invalid or unsafely named files are listed under `skipped`. Godot: `UnlockReader.consume_dir(dir)` in `game/scripts/core/unlock_reader.gd`.
+
 ## Play
 
 ```bash

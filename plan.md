@@ -85,6 +85,14 @@ Surfaces (uniform): in-game HUD, pause/codex, headless botplay CLI, future MCP `
 - [x] Wire TC-07 (`src/core/paths.js`, `test/security/paths.test.mjs`, Godot `SafePaths`)
 - [x] `scripts/verify.sh` exit 0 (unit/system/integration/security + Godot)
 
+### Task 5: Consume Pallet Runner unlocks
+**Files:** `src/core/cross-progression.js`, `src/core/unlock-reader.js`, `src/core/unlock-reader-node.js`, `tools/consume-unlocks.mjs`, Godot `game/scripts/core/cross_progression.gd` + `unlock_reader.gd`, fixtures `test/fixtures/unlocks/`
+**Produces:** `{ inventory, unlocks, slots }` state from `out/unlocks/<key>.json` drops
+- [x] Failing-then-passing UC-01..UC-07 (`test/unit/cross-progression.test.mjs`, `test/unit/unlock-reader.test.mjs`, `test/security/unlock-paths.test.mjs`, `test/integration/unlock-consume.test.mjs`; Godot `test_unlock_reader.gd`)
+- [x] Apply rules: `cosmetic`/`weapon-skin` recorded only; `potion` grants `payload.itemId`×`count` (1..99) into inventory; `inventory-slot` adds a slot. Grants once per key; a later record for the same key replaces the stored one (last-write-wins, like the writer)
+- [x] Untrusted drops: only `<key>.json` names matching the key grammar are read; key must equal file name; at most 256 files and 16 KiB each; bad files are skipped and reported, never fatal
+- [x] `scripts/verify.sh` runs the CLI against the fixture dir
+
 ## 8. Threat & Failure Model
 
 | Threat | Likelihood | Impact | Mitigation |

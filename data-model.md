@@ -22,5 +22,5 @@ Recipe                      InventoryState             CrossUnlock
 ## Persistence
 
 - Authored: `data/cast.json`, `data/missions/*.json`, `data/recipes/*.json`
-- Runtime: save slot with inventory + unlock keys
+- Runtime: save slot with inventory + unlock keys — `{ inventory, unlocks, slots }` built by `src/core/unlock-reader.js` (Task 5)
 - Lock: `assets.lock.json` (sha256) from library install
