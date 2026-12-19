@@ -1,0 +1,56 @@
+<mxfile host="tools/diagrams.mjs" type="device">
+  <diagram id="architecture" name="architecture">
+    <mxGraphModel dx="1520" dy="900" grid="1" gridSize="10" guides="1" page="1" pageWidth="1520" pageHeight="900" background="#050811" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="assets" value="shinobi-rx-assets" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#00ff9d;fontColor=#00ff9d;fontFamily=Courier New;fontSize=11;size=8;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="170" height="70" as="geometry"/></mxCell>
+        <mxCell id="pallet" value="pallet-runner
+out/unlocks/*.json" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#00ff9d;fontColor=#00ff9d;fontFamily=Courier New;fontSize=11;size=8;" vertex="1" parent="1"><mxGeometry x="1180" y="40" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="gData" value="Repo data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#070d1c;strokeColor=#00e5ff;fontColor=#00e5ff;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=4;" vertex="1" parent="1"><mxGeometry x="40" y="160" width="400" height="200" as="geometry"/></mxCell>
+        <mxCell id="lib" value="assets/library/*
+assets.lock.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="60" y="200" width="170" height="60" as="geometry"/></mxCell>
+        <mxCell id="data" value="data/cast.json
+missions/ recipes/ levels/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="250" y="200" width="170" height="60" as="geometry"/></mxCell>
+        <mxCell id="contracts" value="contracts/*.schema.json
+cast · mission · recipe ·
+look-ref · cross-progression" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="150" y="280" width="200" height="66" as="geometry"/></mxCell>
+        <mxCell id="gCore" value="Node core  src/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#070d1c;strokeColor=#00e5ff;fontColor=#00e5ff;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=4;" vertex="1" parent="1"><mxGeometry x="520" y="160" width="400" height="320" as="geometry"/></mxCell>
+        <mxCell id="jcast" value="cast.js · mission.js · recipe.js
+TC-01 / TC-04 / TC-03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="540" y="275" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="jpaths" value="paths.js  TC-07" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="540" y="200" width="170" height="56" as="geometry"/></mxCell>
+        <mxCell id="junlock" value="cross-progression.js
+unlock-reader.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="730" y="200" width="170" height="56" as="geometry"/></mxCell>
+        <mxCell id="jsim" value="sim/sagano-loop.js
+mulberry32(seed)  TC-02 / TC-05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="540" y="340" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="cli" value="tools/ botplay-sagano · consume-unlocks · validate-cast" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="540" y="410" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="gGodot" value="Godot runtime  game/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#070d1c;strokeColor=#00e5ff;fontColor=#00e5ff;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=4;" vertex="1" parent="1"><mxGeometry x="990" y="160" width="380" height="320" as="geometry"/></mxCell>
+        <mxCell id="gunlock" value="UnlockReader" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1010" y="200" width="340" height="40" as="geometry"/></mxCell>
+        <mxCell id="boot" value="main_boot.gd → AssetGate
+(needs assets.lock.json)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1010" y="255" width="340" height="50" as="geometry"/></mxCell>
+        <mxCell id="scene" value="sagano_scene.gd → SafePaths → LevelLoader" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1010" y="320" width="340" height="44" as="geometry"/></mxCell>
+        <mxCell id="gmirror" value="CastLoader · MissionLoader
+CraftStation · SaganoBot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1010" y="380" width="340" height="56" as="geometry"/></mxCell>
+        <mxCell id="quit" value="quit(2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a0710;strokeColor=#ff4d6d;fontColor=#ff4d6d;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1400" y="265" width="90" height="30" as="geometry"/></mxCell>
+        <mxCell id="gt" value="tools/run_tests.sh
+game/tests/test_*.gd" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1010" y="540" width="340" height="56" as="geometry"/></mxCell>
+        <mxCell id="nt" value="node --test
+unit · system · integration · security" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="520" y="540" width="400" height="56" as="geometry"/></mxCell>
+        <mxCell id="gate" value="scripts/verify.sh → VERIFY OK" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fillColor=#02121a;strokeColor=#00ff9d;fontColor=#00ff9d;fontStyle=1;fontFamily=Courier New;size=0.1;" vertex="1" parent="1"><mxGeometry x="620" y="680" width="420" height="70" as="geometry"/></mxCell>
+        <mxCell id="e0" value="factory library install" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="assets" target="lib"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="mirrored" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#00e5ff;dashed=1;fontColor=#94a3b8;fontSize=10;endArrow=open;" edge="1" parent="1" source="contracts" target="gCore"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="mirrored" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#00e5ff;dashed=1;fontColor=#94a3b8;fontSize=10;endArrow=open;" edge="1" parent="1" source="contracts" target="gGodot"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="data" target="jcast"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="jcast" target="jsim"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="jsim" target="cli"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="drops" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="pallet" target="junlock"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="drops" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="pallet" target="gunlock"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="missing lock" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="boot" target="quit"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="gCore" target="nt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="gGodot" target="gt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="nt" target="gate"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="gt" target="gate"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,13 @@
+flowchart TD
+  A[factory library verify] --> B[validate-cast.mjs<br/>TC-01]
+  B --> C[unit tests<br/>TC-01 TC-03 TC-04 + unlocks]
+  C --> D[system test<br/>TC-02 Sagano]
+  D --> E[integration tests<br/>TC-05 TC-06 + Pages sync]
+  E --> F[security tests<br/>TC-07 + unlock paths]
+  F --> G[botplay CLI smoke]
+  G --> H[consume-unlocks CLI<br/>fixture dir]
+  H --> I[tools/run_tests.sh<br/>Godot headless]
+  I --> OK([VERIFY OK])
+  A -. any failure .-> X([stop, non-zero exit])
+  E -.-> X
+  I -.-> X

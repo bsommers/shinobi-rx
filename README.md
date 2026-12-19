@@ -1,28 +1,59 @@
+<p align="center"><img src="docs/assets/logo.png" alt="Mam's Club: Shinobi Rx — The Prescription of Shadows" width="900"></p>
+
 # Mam's Club: Shinobi Rx
 
-**The Prescription of Shadows** — 3D third-person cyber-shinobi stealth.
+**The Prescription of Shadows** — 3D third-person cyber-shinobi stealth on Godot 4.7. Cyber-shinobi pharmacists infiltrate feudal fortresses, gather reagents, synthesize antidotes and deliver the cure for Shogun Orochi's Shadow Plague.
+
+**Site:** [bsommers.github.io/shinobi-rx](https://bsommers.github.io/shinobi-rx/) — gallery, cast, searchable explorer, and every doc rendered in-page (source in [`docs/index.html`](docs/index.html), built by [`site-src/`](site-src/)).
+
+## Features
+
+- **Playable MVP slice:** Wholesome Fort hub with an alembic, the Sagano bamboo infiltration level, and the loop scout → craft scout-tonic → infiltrate → gather Night-Lotus → deliver.
+- **Shared cast:** Ned, Neo, Kiko and Benkai (playable) and Shogun Orochi, installed from the hash-locked [shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets) library.
+- **Contract-first:** JSON Schemas in `contracts/`, mirrored by zero-dependency JS validators in `src/core/` and GDScript companions in `game/scripts/`.
+- **Deterministic botplay:** the same seed produces byte-identical JSON (TC-05).
+- **Cross-progression:** consumes unlock drops from the companion arcade [Pallet Runner](https://github.com/bsommers/pallet-runner), with strict limits on untrusted files.
+- **One gate:** `scripts/verify.sh` runs the asset lock check, Node contract/system/integration/security tests, CLI smokes and headless Godot tests.
+
+## Quickstart
+
+```bash
+git clone https://github.com/bsommers/shinobi-rx && cd shinobi-rx
+tools/install_godot.sh                          # once: Godot 4.7 into .tools/
+FACTORY_BIN=/path/to/factory scripts/verify.sh  # full gate → VERIFY OK
+node tools/botplay-sagano.mjs --seed 1          # headless mission run → JSON
+tools/godot.sh --path game                      # play
+```
+
+## CLI reference
+
+| Command | Purpose | Key flags |
+|---|---|---|
+| `scripts/verify.sh` | Full verify gate | env `FACTORY_BIN` |
+| `node tools/botplay-sagano.mjs` | Headless Sagano run; exit 0 when cleared | `--seed N`, `--cast <id>` |
+| `node tools/consume-unlocks.mjs` | Apply Pallet Runner unlock drops; prints `{applied, skipped, state}` | `--dir PATH` |
+| `node tools/validate-cast.mjs` | Validate `data/cast.json` and resolve library ids | `--library PATH` |
+| `tools/run_tests.sh` | Headless Godot tests | `[filter]` |
+| `tools/godot.sh` | Project-local Godot wrapper | env `GODOT_BIN` |
+| `tools/shot.sh` | Render one GPU frame to PNG | `--size`, `--frames`, `--cam` |
+| `tools/build.sh` | Export builds | `linux\|windows\|macos\|all` |
+| `npm test` | Node test tiers only | |
+
+Full flags, environment variables and exit codes: [docs/running.md](docs/running.md).
+
+## Documentation
 
 | Doc | Role |
 |---|---|
-| [spec.md](spec.md) | What/why |
-| [plan.md](plan.md) | Contract-first implementation plan |
-| [research.md](research.md) | Engine decision (Godot 4 locked) |
-| [data-model.md](data-model.md) | Entities |
-| [contracts/](contracts/) | Schemas |
-| [tasks.md](tasks.md) | Ordered tasks |
-| [quickstart.md](quickstart.md) | How to see it work |
-| [docs/GENRE.md](docs/GENRE.md) | mystery-action-3d scaffold notes |
-| [spec/](spec/) | Pitch + cast/look notes from Gemini export |
+| [docs/purpose.md](docs/purpose.md) | What and why, threat model |
+| [docs/architecture.md](docs/architecture.md) | Layers, module map, flows, storage |
+| [docs/running.md](docs/running.md) | Install, run, flags, env vars, exit codes |
+| [docs/how-to.md](docs/how-to.md) | Recipes, debugging, troubleshooting |
+| [docs/subsystems/](docs/README.md#subsystems) | Mission loop, cross-progression, assets and safe paths |
+| [docs/diagrams/](docs/diagrams/README.md) | ASCII, Mermaid and draw.io diagrams |
+| [spec.md](spec.md) · [plan.md](plan.md) · [research.md](research.md) · [data-model.md](data-model.md) · [tasks.md](tasks.md) · [quickstart.md](quickstart.md) | Original spec, contract-first plan, engine decision, entities, tasks, walkthrough |
+| [contracts/](contracts/) · [spec/](spec/) | Schemas; pitch and cast/look notes |
 
-## Run
-
-```bash
-tools/install_godot.sh          # once — project-local Godot 4.7 in .tools/
-scripts/verify.sh               # library.verify + TC-06 + headless Godot tests
-tools/godot.sh --path game      # editor / play main scene
-```
-
-Godot project lives in `game/`. Shared cast & looks are installed under `assets/library/` from [bsommers/shinobi-rx-assets](https://github.com/bsommers/shinobi-rx-assets) (`assets.lock.json`).  
-Companion arcade: [bsommers/pallet-runner](https://github.com/bsommers/pallet-runner).
+Godot project lives in `game/`. Shared cast & looks are installed under `assets/library/` (`assets.lock.json`).
 
 License: [Apache-2.0](LICENSE). See [CREDITS.md](CREDITS.md) for installed asset attribution.

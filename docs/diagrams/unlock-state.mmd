@@ -1,0 +1,22 @@
+stateDiagram-v2
+  [*] --> Listed: readdir(dir)
+  Listed --> Ignored: name not *.json
+  Listed --> Unsafe: key rule fails
+  Listed --> OverLimit: more than 256 files
+  Listed --> Sized: safe name
+  Sized --> TooBig: over 16 KiB
+  Sized --> Parsed: JSON.parse
+  Parsed --> Invalid: validateUnlock fails
+  Parsed --> Valid: ok
+  Valid --> Seen: key already in unlocks
+  Valid --> Fresh: new key
+  Seen --> Recorded: refresh record, no grant
+  Fresh --> Granted: potion adds item / inventory-slot adds slot
+  Granted --> Recorded
+  Unsafe --> Skipped
+  OverLimit --> Skipped
+  TooBig --> Skipped
+  Invalid --> Skipped
+  Ignored --> [*]
+  Skipped --> [*]
+  Recorded --> [*]

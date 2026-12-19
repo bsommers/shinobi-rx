@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  participant CLI as tools/botplay-sagano.mjs
+  participant Sim as runSaganoLoop
+  participant Mission as mission.js
+  participant Recipe as recipe.js
+  participant RNG as mulberry32(seed)
+  CLI->>Sim: mission, cast, recipe, seed, castId
+  Sim->>Mission: validateMission(mission, cast)
+  alt invalid mission or unknown castId
+    Sim-->>CLI: status "rejected" (exit 1)
+  end
+  Sim->>Sim: scout: spirit-water 1, bamboo-fiber 1
+  Sim->>Recipe: craft(scout-tonic, inventory)
+  alt craft fails
+    Sim-->>CLI: status "failed" (exit 1)
+  end
+  Sim->>RNG: scoutEncounters = floor(rng*3)
+  Sim->>RNG: bonus = floor(rng*2)
+  Sim->>Sim: gather night-lotus = goal + bonus
+  Sim->>Sim: deliver to wholesome-fort
+  Sim-->>CLI: stable-key JSON, status "cleared" (exit 0)

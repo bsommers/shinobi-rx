@@ -1,0 +1,20 @@
+flowchart TB
+  Assets[(shinobi-rx-assets)] -->|factory library install| Lib[assets/library<br/>assets.lock.json]
+  Pallet[(pallet-runner)] -->|out/unlocks/*.json| Drops[unlock drops]
+  Contracts[contracts/*.schema.json<br/>cast · mission · recipe · look-ref · cross-progression]
+  Data[data/<br/>cast · missions · recipes · levels]
+  Core[src/ Node core<br/>cast · mission · recipe · paths<br/>unlock-reader · sagano-loop]
+  Godot[game/ Godot 4.7<br/>AssetGate · SafePaths · LevelLoader<br/>CraftStation · SaganoBot · UnlockReader]
+
+  Contracts -.->|mirrored| Core
+  Contracts -.->|mirrored| Godot
+  Data --> Core
+  Data --> Godot
+  Lib --> Godot
+  Drops --> Core
+  Drops --> Godot
+
+  Core --> NT[node --test + tools/*.mjs CLIs]
+  Godot --> GT[tools/run_tests.sh]
+  NT --> Gate{{scripts/verify.sh → VERIFY OK}}
+  GT --> Gate

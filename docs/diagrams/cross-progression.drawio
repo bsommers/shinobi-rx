@@ -1,0 +1,39 @@
+<mxfile host="tools/diagrams.mjs" type="device">
+  <diagram id="cross-progression" name="cross-progression">
+    <mxGraphModel dx="1460" dy="560" grid="1" gridSize="10" guides="1" page="1" pageWidth="1460" pageHeight="560" background="#050811" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="writer" value="pallet-runner
+tools/write-unlock.mjs" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#00ff9d;fontColor=#00ff9d;fontFamily=Courier New;fontSize=11;size=8;" vertex="1" parent="1"><mxGeometry x="40" y="60" width="200" height="70" as="geometry"/></mxCell>
+        <mxCell id="dir" value="out/unlocks/&lt;key&gt;.json
+(last write wins)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="300" y="70" width="220" height="50" as="geometry"/></mxCell>
+        <mxCell id="load" value="loadUnlocks(dir, fs)
+*.json · key == name
+≤256 files · ≤16 KiB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="580" y="50" width="240" height="90" as="geometry"/></mxCell>
+        <mxCell id="skip" value="skipped[]
+{ file, errors }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a0710;strokeColor=#ff4d6d;fontColor=#ff4d6d;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="600" y="200" width="200" height="50" as="geometry"/></mxCell>
+        <mxCell id="apply" value="applyUnlocks(state, records)
+validateUnlock → apply" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="880" y="60" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="cos" value="cosmetic / weapon-skin
+→ unlocks[key]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="760" y="300" width="200" height="50" as="geometry"/></mxCell>
+        <mxCell id="pot" value="potion
+→ unlocks[key] + item ×1..99" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="980" y="300" width="220" height="50" as="geometry"/></mxCell>
+        <mxCell id="slot" value="inventory-slot
+→ unlocks[key] + slots+1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0a1a2e;strokeColor=#38bdf8;fontColor=#f0f6fc;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1220" y="300" width="200" height="50" as="geometry"/></mxCell>
+        <mxCell id="state" value="{ inventory, unlocks, slots }
+grants once per key" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fillColor=#02121a;strokeColor=#00ff9d;fontColor=#00ff9d;fontStyle=1;fontFamily=Courier New;size=0.1;" vertex="1" parent="1"><mxGeometry x="960" y="440" width="280" height="70" as="geometry"/></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="writer" target="dir"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="dir" target="load"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="unsafe / too big / invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="load" target="skip"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="records (sorted)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="load" target="apply"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="apply" target="cos"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="apply" target="pot"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="apply" target="slot"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="cos" target="state"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="pot" target="state"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#94a3b8;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="slot" target="state"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

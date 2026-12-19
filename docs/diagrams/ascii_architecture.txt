@@ -1,0 +1,74 @@
+SHINOBI RX — SYSTEM ARCHITECTURE
+================================
+
+  shinobi-rx-assets (GitHub)                       pallet-runner (sibling repo)
+  ┌───────────────────────────┐                    ┌─────────────────────────────────┐
+  │ character bibles, looks   │                    │ tools/write-unlock.mjs          │
+  └─────────────┬─────────────┘                    │   └─► out/unlocks/<key>.json    │
+                │ factory library install          └───────────────┬─────────────────┘
+                ▼                                                  │ untrusted drops
+  ┌──────────────────────────────────────────────────────────────┐ │
+  │ REPO DATA                                                    │ │
+  │  assets/library/<id>/{asset,bible,look}.json, *.png          │ │
+  │  assets.lock.json  (sha256 per file)                         │ │
+  │  data/cast.json  data/missions/  data/recipes/  data/levels/ │ │
+  └──────┬──────────────────────────────────────────┬────────────┘ │
+         │ validated against                        │              │
+         ▼                                          │              │
+  ┌───────────────────────────────┐                 │              │
+  │ CONTRACTS  contracts/*.json   │                 │              │
+  │  cast · mission · recipe ·    │                 │              │
+  │  look-ref · cross-progression │                 │              │
+  └──────┬───────────────┬────────┘                 │              │
+         │ mirrored by   │ mirrored by              │              │
+         ▼               ▼                          ▼              ▼
+  ┌──────────────────────────────┐   ┌──────────────────────────────────────────┐
+  │ NODE CORE  src/ (zero-dep)   │   │ GODOT RUNTIME  game/  (Godot 4.7)        │
+  │                              │   │                                          │
+  │ core/cast.js      TC-01      │   │ main.tscn ─► main_boot.gd                │
+  │ core/mission.js   TC-04      │   │              └─► AssetGate ──(fail)──► quit(2)
+  │ core/recipe.js    TC-03      │   │ sagano.tscn ─► sagano_scene.gd           │
+  │ core/paths.js     TC-07      │   │              ├─► SafePaths (levelId)     │
+  │ core/cross-progression.js    │   │              └─► LevelLoader             │
+  │ core/unlock-reader.js ◄──────┼───┼── drops        pieces/triggers/hazards/  │
+  │ sim/sagano-loop.js TC-02/05  │   │                 checkpoints/spawns       │
+  │   mulberry32(seed)           │   │ CastLoader · MissionLoader · CraftStation│
+  │                              │   │ SaganoBot · UnlockReader ◄── drops       │
+  └──────┬───────────────────────┘   └──────────────────┬───────────────────────┘
+         │                                              │
+         ▼                                              ▼
+  ┌──────────────────────────────┐   ┌──────────────────────────────────────────┐
+  │ CLIs  tools/                 │   │ HEADLESS TESTS  tools/run_tests.sh       │
+  │  botplay-sagano.mjs  → JSON  │   │  game/tests/test_*.gd (extends test_base)│
+  │  consume-unlocks.mjs → JSON  │   └──────────────────┬───────────────────────┘
+  │  validate-cast.mjs           │                      │
+  └──────┬───────────────────────┘                      │
+         ▼                                              ▼
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │ VERIFY GATE  scripts/verify.sh                                           │
+  │  library.verify → cast → unit → system → integration → security →        │
+  │  botplay CLI → consume-unlocks CLI → Godot headless → "VERIFY OK"        │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+
+SAVE STATE (cross-progression)
+==============================
+
+  out/unlocks/*.json ─► loadUnlocks(dir, fs)            ─► applyUnlocks(state, records)
+                         · *.json only, sorted             · cosmetic/weapon-skin → unlocks[key]
+                         · key == file name                · potion → unlocks[key] + inventory grant (1..99)
+                         · ≤256 files, ≤16 KiB each        · inventory-slot → unlocks[key] + slots+1
+                         · bad file → skipped[]            · grants once per key (idempotent)
+                                                         ▼
+                                     { inventory: {itemId: n}, unlocks: {key: record}, slots: n }
+
+
+PAGES SITE
+==========
+
+  README/spec/plan/... ─┐                       site-src/md-viewer.ts ─┐
+  data/, contracts/,    ├─► site-src/sync.mjs ─► docs/project/*.md      ├─► esbuild ─► docs/assets/js/
+  plan.md TC table,     │                       docs/assets/catalog.json│
+  tools/ headers       ─┘                       docs/assets/cast/*.jpg  │   site-src/site.ts ─┘
+                                                                         ▼
+                                    docs/index.html  (GitHub Pages: branch main, folder /docs)
