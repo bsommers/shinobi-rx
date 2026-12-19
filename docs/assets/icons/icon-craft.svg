@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Shinobi Rx — craft</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#070d1c" stroke="#00e5ff" stroke-width="2"/>
+  <path d="M20 4V60M36 4V60M52 4V60M4 20H60M4 36H60M4 52H60" stroke="#00e5ff" stroke-opacity="0.08" stroke-width="1"/>
+  <g fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 14H37M29 14V26L18 46A4 4 0 0 0 22 52H42A4 4 0 0 0 46 46L35 26V14"/><path d="M22 42H42" stroke="#00ff9d"/></g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Shinobi Rx</title>
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#050a14"/>
+  <path d="M32 0V512M64 0V512M96 0V512M128 0V512M160 0V512M192 0V512M224 0V512M256 0V512M288 0V512M320 0V512M352 0V512M384 0V512M416 0V512M448 0V512M480 0V512M0 32H512M0 64H512M0 96H512M0 128H512M0 160H512M0 192H512M0 224H512M0 256H512M0 288H512M0 320H512M0 352H512M0 384H512M0 416H512M0 448H512M0 480H512" stroke="#00e5ff" stroke-opacity="0.07" stroke-width="2" fill="none"/>
+  <rect x="8" y="8" width="496" height="496" rx="90" fill="none" stroke="#00e5ff" stroke-opacity="0.35" stroke-width="4"/>
+  
+  <g filter="url(#glow)" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="256,56 429.2,156 429.2,356 256,456 82.8,356 82.8,156" fill="none" stroke="#00e5ff" stroke-width="14"/>
+    <polygon points="344,103.6 432,256 344,408.4 168,408.4 80,256 168,103.6" fill="none" stroke="#38bdf8" stroke-width="12" stroke-opacity="0.55" stroke-dasharray="28 22"/>
+    <path d="M256 256L215,215L256,98L293.4,172L297,215ZM256 256L297,215L414,256L340,293.4L297,297ZM256 256L297,297L256,414L218.6,340L215,297ZM256 256L215,297L98,256L172,218.6L215,215Z" fill="#0a1a2e" stroke="#00e5ff" stroke-width="12"/>
+    <circle cx="256" cy="256" r="50" fill="#050a14" stroke="#00ff9d" stroke-width="12"/>
+    <path d="M256 228V284M228 256H284" stroke="#00ff9d" stroke-width="16"/>
+    <circle cx="256" cy="56" r="14" fill="#00ff9d"/><circle cx="429.2" cy="156" r="14" fill="#00ff9d"/><circle cx="429.2" cy="356" r="14" fill="#00ff9d"/><circle cx="256" cy="456" r="14" fill="#00ff9d"/><circle cx="82.8" cy="356" r="14" fill="#00ff9d"/><circle cx="82.8" cy="156" r="14" fill="#00ff9d"/>
+  </g>
+</svg>
