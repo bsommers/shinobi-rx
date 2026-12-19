@@ -1,0 +1,483 @@
+{
+  "repo": "bsommers/shinobi-rx",
+  "branch": "main",
+  "engine": "Godot 4.7",
+  "license": "Apache-2.0",
+  "counts": {
+    "cast": 5,
+    "mission": 1,
+    "recipe": 1,
+    "level": 1,
+    "contract": 5,
+    "test": 7,
+    "tool": 24
+  },
+  "entries": [
+    {
+      "category": "cast",
+      "id": "ned",
+      "title": "Ned — The Master Healer",
+      "summary": "tactical support, antidote smoke, cyber-HUD analysis, tranquilizer ninjatō",
+      "tags": [
+        "guild-master",
+        "playable"
+      ],
+      "image": "assets/cast/ned.jpg",
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/cast.json"
+    },
+    {
+      "category": "cast",
+      "id": "neo",
+      "title": "Neo — The Silent Extraction Specialist",
+      "summary": "pure stealth, wall climb, grappling IV-wire, knockout darts",
+      "tags": [
+        "infiltrator",
+        "playable"
+      ],
+      "image": "assets/cast/neo.jpg",
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/cast.json"
+    },
+    {
+      "category": "cast",
+      "id": "kiko",
+      "title": "Kiko — The Herbologist Bomber",
+      "summary": "area control, gas traps, flash powder, healing totems",
+      "tags": [
+        "demolitions-flora",
+        "playable"
+      ],
+      "image": "assets/cast/kiko.jpg",
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/cast.json"
+    },
+    {
+      "category": "cast",
+      "id": "benkai",
+      "title": "Benkai — The Heavy Courier",
+      "summary": "high health, shields, crowd clear, haul crates",
+      "tags": [
+        "vanguard",
+        "playable"
+      ],
+      "image": "assets/cast/benkai.jpg",
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/cast.json"
+    },
+    {
+      "category": "cast",
+      "id": "orochi",
+      "title": "Shogun Orochi — Shogun of the Shadow Plague",
+      "summary": "black/crimson lacquered ō-yoroi, horned kabuto with orochi crescent, purple-gold jinbaori, daisho",
+      "tags": [
+        "antagonist"
+      ],
+      "image": "assets/cast/orochi.jpg",
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/cast.json"
+    },
+    {
+      "category": "mission",
+      "id": "sagano",
+      "title": "Bamboo Sea of Sagano",
+      "summary": "infiltrate bamboo-sea → gather night-lotus ×3 → deliver wholesome-fort",
+      "tags": [
+        "level:sagano-bamboo",
+        "neo",
+        "kiko",
+        "benkai",
+        "ned"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/missions/sagano.json"
+    },
+    {
+      "category": "recipe",
+      "id": "scout-tonic",
+      "title": "Scout Tonic",
+      "summary": "spirit-water ×1 + bamboo-fiber ×1 → scout-tonic ×1",
+      "tags": [
+        "station:alembic"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/recipes/scout-tonic.json"
+    },
+    {
+      "category": "level",
+      "id": "sagano-bamboo",
+      "title": "Bamboo Sea of Sagano",
+      "summary": "3 pieces, 2 spawns, 2 triggers, 1 hazards, 1 checkpoints",
+      "tags": [
+        "level3d"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/levels/sagano-bamboo.json"
+    },
+    {
+      "category": "contract",
+      "id": "cast",
+      "title": "Shinobi Rx cast roster",
+      "summary": "JSON Schema: contracts/cast.schema.json",
+      "tags": [
+        "schema"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/contracts/cast.schema.json"
+    },
+    {
+      "category": "contract",
+      "id": "cross-progression",
+      "title": "Unlock payload from Pallet Runner into Shinobi Rx",
+      "summary": "JSON Schema: contracts/cross-progression.schema.json",
+      "tags": [
+        "schema"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/contracts/cross-progression.schema.json"
+    },
+    {
+      "category": "contract",
+      "id": "look-ref",
+      "title": "Look composition reference for generators",
+      "summary": "JSON Schema: contracts/look-ref.schema.json",
+      "tags": [
+        "schema"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/contracts/look-ref.schema.json"
+    },
+    {
+      "category": "contract",
+      "id": "mission",
+      "title": "Shinobi Rx mission",
+      "summary": "JSON Schema: contracts/mission.schema.json",
+      "tags": [
+        "schema"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/contracts/mission.schema.json"
+    },
+    {
+      "category": "contract",
+      "id": "recipe",
+      "title": "Antidote / tonic recipe",
+      "summary": "JSON Schema: contracts/recipe.schema.json",
+      "tags": [
+        "schema"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/contracts/recipe.schema.json"
+    },
+    {
+      "category": "test",
+      "id": "TC-01",
+      "title": "TC-01 · Load cast JSON with 4 heroes + Orochi ref",
+      "summary": "All ids resolve to library assets",
+      "tags": [
+        "happy",
+        "unit",
+        "test/unit/cast.test.mjs"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/test/unit/cast.test.mjs"
+    },
+    {
+      "category": "test",
+      "id": "TC-02",
+      "title": "TC-02 · Mission Sagano harvest completes under bot",
+      "summary": "status=cleared, Night-Lotus count ≥ goal",
+      "tags": [
+        "happy",
+        "system",
+        "test/system/sagano-mission.test.mjs"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/test/system/sagano-mission.test.mjs"
+    },
+    {
+      "category": "test",
+      "id": "TC-03",
+      "title": "TC-03 · Empty recipe ingredients",
+      "summary": "Typed validation error; no craft",
+      "tags": [
+        "boundary",
+        "unit",
+        "test/unit/recipe.test.mjs"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/test/unit/recipe.test.mjs"
+    },
+    {
+      "category": "test",
+      "id": "TC-04",
+      "title": "TC-04 · Mission references unknown character id",
+      "summary": "Fail validate; do not start",
+      "tags": [
+        "negative",
+        "unit",
+        "test/unit/mission.test.mjs"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/test/unit/mission.test.mjs"
+    },
+    {
+      "category": "test",
+      "id": "TC-05",
+      "title": "TC-05 · Replay same seed botplay twice",
+      "summary": "Byte-identical summary JSON",
+      "tags": [
+        "idempotency",
+        "integration",
+        "test/integration/botplay-seed.test.mjs"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/test/integration/botplay-seed.test.mjs"
+    },
+    {
+      "category": "test",
+      "id": "TC-06",
+      "title": "TC-06 · Missing library asset on install",
+      "summary": "library.verify fails; game refuses start",
+      "tags": [
+        "fault",
+        "integration",
+        "test/integration/assets-lock.test.mjs"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/test/integration/assets-lock.test.mjs"
+    },
+    {
+      "category": "test",
+      "id": "TC-07",
+      "title": "TC-07 · Path traversal in mission asset path",
+      "summary": "Rejected by safe path rules",
+      "tags": [
+        "security",
+        "test/security/paths.test.mjs"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/test/security/paths.test.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "ab_bench.sh",
+      "title": "tools/ab_bench.sh",
+      "summary": "tools/ab_bench.sh <level> <binA> <binB> [runs=10] [frames=300]",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/ab_bench.sh"
+    },
+    {
+      "category": "tool",
+      "id": "bench.sh",
+      "title": "tools/bench.sh",
+      "summary": "tools/bench.sh <level|all> [extra args]  -- frame-time benchmark (vsync off) under private Xvfb; prints one BENCH line per level.",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/bench.sh"
+    },
+    {
+      "category": "tool",
+      "id": "botplay-sagano.mjs",
+      "title": "tools/botplay-sagano.mjs",
+      "summary": "Headless Sagano loop (Task 3). Prints one JSON summary line (TC-02 / TC-05).",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/botplay-sagano.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "brand.mjs",
+      "title": "tools/brand.mjs",
+      "summary": "Generates the Shinobi Rx brand kit (hero banner, square icon, category icons)",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/brand.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "build.sh",
+      "title": "tools/build.sh",
+      "summary": "tools/build.sh linux|windows|macos|all [--debug]",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/build.sh"
+    },
+    {
+      "category": "tool",
+      "id": "consume-unlocks.mjs",
+      "title": "tools/consume-unlocks.mjs",
+      "summary": "Consume Pallet Runner unlock drops into a fresh Shinobi state and print one JSON summary line (Task 5).",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/consume-unlocks.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "contact_sheet.sh",
+      "title": "tools/contact_sheet.sh",
+      "summary": "tools/sheet.sh <out.jpg> <cols> <img...>   Contact sheet of any screenshots (labels = file names).",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/contact_sheet.sh"
+    },
+    {
+      "category": "tool",
+      "id": "cutscene_sheet.sh",
+      "title": "tools/cutscene_sheet.sh",
+      "summary": "tools/cutscene_sheet.sh <summon_id|all> [encounter] [outdir]   Captures 4 frames of a summon cinematic on the",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/cutscene_sheet.sh"
+    },
+    {
+      "category": "tool",
+      "id": "diagrams.mjs",
+      "title": "tools/diagrams.mjs",
+      "summary": "Writes the draw.io diagrams in docs/diagrams/ from the node/edge lists below, then renders",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/diagrams.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "fetch_assets.mjs",
+      "title": "tools/fetch_assets.mjs",
+      "summary": "Zero-dep CC0 asset fetcher (Poly Haven + ambientCG). Idempotent/resumable.",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/fetch_assets.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "fetch_textures.mjs",
+      "title": "tools/fetch_textures.mjs",
+      "summary": "Zero-dep CC0 PBR texture + HDRI fetcher (Poly Haven API). Failures are logged and skipped (non-fatal).",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/fetch_textures.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "godot.sh",
+      "title": "tools/godot.sh",
+      "summary": "Project-local Godot wrapper. Binary: $GODOT_BIN, else .tools/godot/Godot_v*_linux.x86_64 (see tools/install_godot.sh).",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/godot.sh"
+    },
+    {
+      "category": "tool",
+      "id": "install_godot.sh",
+      "title": "tools/install_godot.sh",
+      "summary": "Download the Godot editor (MIT) into .tools/godot. usage: tools/install_godot.sh [version, default 4.7.2]",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/install_godot.sh"
+    },
+    {
+      "category": "tool",
+      "id": "labeled-sheet.mjs",
+      "title": "tools/labeled-sheet.mjs",
+      "summary": "Labeled contact sheet. Captions are drawn here so they stay exact.",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/labeled-sheet.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "minifig.mjs",
+      "title": "tools/minifig.mjs",
+      "summary": "Construction-toy minifigure specs from a picture or a text description.",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/minifig.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "qa.sh",
+      "title": "tools/qa.sh",
+      "summary": "Headless playthrough QA: tools/qa.sh [level|all] [--limit=SECONDS] [--secrets] [--shots]",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/qa.sh"
+    },
+    {
+      "category": "tool",
+      "id": "register-medieval-library.mjs",
+      "title": "tools/register-medieval-library.mjs",
+      "summary": "Fingerprint the medieval theme into examples/medieval-audio.",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/register-medieval-library.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "render-medieval-audio.mjs",
+      "title": "tools/render-medieval-audio.mjs",
+      "summary": "Render the medieval bed and sword-clash to WAV. No network.",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/render-medieval-audio.mjs"
+    },
+    {
+      "category": "tool",
+      "id": "run_tests.sh",
+      "title": "tools/run_tests.sh",
+      "summary": "Run all headless logic tests (game/tests/test_*.gd). Optional arg: substring filter on file/method name.",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/run_tests.sh"
+    },
+    {
+      "category": "tool",
+      "id": "shot.sh",
+      "title": "tools/shot.sh",
+      "summary": "Render ONE real GPU frame of a scene or level to PNG without a window on the user's desktop.",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/shot.sh"
+    },
+    {
+      "category": "tool",
+      "id": "shot_bevy.sh",
+      "title": "tools/shot_bevy.sh",
+      "summary": "tools/shot_bevy.sh <level-arg> out.png  -- headless GPU screenshot of a Bevy game in a private Xvfb (never the desktop).",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/shot_bevy.sh"
+    },
+    {
+      "category": "tool",
+      "id": "smoke_linux.sh",
+      "title": "tools/smoke_linux.sh",
+      "summary": "tools/smoke_linux.sh [tarball]   Unpacks the SHIPPED tarball into a fresh temp dir and runs it headless",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/smoke_linux.sh"
+    },
+    {
+      "category": "tool",
+      "id": "smoke_windows.sh",
+      "title": "tools/smoke_windows.sh",
+      "summary": "tools/smoke_windows.sh [zip]   Windows VM (~/src/infra/win-devvm) smoke: push zip, verify sha256, extract,",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/smoke_windows.sh"
+    },
+    {
+      "category": "tool",
+      "id": "validate-cast.mjs",
+      "title": "tools/validate-cast.mjs",
+      "summary": "Validate data/cast.json against contracts/cast.schema.json (mirrored in src/core/cast.js)",
+      "tags": [
+        "node"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/validate-cast.mjs"
+    }
+  ]
+}
