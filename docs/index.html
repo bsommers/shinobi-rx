@@ -44,6 +44,7 @@
       </div>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/bsommers/shinobi-rx" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="?doc=TESTING.md" data-md="TESTING.md">Playtest guide</a>
         <a class="btn" href="?doc=project/quickstart.md" data-md="project/quickstart.md">Quickstart guide</a>
         <a class="btn" href="?doc=project/spec.md" data-md="project/spec.md">Read the spec</a>
       </div>
@@ -68,6 +69,18 @@
       <h2>Gallery</h2>
       <p class="sub">Renders, diagrams and brand art from the repository. Select any image to enlarge it.</p>
       <div class="gallery">
+        <figure class="card shot wide">
+          <button type="button" class="zoom" data-zoom="screenshots/play.png" data-caption="Playable Sagano mission: HUD objective, guard sight cones (yellow), Night-Lotus pickups (pink), extraction beacon (blue)">
+            <img src="screenshots/play.png" alt="Playable Sagano mission with HUD, guard sight cones and pickups" loading="lazy" width="1024" height="576">
+          </button>
+          <figcaption><b>Playable Sagano mission</b><span>HUD objective, guard sight cones, Night-Lotus pickups and the extraction beacon. From the exported Linux build.</span></figcaption>
+        </figure>
+        <figure class="card shot wide">
+          <button type="button" class="zoom" data-zoom="screenshots/title.png" data-caption="Title screen: mission briefing, Play and Quit">
+            <img src="screenshots/title.png" alt="Shinobi Rx title screen" loading="lazy" width="1024" height="576">
+          </button>
+          <figcaption><b>Title screen</b><span>Mission briefing and controls; the AssetGate check runs before it.</span></figcaption>
+        </figure>
         <figure class="card shot wide">
           <button type="button" class="zoom" data-zoom="screenshots/sagano.png" data-caption="Sagano bamboo infiltration level, greybox — one real GPU frame from tools/shot.sh">
             <img src="screenshots/sagano.png" alt="Sagano bamboo level render" loading="lazy" width="1280" height="720">
@@ -161,8 +174,13 @@
         </div>
         <div class="card recipe">
           <h3>Play in the editor</h3>
-          <p>Opens the Godot project in <code>game/</code> and runs the main scene.</p>
+          <p>Opens the Godot project in <code>game/</code> on the title screen; Play starts the Sagano mission.</p>
           <div class="term"><pre id="r-play"><code>tools/godot.sh --path game</code></pre><button type="button" class="btn" data-copy="r-play">Copy</button></div>
+        </div>
+        <div class="card recipe">
+          <h3>Package for testers</h3>
+          <p>Exports the Linux desktop build to <code>dist/*-linux-x86_64.tar.gz</code> and smoke-tests the mission in it.</p>
+          <div class="term"><pre id="r-pkg"><code>tools/package_linux.sh && tools/smoke_linux.sh</code></pre><button type="button" class="btn" data-copy="r-pkg">Copy</button></div>
         </div>
         <div class="card recipe">
           <h3>Consume Pallet Runner unlocks</h3>
@@ -181,6 +199,7 @@
       <h2>Documentation</h2>
       <p class="sub">Every document renders here as it does on GitHub. Each card also offers the raw Markdown.</p>
       <div class="hub">
+        <div class="card doc"><img src="assets/icons/icon-verify.svg" alt="" width="40" height="40"><div><button type="button" class="doc-open" data-md="TESTING.md">Playtest guide</button><p>Launch the tester build, controls, and what to report.</p><a class="raw" href="TESTING.md" download>Download .md</a></div></div>
         <div class="card doc"><img src="assets/icons/icon-stealth.svg" alt="" width="40" height="40"><div><button type="button" class="doc-open" data-md="purpose.md">Purpose</button><p>What and why, non-goals, threat model and trust boundaries.</p><a class="raw" href="purpose.md" download>Download .md</a></div></div>
         <div class="card doc"><img src="assets/icons/icon-mission.svg" alt="" width="40" height="40"><div><button type="button" class="doc-open" data-md="architecture.md">Architecture</button><p>Contracts, Node core and Godot layers; module map, flows, storage.</p><a class="raw" href="architecture.md" download>Download .md</a></div></div>
         <div class="card doc"><img src="assets/icons/icon-unlocks.svg" alt="" width="40" height="40"><div><button type="button" class="doc-open" data-md="running.md">Running</button><p>Install, verify, play; CLI flags, env vars, exit codes.</p><a class="raw" href="running.md" download>Download .md</a></div></div>
@@ -207,7 +226,7 @@
 
   <footer class="footer">
     <p>Mam's Club: Shinobi Rx · <a href="https://github.com/bsommers/shinobi-rx/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a> ·
-      Companion arcade: <a href="https://github.com/bsommers/pallet-runner" target="_blank" rel="noopener">Pallet Runner</a> ·
+      Companion arcade: <a href="https://bsommers.github.io/pallet-runner/" target="_blank" rel="noopener">Pallet Runner</a> ·
       Assets: <a href="https://github.com/bsommers/shinobi-rx-assets" target="_blank" rel="noopener">shinobi-rx-assets</a></p>
   </footer>
 
