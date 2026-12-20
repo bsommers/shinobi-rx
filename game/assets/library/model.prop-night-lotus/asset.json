@@ -1,0 +1,43 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "model.prop-night-lotus",
+  "type": "model",
+  "name": "Night-Lotus",
+  "description": "Night-Lotus prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
+  "version": "1.0.0",
+  "license": "NOASSERTION",
+  "author": "Non",
+  "tags": [
+    "game:shinobi-rx",
+    "prop",
+    "period:feudal-japan"
+  ],
+  "format": "glb",
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Meshy API 2026-12-20",
+    "generator": "meshy",
+    "tool": "meshy-mcp",
+    "plan": "unknown",
+    "visibility": "private",
+    "jobId": "preview / refine 01a295b0-372a-70c9-9b2b-aff8ff925cfa / 01a295b1-569c-71c4-9340-9ae59e5c06f6",
+    "prompt": "A single glowing magenta night lotus flower with open petals on a round lily pad, stylized magical collectible game item",
+    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt."
+  },
+  "licenseInfo": {
+    "spdx": "NOASSERTION",
+    "status": "unknown",
+    "evidence": [
+      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
+    ]
+  },
+  "files": [
+    {
+      "path": "night_lotus.glb",
+      "sha256": "c9d88effd6bc3cbcf84df31a2a15189cbb1450a7409ef41a8b2edd9044723df3",
+      "bytes": 2447212
+    }
+  ],
+  "hash": "c0807042c125b4e1949844f3ce9e08183222b271ba3e35de07463ada55c147a2",
+  "contentId": "c0807042c125b4e1949844f3ce9e08183222b271ba3e35de07463ada55c147a2"
+}

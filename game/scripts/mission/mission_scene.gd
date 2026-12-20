@@ -10,10 +10,15 @@ const MissionState: GDScript = preload("res://scripts/mission/mission_state.gd")
 const Guard: GDScript = preload("res://scripts/mission/guard.gd")
 const Pickup: GDScript = preload("res://scripts/mission/pickup.gd")
 const Hud: GDScript = preload("res://scripts/mission/hud.gd")
+const PropFit: GDScript = preload("res://scripts/props/prop_fit.gd")
+const LookApply: GDScript = preload("res://scripts/look/look_apply.gd")
+const LOOK_DIR := "res://data/look/"
 const DEFAULT_MISSION := "sagano"
 ## Playable missions in title-screen order; each has data/missions/<id>.json.
 const MISSIONS: PackedStringArray = ["sagano", "castle"]
 const TITLE_SCENE := "res://scenes/title.tscn"
+## Rigged player model (Meshy, from assets/library/shinobi.neo.reference); replaces the capsule placeholder.
+const PLAYER_MODEL_SCENE := "res://scenes/characters/neo.tscn"
 const FALL_Y := -10.0
 
 ## Set by the title screen; "" means use `-- --mission=<id>` or the default.
@@ -23,6 +28,7 @@ var mission_id: String = ""
 var mission: Dictionary = {}
 var state: RefCounted
 var player: CharacterBody3D
+var player_model: Node3D
 var rig: Node3D
 var hud: CanvasLayer
 var guards: Array[Node3D] = []
@@ -31,6 +37,11 @@ var alembic: Area3D
 var paused: bool = false
 var unlock_dir_override: Variant = null
 var unlock_report: Dictionary = {}
+## Piece id -> fitted prop model node (pieces whose greybox mesh was swapped for a Meshy prop).
+var props: Dictionary = {}
+## The level's look/v1 lighting (empty when the level has no look file) and the lantern lights it added.
+var look: Dictionary = {}
+var lamps: Array[OmniLight3D] = []
 
 
 static func ensure_actions() -> void:
@@ -117,7 +128,7 @@ func _ready() -> void:
 	if recipe.is_empty():
 		return
 	_dress_level(level)
-	_dress_environment(level_id)
+	_dress_environment(level_id, level)
 	var goal: Dictionary = gather_objective(mission)
 	state = MissionState.new(recipe, goal.count, goal.target)
 	var udir: String = str(unlock_dir_override) if unlock_dir_override != null else UnlockReader.default_unlock_dir()
@@ -179,6 +190,10 @@ func _dress_level(level: Node) -> void:
 						var m := StandardMaterial3D.new()
 						m.albedo_color = palette[prefix]
 						(c as MeshInstance3D).material_override = m
+	for id: String in level.pieces:
+		for prefix: String in PropFit.PIECE_PROPS:
+			if id.begins_with(prefix):
+				_swap_prop(level.pieces[id], PropFit.PIECE_PROPS[prefix], id)
 	var ex: Node3D = level.triggers.get("extract-zone")
 	if ex != null:
 		var beacon := MeshInstance3D.new()
@@ -198,31 +213,77 @@ func _dress_level(level: Node) -> void:
 		add_child(beacon)
 
 
-## Per-level sky and fog over the scene's default (Sagano dusk).
-const LEVEL_ENV: Dictionary = {
-	"castle-courtyard": {
-		"sky_top": Color(0.05, 0.06, 0.16), "sky_horizon": Color(0.28, 0.3, 0.45),
-		"fog": Color(0.3, 0.33, 0.45), "fog_density": 0.018, "sun": 0.55,
-	},
-}
-
-
-func _dress_environment(level_id: String) -> void:
-	if not LEVEL_ENV.has(level_id):
+## Hides a greybox piece's box mesh and puts a Meshy prop stretched to the same box in its place (collision unchanged).
+func _swap_prop(piece: Node3D, prop: String, id: String) -> void:
+	var box: MeshInstance3D = null
+	for c: Node in piece.get_children():
+		if c is MeshInstance3D and (c as MeshInstance3D).mesh is BoxMesh:
+			box = c
+	if box == null:
 		return
-	var e: Dictionary = LEVEL_ENV[level_id]
+	var model: Node3D = PropFit.load_prop(prop)
+	if model == null:
+		return
+	var fitted: Node3D = PropFit.fit_box(model, (box.mesh as BoxMesh).size)
+	fitted.transform = box.transform * fitted.transform
+	PropFit.cast_shadows(fitted)
+	box.visible = false
+	piece.add_child(fitted)
+	props[id] = fitted
+
+
+## Per-level lighting from game/data/look/<level-id>.json (look/v1): look_apply.gd keys (ambient, volumetric fog,
+## glow, tonemap, SSAO) plus this game's sky, depth_fog, moon (the Sun light) and lamp (a warm light in every
+## stone lantern). Colours come from the asset library looks. A level without a look file keeps mission.tscn's values.
+func _dress_environment(level_id: String, level: Node) -> void:
+	var path: String = LOOK_DIR + level_id + ".json"
+	if not FileAccess.file_exists(path):
+		return
+	look = LookApply.load_look(path)
+	if look.is_empty():
+		return
 	var we: WorldEnvironment = get_node_or_null("Environment")
 	if we != null and we.environment != null:
 		var env: Environment = we.environment.duplicate(true)
+		LookApply.apply_look(env, look)
+		var sky: Dictionary = look.get("sky", {})
 		var sky_mat: ProceduralSkyMaterial = env.sky.sky_material
-		sky_mat.sky_top_color = e.sky_top
-		sky_mat.sky_horizon_color = e.sky_horizon
-		env.fog_light_color = e.fog
-		env.fog_density = e.fog_density
+		sky_mat.sky_top_color = LookApply._col(sky.get("top"), sky_mat.sky_top_color)
+		sky_mat.sky_horizon_color = LookApply._col(sky.get("horizon"), sky_mat.sky_horizon_color)
+		sky_mat.ground_horizon_color = LookApply._col(sky.get("ground_horizon"), sky_mat.ground_horizon_color)
+		sky_mat.ground_bottom_color = LookApply._col(sky.get("ground_bottom"), sky_mat.ground_bottom_color)
+		var fog: Dictionary = look.get("depth_fog", {})
+		env.fog_light_color = LookApply._col(fog.get("color"), env.fog_light_color)
+		env.fog_density = float(fog.get("density", env.fog_density))
 		we.environment = env
+	var moon: Dictionary = look.get("moon", {})
 	var sun: DirectionalLight3D = get_node_or_null("Sun")
-	if sun != null:
-		sun.light_energy = e.sun
+	if sun != null and not moon.is_empty():
+		sun.light_color = LookApply._col(moon.get("color"), sun.light_color)
+		sun.light_energy = float(moon.get("energy", sun.light_energy))
+	_add_lamps(level)
+
+
+## A warm OmniLight inside every stone lantern prop (pieces with ids "stone-lantern-*").
+func _add_lamps(level: Node) -> void:
+	var lamp: Dictionary = look.get("lamp", {})
+	if lamp.is_empty():
+		return
+	for id: String in level.pieces:
+		if not id.begins_with("stone-lantern"):
+			continue
+		var piece: Node3D = level.pieces[id]
+		var l := OmniLight3D.new()
+		l.name = "Lamp"
+		l.light_color = LookApply._col(lamp.get("color"), Color(1, 0.75, 0.4))
+		l.light_energy = float(lamp.get("energy", 2.0))
+		l.omni_range = float(lamp.get("range", 6.0))
+		l.light_volumetric_fog_energy = float(lamp.get("volumetric_fog_energy", 1.0))
+		l.shadow_enabled = false
+		# Piece origin is the box centre; y_offset lifts the light up to the lantern's fire box.
+		l.position = Vector3(0, float(lamp.get("y_offset", 0.5)), 0)
+		piece.add_child(l)
+		lamps.append(l)
 
 
 func _spawn_player(level: Node) -> void:
@@ -230,6 +291,12 @@ func _spawn_player(level: Node) -> void:
 	player.name = "Player"
 	player.camera_rig_path = NodePath("../CameraRig")
 	player.position = level.spawn_position("player")
+	var model_root: Node3D = player.get_node("Model")
+	if ResourceLoader.exists(PLAYER_MODEL_SCENE):
+		for c: Node in model_root.get_children():
+			(c as Node3D).visible = false
+		player_model = (load(PLAYER_MODEL_SCENE) as PackedScene).instantiate()
+		model_root.add_child(player_model)
 	add_child(player)
 	rig = (load("res://scenes/camera_rig.tscn") as PackedScene).instantiate()
 	rig.name = "CameraRig"
@@ -345,6 +412,8 @@ func _refresh() -> void:
 func _process(_delta: float) -> void:
 	if state == null:
 		return
+	if player_model != null and not paused:
+		player_model.drive(player.output)
 	if state.phase == "playing" and player.global_position.y < FALL_Y:
 		state.fall()
 		_end("YOU FELL", "You fell · press R to retry")

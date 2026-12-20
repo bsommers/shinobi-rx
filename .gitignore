@@ -16,3 +16,10 @@ assets-cache/
 docs/CHECKPOINT.md
 docs/swarm/prompts/
 docs/swarm/progress/
+# Meshy model binaries: installed from the asset library (tools/install_models.sh), pinned by assets.lock.json.
+# Commit asset.json and the .glb.import settings; Godot regenerates the extracted textures.
+game/assets/library/**/*.glb
+game/assets/library/**/*_Image_*.png
+game/assets/library/**/*_Image_*.png.import
+game/assets/library/**/*_[0-9].jpg
+game/assets/library/**/*_[0-9].jpg.import

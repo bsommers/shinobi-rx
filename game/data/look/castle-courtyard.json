@@ -1,0 +1,40 @@
+{
+  "schema": "look/v1",
+  "id": "castle-courtyard",
+  "notes": "Courtyard of Castle Kurogane at night. Colours from the asset library looks (look.shogun-samurai-armor, look.inked-feudal-character-art): ink night, crimson and purple accents, gold lantern light. Applied by mission_scene.gd: look_apply.gd keys plus sky, moon and lamp keys.",
+  "renderer": "forward_plus",
+  "palette": {
+    "ink": "#262428",
+    "night": "#141A2C",
+    "crimson": "#9E2A2B",
+    "brocade": "#4B3468",
+    "gold": "#D5A951",
+    "moon": "#9DB4D8"
+  },
+  "sky": { "top": "#0D1224", "horizon": "#3B3560", "ground_horizon": "#2A2834", "ground_bottom": "#100F14" },
+  "ambient": { "source": "color", "color": "#3C4566", "energy": 0.5 },
+  "depth_fog": { "color": "#3C3F5E", "density": 0.016 },
+  "volumetric_fog": {
+    "enabled": true,
+    "density": 0.014,
+    "albedo": "#7A86A8",
+    "anisotropy": 0.5,
+    "length": 48.0,
+    "detail_spread": 0.7,
+    "temporal_reprojection": true
+  },
+  "glow": {
+    "enabled": true,
+    "levels": [2, 3, 4, 5],
+    "intensity": 0.9,
+    "strength": 1.1,
+    "bloom": 0.06,
+    "blend_mode": "softlight",
+    "hdr_threshold": 0.9,
+    "hdr_scale": 2.0
+  },
+  "tonemap": { "mode": "agx", "exposure": 1.0, "white": 6.0 },
+  "ssao": { "enabled": true, "radius": 1.2, "intensity": 1.6, "power": 1.5 },
+  "moon": { "color": "#9DB4D8", "energy": 0.6 },
+  "lamp": { "color": "#D5A951", "energy": 2.6, "range": 7.0, "volumetric_fog_energy": 2.0, "y_offset": 0.5 }
+}

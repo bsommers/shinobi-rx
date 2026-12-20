@@ -1,0 +1,59 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "model.shinobi-neo",
+  "type": "model",
+  "name": "Neo — rigged model",
+  "description": "Rigged Neo (Meshy smart topology ~15k, 2K texture) with idle (model clip), walk and run clips as separate GLBs. Faces +Z.",
+  "version": "1.0.0",
+  "license": "NOASSERTION",
+  "author": "Non",
+  "tags": [
+    "character:neo",
+    "game:shinobi-rx",
+    "role:hero",
+    "rigged",
+    "clip:idle",
+    "clip:walk",
+    "clip:run"
+  ],
+  "format": "glb",
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Meshy API 2026-12-20",
+    "generator": "meshy",
+    "tool": "meshy-mcp",
+    "plan": "unknown",
+    "visibility": "private",
+    "jobId": "i2d 01a2959c-06f4-7498-bd74-64a3e9816328; rig 01a2959d-7a09-757f-92c9-c5b9bed8f8f2; idle 01a2959d-ee34-77bb-a1f3-f276c11cc6bb",
+    "derivedFrom": [
+      "shinobi.neo.reference"
+    ],
+    "note": "image-to-3d meshy-t2.5 + meshy-n1, t-pose; auto-rig height 1.8; Idle action 0."
+  },
+  "licenseInfo": {
+    "spdx": "NOASSERTION",
+    "status": "unknown",
+    "evidence": [
+      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
+    ]
+  },
+  "files": [
+    {
+      "path": "neo_idle.glb",
+      "sha256": "eab27d4ede902f1844644bfa0a29751c650d1f5b23579f00c577a25de82dc9c3",
+      "bytes": 6189416
+    },
+    {
+      "path": "neo_run.glb",
+      "sha256": "0cff7a415b7f9ba84fb83d2b37bde32ee7ff1c8aea084d6a268c78ca6430bfd6",
+      "bytes": 6100004
+    },
+    {
+      "path": "neo_walk.glb",
+      "sha256": "cd3c5441d0bca07005e6f9beabb5d485c3dfc6762ed31353ac7f18b676c6cf16",
+      "bytes": 6110608
+    }
+  ],
+  "hash": "1bba1b47e85301dabc43985664c283654a247768d13eb07e3280a15782dbdb06",
+  "contentId": "1bba1b47e85301dabc43985664c283654a247768d13eb07e3280a15782dbdb06"
+}

@@ -2,6 +2,19 @@
 
 All notable changes to Mam's Club: Shinobi Rx are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Neo is a real rigged 3D model instead of a capsule: generated with Meshy from `assets/library/shinobi.neo.reference/reference.png` (smart topology, 12k vertices, 2K texture), auto-rigged, with idle, walk and run clips (library asset `model.shinobi-neo`). `scripts/characters/character_model.gd` merges the clips and picks one from the locomotion state (sprint plays run faster).
+- Guards are armored samurai instead of red capsules: a Meshy model from `assets/library/look.shogun-samurai-armor/preview.png` (smart topology, 2K texture), auto-rigged, with idle and walk clips (library asset `model.samurai-guard`, `scenes/characters/samurai.tscn`). A patrolling guard plays walk (scaled to its speed) and a stopped or frozen guard plays idle; the sight cone is unchanged. If the model is missing, `guard.gd` falls back to the capsule.
+- Level props are Meshy models instead of coloured boxes: bamboo clumps, stone lanterns, storehouses and the keep (library assets `model.prop-*`). `scripts/props/prop_fit.gd` stretches each model to its greybox piece and hides the box; collision is still the box, so cover and sight lines are unchanged. Night-Lotus and Moon-Orchid pickups and the alembic are models too, and the flower pickups keep a soft glow light. Missing models fall back to the greybox.
+- Lighting pass: each level has a look/v1 file (`game/data/look/sagano-bamboo.json`, `castle-courtyard.json`) with colours from the asset library looks (ink, crimson, brocade purple, gold, Mam's blue). `mission_scene.gd` applies it through `look_apply.gd` (colour ambient, light volumetric fog, glow, AgX tonemap, SSAO) plus the sky, depth fog and moonlight, and puts a warm gold light in every stone lantern. Sagano is a purple dusk and the castle is a moonlit night.
+
+- The Meshy models live in the shared asset library (`shinobi-rx-assets`, new `model` asset type) and are installed into `game/assets/library/` and pinned in `assets.lock.json`. The `.glb` files are git-ignored here; `tools/install_models.sh` (run by `scripts/verify.sh`) installs them from `../assets-library` (or `ASSETS_LIBRARY`).
+
+### Changed
+- Per-level sky and fog moved from the hardcoded `LEVEL_ENV` table in `mission_scene.gd` into the level look files.
+
 ## [v0.3.0] - 2026-12-20
 
 Two missions: Sagano and the new Castle Kurogane courtyard, chosen from the title screen.

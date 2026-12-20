@@ -1,0 +1,40 @@
+{
+  "schema": "look/v1",
+  "id": "sagano-bamboo",
+  "notes": "Bamboo Sea of Sagano at dusk. Colours from the asset library looks (look.inked-feudal-character-art, look.mams-club-cyber-shinobi-uniform): navy night, ink shadows, purple haze, gold light. Applied by mission_scene.gd: look_apply.gd keys plus sky, moon and lamp keys.",
+  "renderer": "forward_plus",
+  "palette": {
+    "ink": "#2B282C",
+    "night": "#1A2230",
+    "haze": "#4A3566",
+    "gold": "#D4A84F",
+    "crimson": "#9E2A2B",
+    "mams_blue": "#1E4D8C"
+  },
+  "sky": { "top": "#1A2230", "horizon": "#6A4E7E", "ground_horizon": "#3A3446", "ground_bottom": "#151419" },
+  "ambient": { "source": "color", "color": "#4A4F6E", "energy": 0.55 },
+  "depth_fog": { "color": "#5A4A6E", "density": 0.012 },
+  "volumetric_fog": {
+    "enabled": true,
+    "density": 0.012,
+    "albedo": "#8A7AA0",
+    "anisotropy": 0.4,
+    "length": 48.0,
+    "detail_spread": 0.7,
+    "temporal_reprojection": true
+  },
+  "glow": {
+    "enabled": true,
+    "levels": [2, 3, 4, 5],
+    "intensity": 0.8,
+    "strength": 1.0,
+    "bloom": 0.05,
+    "blend_mode": "softlight",
+    "hdr_threshold": 0.9,
+    "hdr_scale": 2.0
+  },
+  "tonemap": { "mode": "agx", "exposure": 1.0, "white": 6.0 },
+  "ssao": { "enabled": true, "radius": 1.2, "intensity": 1.6, "power": 1.5 },
+  "moon": { "color": "#F0C9A0", "energy": 0.9 },
+  "lamp": { "color": "#D4A84F", "energy": 2.0, "range": 6.0, "volumetric_fog_energy": 1.5, "y_offset": 0.5 }
+}

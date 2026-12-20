@@ -5,6 +5,8 @@ extends Node3D
 const GV: GDScript = preload("res://scripts/mission/guard_vision.gd")
 const EYE_HEIGHT := 1.6
 const TARGET_HEIGHT := 1.2
+## Rigged samurai model (Meshy, from assets/library/look.shogun-samurai-armor); capsule fallback if missing.
+const MODEL_SCENE := "res://scenes/characters/samurai.tscn"
 
 signal spotted(guard: Node3D)
 
@@ -21,6 +23,7 @@ var sees_target: bool = false
 var _leg: int = 1
 var _fired: bool = false
 var _cone_mat: StandardMaterial3D
+var model: Node3D  # character_model.gd instance, or null with the capsule fallback
 
 
 static func from_spawn(m: Node3D) -> Node3D:
@@ -34,6 +37,19 @@ static func from_spawn(m: Node3D) -> Node3D:
 
 
 func _ready() -> void:
+	if ResourceLoader.exists(MODEL_SCENE):
+		model = (load(MODEL_SCENE) as PackedScene).instantiate()
+		model.name = "Model"
+		add_child(model)
+	else:
+		_add_capsule()
+	_add_cone()
+	if route.size() >= 2:
+		_face(route[1] - position)
+	_tint()
+
+
+func _add_capsule() -> void:
 	var body := MeshInstance3D.new()
 	var cap := CapsuleMesh.new()
 	cap.radius = 0.4
@@ -50,6 +66,9 @@ func _ready() -> void:
 	visor.mesh = vb
 	visor.position = Vector3(0, EYE_HEIGHT, -0.35)
 	add_child(visor)
+
+
+func _add_cone() -> void:
 	var cone := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = 0.0
@@ -68,9 +87,6 @@ func _ready() -> void:
 	_cone_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	cone.material_override = _cone_mat
 	add_child(cone)
-	if route.size() >= 2:
-		_face(route[1] - position)
-	_tint()
 
 
 func forward() -> Vector3:
@@ -84,9 +100,12 @@ func _face(dir: Vector3) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var moving: bool = active and route.size() >= 2 and speed > 0.0
+	if model != null:
+		model.play_clip("walk" if moving else "idle", clampf(speed / 1.6, 0.6, 1.6))
 	if not active:
 		return
-	if route.size() >= 2 and speed > 0.0:
+	if moving:
 		var goal: Vector3 = route[_leg]
 		var to: Vector3 = goal - position
 		to.y = 0.0

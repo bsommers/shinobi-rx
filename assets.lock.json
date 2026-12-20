@@ -73,6 +73,192 @@
       "version": "1.0.0"
     },
     {
+      "dest": "game/assets/library/model.prop-alembic",
+      "files": [
+        {
+          "bytes": 2925740,
+          "path": "alembic.glb",
+          "sha256": "0baa8004c780ca8a397943b5ea61d654be81f554021979ed260b7fce989c7754"
+        }
+      ],
+      "hash": "af9f0f340de55cefa049698f189655a60c9ce4dd086756e13ea5b7471b69c273",
+      "id": "model.prop-alembic",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "game/assets/library/model.prop-bamboo-clump",
+      "files": [
+        {
+          "bytes": 2509144,
+          "path": "bamboo_clump.glb",
+          "sha256": "0cb4e95c36d31e9d2d0e72c932b1fed5c7d447f7ff5ea1df8257f1a70f96e090"
+        }
+      ],
+      "hash": "476f5f9709c3329eaaf641b9996e63cf32d791fc29ea0d384a216f0372746084",
+      "id": "model.prop-bamboo-clump",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "game/assets/library/model.prop-keep",
+      "files": [
+        {
+          "bytes": 2967688,
+          "path": "keep.glb",
+          "sha256": "fc540aee79eb20246e7a19e9eaaac8eae2e24c1b3807895be7864a562e1dc915"
+        }
+      ],
+      "hash": "0f8ab2ab33716adca601ee03117ce77fa6c65947c29d6f480facce9fc797edc1",
+      "id": "model.prop-keep",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "game/assets/library/model.prop-moon-orchid",
+      "files": [
+        {
+          "bytes": 2859992,
+          "path": "moon_orchid.glb",
+          "sha256": "51e70a3aba3d145ab047d5910acb6f329310f8d8a4bfbac6f1833af96acea872"
+        }
+      ],
+      "hash": "03942359864b94a499ebf58f2aabce4fc922097d2915c58411e8706171ddf3d8",
+      "id": "model.prop-moon-orchid",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "game/assets/library/model.prop-night-lotus",
+      "files": [
+        {
+          "bytes": 2447212,
+          "path": "night_lotus.glb",
+          "sha256": "c9d88effd6bc3cbcf84df31a2a15189cbb1450a7409ef41a8b2edd9044723df3"
+        }
+      ],
+      "hash": "c0807042c125b4e1949844f3ce9e08183222b271ba3e35de07463ada55c147a2",
+      "id": "model.prop-night-lotus",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "game/assets/library/model.prop-stone-lantern",
+      "files": [
+        {
+          "bytes": 2672036,
+          "path": "stone_lantern.glb",
+          "sha256": "5165b438f71dc0711a6ec7c4b5e24e887b7b6ce0dd2e1d91f4e0a16079b9f0d5"
+        }
+      ],
+      "hash": "3a4204c0f04dc1c0901d474e5b330a50a84780d9b8a30f6486d15b8b6bca612d",
+      "id": "model.prop-stone-lantern",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "game/assets/library/model.prop-storehouse",
+      "files": [
+        {
+          "bytes": 2732948,
+          "path": "storehouse.glb",
+          "sha256": "21a2620ef1d491d215c8129678fa9bdb40c6c6daa81db888aa18852dc7ecae28"
+        }
+      ],
+      "hash": "f4a3997a2f6b3ca678b1712714df7dcd95c8260df5f0f36dfcbfdfa750211c74",
+      "id": "model.prop-storehouse",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "game/assets/library/model.samurai-guard",
+      "files": [
+        {
+          "bytes": 6888436,
+          "path": "samurai_idle.glb",
+          "sha256": "1bd1e5305d1e0a20c672bac277bf2e16601c6e0be26b44f6fa39598a5dd375bf"
+        },
+        {
+          "bytes": 6809640,
+          "path": "samurai_walk.glb",
+          "sha256": "d4896ba6a0f88565eb1123509896132bdfc06ceb4a98b2fbf06183c254a21952"
+        }
+      ],
+      "hash": "d3d2ac0d1258ff338079754847fd13e0bae2f65b1c0830f6b96c23110e1acf55",
+      "id": "model.samurai-guard",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
+      "dest": "game/assets/library/model.shinobi-neo",
+      "files": [
+        {
+          "bytes": 6189416,
+          "path": "neo_idle.glb",
+          "sha256": "eab27d4ede902f1844644bfa0a29751c650d1f5b23579f00c577a25de82dc9c3"
+        },
+        {
+          "bytes": 6100004,
+          "path": "neo_run.glb",
+          "sha256": "0cff7a415b7f9ba84fb83d2b37bde32ee7ff1c8aea084d6a268c78ca6430bfd6"
+        },
+        {
+          "bytes": 6110608,
+          "path": "neo_walk.glb",
+          "sha256": "cd3c5441d0bca07005e6f9beabb5d485c3dfc6762ed31353ac7f18b676c6cf16"
+        }
+      ],
+      "hash": "1bba1b47e85301dabc43985664c283654a247768d13eb07e3280a15782dbdb06",
+      "id": "model.shinobi-neo",
+      "library": {
+        "name": "shinobi-rx-assets",
+        "source": "local:../assets-library",
+        "version": "0.1.0"
+      },
+      "type": "model",
+      "version": "1.0.0"
+    },
+    {
       "dest": "assets/library/shinobi.benkai.reference",
       "files": [
         {

@@ -5,6 +5,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FACTORY="${FACTORY_BIN:-/home/bill/src/fun/game-factory/bin/factory}"
 cd "$ROOT"
 
+echo "== library.install models (git-ignored .glb) =="
+tools/install_models.sh
+
 echo "== library.verify =="
 "$FACTORY" library verify --project "$ROOT"
 

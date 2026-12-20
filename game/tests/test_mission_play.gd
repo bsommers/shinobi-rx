@@ -1,6 +1,8 @@
 extends "res://tests/test_base.gd"
 ## SG-01..06 + CG-01..03: the playable mission scene (Sagano by default, Castle courtyard) under real physics (teleport-driven, guards frozen where noted).
 
+const PropFit: GDScript = preload("res://scripts/props/prop_fit.gd")
+
 
 func _scene(mission_id: String = "sagano") -> Node3D:
 	var s: Node3D = (load("res://scenes/mission.tscn") as PackedScene).instantiate()
@@ -39,6 +41,30 @@ func test_scene_builds() -> void:
 	check(s.guards.size() == 2, "2 guards: %d" % s.guards.size())
 	check(s.hud != null and s.state.reagent_goal == 3, "hud + goal 3")
 	check(s.state.phase == "playing", "playing at start")
+	check(s.player_model != null and s.player_model.anim != null, "Neo model replaces the capsule")
+	check(not (s.player.get_node("Model/Visual") as Node3D).visible, "capsule placeholder hidden")
+	for clip: String in ["idle", "walk", "run"]:
+		check(s.player_model.has_clip(clip), "Neo has %s clip" % clip)
+	check(s.player_model.current == "idle", "idle at spawn: %s" % s.player_model.current)
+	s.player_model.drive({"locomotionState": "walk"})
+	check(s.player_model.current == "walk" and "walk" in s.player_model.anim.current_animation, "walk state plays walk: %s" % s.player_model.anim.current_animation)
+	s.player_model.drive({"locomotionState": "sprint"})
+	check(s.player_model.current == "run" and s.player_model.anim.speed_scale > 1.0, "sprint plays run faster")
+	for g: Node3D in s.guards:
+		check(g.model != null and g.model.anim != null, "%s is a samurai model" % g.name)
+		check(g.model.has_clip("idle") and g.model.has_clip("walk"), "%s has idle + walk" % g.name)
+	check(s.look.get("id", "") == "sagano-bamboo" and s.lamps.is_empty(), "sagano look loaded, no lanterns")
+	for id: String in ["bamboo-clump-1", "bamboo-clump-9"]:
+		_check_prop(s, id)
+	check(s.alembic.has_model, "alembic is a prop model")
+	for p: Area3D in s.pickups:
+		if p.item == "night-lotus":
+			check(p.has_model, "%s lotus is a prop model" % p.name)
+	var walker: Node3D = s.guards[0]
+	check(walker.model.current == "walk", "patrolling guard walks: %s" % walker.model.current)
+	walker.active = false
+	await _frames(2)
+	check(walker.model.current == "idle", "stopped guard idles: %s" % walker.model.current)
 	await _done(s)
 
 
@@ -168,7 +194,38 @@ func test_castle_builds() -> void:
 	check(s.alembic != null and s.guards.size() == 3, "alembic + 3 guards: %d" % s.guards.size())
 	check(s.state.reagent == "moon-orchid" and s.state.reagent_goal == 4, "goal 4 moon-orchid")
 	check(s.state.product == "shade-draught" and "iron moss" in s.state.objective(), "shade draught recipe: %s" % s.state.objective())
+	for id: String in ["keep", "storehouse-1", "storehouse-2", "stone-lantern-1", "stone-lantern-6"]:
+		_check_prop(s, id)
+	check(s.look.get("id", "") == "castle-courtyard", "castle look loaded: %s" % s.look.get("id", ""))
+	var env: Environment = (s.get_node("Environment") as WorldEnvironment).environment
+	check(env.volumetric_fog_enabled and env.glow_enabled and env.ssao_enabled, "castle look: volumetric fog, glow, SSAO")
+	check(env.sky.sky_material.sky_top_color.is_equal_approx(Color.html("#0D1224")), "castle sky top from look")
+	check((s.get_node("Sun") as DirectionalLight3D).light_color.is_equal_approx(Color.html("#9DB4D8")), "moonlight colour from look")
+	check(s.lamps.size() == 6 and s.lamps[0].get_parent().name.begins_with("stone-lantern"), "a lamp in each of 6 stone lanterns: %d" % s.lamps.size())
+	check(s.alembic.has_model, "alembic is a prop model")
+	for p: Area3D in s.pickups:
+		if p.item == "moon-orchid":
+			check(p.has_model, "%s orchid is a prop model" % p.name)
 	await _done(s)
+
+
+## A swapped piece: greybox box hidden, prop visible, and the prop's world bounds stay close to the collision box.
+func _check_prop(s: Node3D, id: String) -> void:
+	check(s.props.has(id), "%s has a prop" % id)
+	if not s.props.has(id):
+		return
+	var prop: Node3D = s.props[id]
+	var piece: Node3D = prop.get_parent()
+	var box: MeshInstance3D = null
+	for c: Node in piece.get_children():
+		if c is MeshInstance3D and (c as MeshInstance3D).mesh is BoxMesh:
+			box = c
+	check(box != null and not box.visible, "%s greybox hidden" % id)
+	if box == null:
+		return
+	var a: AABB = prop.global_transform * PropFit.mesh_aabb(prop)
+	var want: Vector3 = (box.mesh as BoxMesh).size
+	check(a.size.distance_to(want) < 0.05 * want.length() and a.get_center().distance_to(box.global_position) < 0.1, "%s fits its box: %s vs %s" % [id, a.size, want])
 
 
 func test_castle_full_loop_wins() -> void:

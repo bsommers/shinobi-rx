@@ -38,6 +38,7 @@ flowchart TB
 | `contracts/` | JSON Schemas: `cast`, `mission`, `recipe`, `look-ref`, `cross-progression` |
 | `data/` | Game data: `cast.json`, `missions/`, `recipes/`, `levels/`, `look-refs/` |
 | `assets/library/` | Installed shared assets (bibles, previews, look packs); `assets.lock.json` pins hashes |
+| `game/assets/library/` | Installed Meshy models (`model.*`: Neo, samurai guard, props); `.glb` git-ignored, restored by `tools/install_models.sh` |
 | `src/core/` | Validators and rules mirrored from the contracts |
 | `src/sim/sagano-loop.js` | Deterministic headless mission loop (seeded mulberry32) |
 | `game/` | Godot project (`project.godot`, `scenes/`, `scripts/`, `tests/`, `vfx/`) |

@@ -10,7 +10,7 @@
     "level": 2,
     "contract": 5,
     "test": 7,
-    "tool": 25
+    "tool": 26
   },
   "entries": [
     {
@@ -402,6 +402,16 @@
         "bash"
       ],
       "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/install_godot.sh"
+    },
+    {
+      "category": "tool",
+      "id": "install_models.sh",
+      "title": "tools/install_models.sh",
+      "summary": "Install the git-ignored Meshy models (model.* assets) from the shared asset library into game/assets/library/,",
+      "tags": [
+        "bash"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/tools/install_models.sh"
     },
     {
       "category": "tool",

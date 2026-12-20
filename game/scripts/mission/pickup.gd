@@ -4,6 +4,8 @@ extends Area3D
 
 signal touched(node: Area3D)
 
+const PropFit: GDScript = preload("res://scripts/props/prop_fit.gd")
+
 ## Pickup look by item id: shape "box" (ingredient) or "orb" (reagent). Unknown items get a white orb.
 const ITEM_LOOKS: Dictionary = {
 	"night-lotus": {"shape": "orb", "color": Color(0.95, 0.45, 0.85), "glow": Color(0.9, 0.3, 0.8)},
@@ -17,6 +19,8 @@ var station: String = ""
 var target: Node3D
 var target_inside: bool = false
 var _visual: Node3D
+## True when a Meshy prop model replaced the placeholder shape.
+var has_model: bool = false
 var _t: float = 0.0
 
 
@@ -63,6 +67,25 @@ func _ready() -> void:
 		mat.emission = look.glow
 	(_visual as MeshInstance3D).material_override = mat
 	_visual.position.y = 0.6
+	var key: String = station if station != "" else item
+	if PropFit.PICKUP_PROPS.has(key):
+		var spec: Array = PropFit.PICKUP_PROPS[key]
+		var model: Node3D = PropFit.load_prop(spec[0])
+		if model != null:
+			_visual.free()  # placeholder never entered the tree; free it or it leaks at exit
+			_visual = PropFit.fit_uniform(model, float(spec[1]))
+			PropFit.cast_shadows(_visual)
+			# Floating pickups hover around y 0.6 like the orb; the station stands on the ground.
+			_visual.position.y = 0.0 if station != "" else 0.35
+			has_model = true
+			if station == "":
+				# Keep pickups readable at night: a soft light in the item's glow colour.
+				var glow := OmniLight3D.new()
+				glow.light_color = ITEM_LOOKS.get(item, {"glow": Color(0.5, 0.5, 0.5)}).glow
+				glow.light_energy = 1.5
+				glow.omni_range = 2.5
+				glow.position.y = 0.9
+				add_child(glow)
 	add_child(_visual)
 	body_entered.connect(_on_enter)
 	body_exited.connect(_on_exit)
@@ -72,7 +95,7 @@ func _process(delta: float) -> void:
 	if station == "":
 		_t += delta
 		_visual.rotation.y = _t * 1.5
-		_visual.position.y = 0.6 + sin(_t * 2.0) * 0.12
+		_visual.position.y = (0.35 if has_model else 0.6) + sin(_t * 2.0) * 0.12
 
 
 func _on_enter(body: Node3D) -> void:

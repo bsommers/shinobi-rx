@@ -1,0 +1,14 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/character_model.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/library/model.shinobi-neo/neo_idle.glb" id="2"]
+[ext_resource type="AnimationLibrary" path="res://assets/library/model.shinobi-neo/neo_walk.glb" id="3"]
+[ext_resource type="AnimationLibrary" path="res://assets/library/model.shinobi-neo/neo_run.glb" id="4"]
+
+[node name="Neo" type="Node3D"]
+script = ExtResource("1")
+model_scene = ExtResource("2")
+clip_libraries = {
+"run": ExtResource("4"),
+"walk": ExtResource("3")
+}

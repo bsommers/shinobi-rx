@@ -1,0 +1,43 @@
+{
+  "$schema": "tools/library/schemas/asset.schema.json",
+  "id": "model.prop-storehouse",
+  "type": "model",
+  "name": "Storehouse (kura)",
+  "description": "Storehouse (kura) prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
+  "version": "1.0.0",
+  "license": "NOASSERTION",
+  "author": "Non",
+  "tags": [
+    "game:shinobi-rx",
+    "prop",
+    "period:feudal-japan"
+  ],
+  "format": "glb",
+  "provenance": {
+    "game": "shinobi-rx",
+    "source": "Meshy API 2026-12-20",
+    "generator": "meshy",
+    "tool": "meshy-mcp",
+    "plan": "unknown",
+    "visibility": "private",
+    "jobId": "preview / refine 01a295b0-1243-7704-8294-d243f13e0e0f / 01a295b1-3368-7579-b356-1de048807b18",
+    "prompt": "Feudal Japanese castle storehouse (kura), rectangular single-storey building with white plaster walls, dark wooden base, tiled gabled roof, one small door, stylized hand-painted game prop",
+    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt."
+  },
+  "licenseInfo": {
+    "spdx": "NOASSERTION",
+    "status": "unknown",
+    "evidence": [
+      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
+    ]
+  },
+  "files": [
+    {
+      "path": "storehouse.glb",
+      "sha256": "21a2620ef1d491d215c8129678fa9bdb40c6c6daa81db888aa18852dc7ecae28",
+      "bytes": 2732948
+    }
+  ],
+  "hash": "f4a3997a2f6b3ca678b1712714df7dcd95c8260df5f0f36dfcbfdfa750211c74",
+  "contentId": "f4a3997a2f6b3ca678b1712714df7dcd95c8260df5f0f36dfcbfdfa750211c74"
+}
