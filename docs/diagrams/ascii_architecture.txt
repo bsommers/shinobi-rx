@@ -27,7 +27,7 @@ SHINOBI RX — SYSTEM ARCHITECTURE
   │                              │   │                                          │
   │ core/cast.js      TC-01      │   │ main.tscn ─► main_boot.gd                │
   │ core/mission.js   TC-04      │   │              └─► AssetGate ──(fail)──► quit(2)
-  │ core/recipe.js    TC-03      │   │ sagano.tscn ─► sagano_scene.gd           │
+  │ core/recipe.js    TC-03      │   │ mission.tscn ─► mission_scene.gd         │
   │ core/paths.js     TC-07      │   │              ├─► SafePaths (levelId)     │
   │ core/cross-progression.js    │   │              └─► LevelLoader             │
   │ core/unlock-reader.js ◄──────┼───┼── drops        pieces/triggers/hazards/  │

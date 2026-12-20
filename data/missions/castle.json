@@ -1,0 +1,36 @@
+{
+  "id": "castle",
+  "title": "Courtyard of Castle Kurogane",
+  "levelId": "castle-courtyard",
+  "recipeId": "shade-draught",
+  "allowedCast": [
+    "neo",
+    "kiko",
+    "benkai",
+    "ned"
+  ],
+  "objectives": [
+    {
+      "id": "infiltrate-courtyard",
+      "kind": "infiltrate",
+      "target": "castle-courtyard"
+    },
+    {
+      "id": "steal-orchids",
+      "kind": "gather",
+      "target": "moon-orchid",
+      "count": 4
+    },
+    {
+      "id": "deliver-orchids",
+      "kind": "deliver",
+      "target": "wholesome-fort"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "moon-orchid",
+      "count": 4
+    }
+  ]
+}

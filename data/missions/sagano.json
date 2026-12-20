@@ -2,6 +2,7 @@
   "id": "sagano",
   "title": "Bamboo Sea of Sagano",
   "levelId": "sagano-bamboo",
+  "recipeId": "scout-tonic",
   "allowedCast": ["neo", "kiko", "benkai", "ned"],
   "objectives": [
     {

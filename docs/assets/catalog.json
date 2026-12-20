@@ -5,9 +5,9 @@
   "license": "Apache-2.0",
   "counts": {
     "cast": 5,
-    "mission": 1,
-    "recipe": 1,
-    "level": 1,
+    "mission": 2,
+    "recipe": 2,
+    "level": 2,
     "contract": 5,
     "test": 7,
     "tool": 25
@@ -74,6 +74,20 @@
     },
     {
       "category": "mission",
+      "id": "castle",
+      "title": "Courtyard of Castle Kurogane",
+      "summary": "infiltrate castle-courtyard → gather moon-orchid ×4 → deliver wholesome-fort",
+      "tags": [
+        "level:castle-courtyard",
+        "neo",
+        "kiko",
+        "benkai",
+        "ned"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/missions/castle.json"
+    },
+    {
+      "category": "mission",
       "id": "sagano",
       "title": "Bamboo Sea of Sagano",
       "summary": "infiltrate bamboo-sea → gather night-lotus ×3 → deliver wholesome-fort",
@@ -95,6 +109,26 @@
         "station:alembic"
       ],
       "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/recipes/scout-tonic.json"
+    },
+    {
+      "category": "recipe",
+      "id": "shade-draught",
+      "title": "Shade Draught",
+      "summary": "spirit-water ×1 + iron-moss ×1 → shade-draught ×1",
+      "tags": [
+        "station:alembic"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/recipes/shade-draught.json"
+    },
+    {
+      "category": "level",
+      "id": "castle-courtyard",
+      "title": "Courtyard of Castle Kurogane",
+      "summary": "15 pieces, 11 spawns, 1 triggers, 0 hazards, 0 checkpoints",
+      "tags": [
+        "level3d"
+      ],
+      "href": "https://github.com/bsommers/shinobi-rx/blob/main/data/levels/castle-courtyard.json"
     },
     {
       "category": "level",

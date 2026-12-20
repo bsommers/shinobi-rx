@@ -42,7 +42,7 @@ Read `skipped[].errors` to see why a drop was rejected. Rules are in [subsystems
 ## Capture a screenshot for docs
 
 ```bash
-tools/shot.sh scenes/sagano.tscn docs/screenshots/sagano.png --size 1280x720 --frames 45 --cam 0,8,18,0,-25
+tools/shot.sh scenes/mission.tscn docs/screenshots/sagano.png --size 1280x720 --frames 45 --cam 0,8,18,0,-25
 ```
 
 Needs a GPU and Xvfb. It renders in a private X server, never on your desktop.

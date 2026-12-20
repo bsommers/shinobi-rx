@@ -37,4 +37,14 @@ describe('TC-04 mission cast binding', () => {
     assert.equal(validateMissionShape(bad).ok, true, 'pattern-valid fake id passes shape');
     assert.equal(validateMission(bad, CAST).canStart, false);
   });
+
+  it('accepts every playable mission and rejects an unsafe recipeId', () => {
+    for (const id of ['sagano', 'castle']) {
+      const m = JSON.parse(readFileSync(join(ROOT, `data/missions/${id}.json`), 'utf8'));
+      const v = validateMission(m, CAST);
+      assert.equal(v.ok, true, `${id}: ${v.errors?.join('; ')}`);
+    }
+    const bad = { ...FIXTURE, recipeId: '../secrets' };
+    assert.ok(validateMissionShape(bad).errors.some((e) => /recipeId/.test(e)));
+  });
 });

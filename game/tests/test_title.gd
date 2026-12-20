@@ -1,5 +1,5 @@
 extends "res://tests/test_base.gd"
-## TI-01: title screen passes the AssetGate, builds a Play button, and is the project's main scene.
+## TI-01: title screen passes the AssetGate, builds a Play button per mission, and is the project's main scene.
 
 
 func test_title_builds() -> void:
@@ -10,6 +10,8 @@ func test_title_builds() -> void:
 	check(t.play_button != null and t.play_button.text.begins_with("Play"), "play button built")
 	check(InputMap.has_action("interact") and InputMap.has_action("restart") and InputMap.has_action("pause"), "mission actions registered")
 	check(ResourceLoader.exists(t.MISSION_SCENE), "mission scene exists")
+	check(t.mission_buttons.has("sagano") and t.mission_buttons.has("castle"), "one button per mission: %s" % [t.mission_buttons.keys()])
+	check("Castle" in t.mission_buttons["castle"].text, "castle button titled: %s" % t.mission_buttons["castle"].text)
 	check(not t.unlocks_label.visible, "unlocks label hidden when empty")
 	t.start()  # not the current scene: must be a no-op, not a scene change
 	await tree.process_frame

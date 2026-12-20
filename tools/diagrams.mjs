@@ -64,7 +64,7 @@ drawio(
     ['gGodot', 'Godot runtime  game/', 'group', 990, 160, 380, 320],
     ['gunlock', 'UnlockReader', 'node', 1010, 200, 340, 40],
     ['boot', 'main_boot.gd → AssetGate\n(needs assets.lock.json)', 'node', 1010, 255, 340, 50],
-    ['scene', 'sagano_scene.gd → SafePaths → LevelLoader', 'node', 1010, 320, 340, 44],
+    ['scene', 'mission_scene.gd → SafePaths → LevelLoader', 'node', 1010, 320, 340, 44],
     ['gmirror', 'CastLoader · MissionLoader\nCraftStation · SaganoBot', 'node', 1010, 380, 340, 56],
     ['quit', 'quit(2)', 'bad', 1400, 265, 90, 30],
     ['gt', 'tools/run_tests.sh\ngame/tests/test_*.gd', 'node', 1010, 540, 340, 56],

@@ -1,6 +1,8 @@
 extends Node3D
-## Playable Sagano mission: loads the level via SafePaths (TC-07) + LevelLoader, spawns the player, camera,
-## pickups, alembic and guards from level spawns, and drives MissionState + HUD from gameplay events.
+## Playable mission (Sagano, Castle courtyard, ...): reads data/missions/<id>.json, loads its level via SafePaths
+## (TC-07) + LevelLoader, spawns the player, camera, pickups, alembic and guards from level spawns, and drives
+## MissionState + HUD from gameplay events. The mission id comes from `mission_id`, then `selected_mission`
+## (set by the title screen), then `-- --mission=<id>`, then DEFAULT_MISSION.
 
 const SafePathsScript: GDScript = preload("res://scripts/core/safe_paths.gd")
 const UnlockReader: GDScript = preload("res://scripts/core/unlock_reader.gd")
@@ -8,11 +10,17 @@ const MissionState: GDScript = preload("res://scripts/mission/mission_state.gd")
 const Guard: GDScript = preload("res://scripts/mission/guard.gd")
 const Pickup: GDScript = preload("res://scripts/mission/pickup.gd")
 const Hud: GDScript = preload("res://scripts/mission/hud.gd")
-const LEVEL_ID := "sagano-bamboo"
-const RECIPE_PATH := "res://data/recipes/scout-tonic.json"
+const DEFAULT_MISSION := "sagano"
+## Playable missions in title-screen order; each has data/missions/<id>.json.
+const MISSIONS: PackedStringArray = ["sagano", "castle"]
 const TITLE_SCENE := "res://scenes/title.tscn"
 const FALL_Y := -10.0
 
+## Set by the title screen; "" means use `-- --mission=<id>` or the default.
+static var selected_mission: String = ""
+
+var mission_id: String = ""
+var mission: Dictionary = {}
 var state: RefCounted
 var player: CharacterBody3D
 var rig: Node3D
@@ -52,25 +60,66 @@ static func _btn(b: JoyButton) -> InputEventJoypadButton:
 	return e
 
 
+## The title screen picks the next mission through this (a preloaded script const cannot be assigned through).
+static func select(id: String) -> void:
+	selected_mission = id
+
+
+## Mission id from `-- --mission=<id>` on the command line, or "".
+static func cmdline_mission() -> String:
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--mission="):
+			return a.trim_prefix("--mission=")
+	return ""
+
+
+## Reads res://data/<dir>/<id>.json after the id passes the safe path rules (TC-07); {} when rejected or missing.
+static func read_data(dir: String, id: String) -> Dictionary:
+	var rel: String = SafePathsScript.mission_level_rel(id)
+	if rel.is_empty():
+		push_error("Mission: %s id %s rejected by safe path rules" % [dir, id])
+		return {}
+	var f := FileAccess.open("res://data/%s/%s" % [dir, rel], FileAccess.READ)
+	if f == null:
+		push_error("Mission: cannot open data/%s/%s" % [dir, rel])
+		return {}
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	return parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+
+
+## The mission's gather objective as {target, count}.
+static func gather_objective(m: Dictionary) -> Dictionary:
+	for o: Dictionary in m.get("objectives", []):
+		if str(o.get("kind", "")) == "gather":
+			return {"target": str(o.get("target", "")), "count": int(o.get("count", 1))}
+	return {"target": "", "count": 0}
+
+
 func _ready() -> void:
 	ensure_actions()
-	var rel: String = SafePathsScript.mission_level_rel(LEVEL_ID)
+	for candidate: String in [selected_mission, cmdline_mission(), DEFAULT_MISSION]:
+		if mission_id.is_empty():
+			mission_id = candidate
+	mission = read_data("missions", mission_id)
+	if mission.is_empty():
+		return
+	var level_id: String = str(mission.get("levelId", ""))
+	var rel: String = SafePathsScript.mission_level_rel(level_id)
 	if rel.is_empty():
-		push_error("Sagano: levelId rejected by safe path rules")
+		push_error("Mission: levelId rejected by safe path rules")
 		return
 	var level: Node = $Level
 	var err: Error = level.load_file("res://data/levels/%s" % rel)
 	if err != OK:
-		push_error("Sagano: failed to load level (%s)" % error_string(err))
+		push_error("Mission: failed to load level (%s)" % error_string(err))
 		return
-	var f := FileAccess.open(RECIPE_PATH, FileAccess.READ)
-	if f == null:
-		push_error("Sagano: cannot open %s" % RECIPE_PATH)
+	var recipe: Dictionary = read_data("recipes", str(mission.get("recipeId", "")))
+	if recipe.is_empty():
 		return
-	var recipe: Dictionary = JSON.parse_string(f.get_as_text())
 	_dress_level(level)
-	var lotus_spawns: Array = level.spawns_of("pickup").filter(func(m: Node3D) -> bool: return m.get_meta("item", "") == "night-lotus")
-	state = MissionState.new(recipe, lotus_spawns.size())
+	_dress_environment(level_id)
+	var goal: Dictionary = gather_objective(mission)
+	state = MissionState.new(recipe, goal.count, goal.target)
 	var udir: String = str(unlock_dir_override) if unlock_dir_override != null else UnlockReader.default_unlock_dir()
 	if not udir.is_empty():
 		unlock_report = UnlockReader.consume_dir(udir)
@@ -103,8 +152,8 @@ func _ready() -> void:
 	hud.title_requested.connect(return_to_title)
 	hud.quit_requested.connect(quit_game)
 	_refresh()
-	hud.flash("Sneak in. Gather the Night-Lotus. Don't get seen.")
-	print("SAGANO_READY pickups=%d guards=%d goal=%d" % [pickups.size(), guards.size(), state.lotus_goal])
+	hud.flash("%s. Gather the %s. Don't get seen." % [str(mission.get("title", "")), MissionState.title_case(state.reagent)])
+	print("MISSION_READY id=%s pickups=%d guards=%d goal=%d" % [mission_id, pickups.size(), guards.size(), state.reagent_goal])
 
 
 ## Greybox colours by piece id prefix, plus a visible beacon on the extraction trigger.
@@ -115,6 +164,12 @@ func _dress_level(level: Node) -> void:
 		"wall": Color(0.3, 0.22, 0.16),
 		"bamboo-ridge": Color(0.45, 0.45, 0.42),
 		"lotus-bank": Color(0.3, 0.38, 0.45),
+		"courtyard-floor": Color(0.36, 0.34, 0.3),
+		"castle-wall": Color(0.42, 0.4, 0.38),
+		"keep": Color(0.18, 0.16, 0.2),
+		"storehouse": Color(0.46, 0.3, 0.2),
+		"garden-bed": Color(0.2, 0.32, 0.22),
+		"stone-lantern": Color(0.55, 0.55, 0.52),
 	}
 	for id: String in level.pieces:
 		for prefix: String in palette:
@@ -141,6 +196,33 @@ func _dress_level(level: Node) -> void:
 		beacon.position = ex.position + Vector3(0, 2.5, 0)
 		beacon.name = "ExtractBeacon"
 		add_child(beacon)
+
+
+## Per-level sky and fog over the scene's default (Sagano dusk).
+const LEVEL_ENV: Dictionary = {
+	"castle-courtyard": {
+		"sky_top": Color(0.05, 0.06, 0.16), "sky_horizon": Color(0.28, 0.3, 0.45),
+		"fog": Color(0.3, 0.33, 0.45), "fog_density": 0.018, "sun": 0.55,
+	},
+}
+
+
+func _dress_environment(level_id: String) -> void:
+	if not LEVEL_ENV.has(level_id):
+		return
+	var e: Dictionary = LEVEL_ENV[level_id]
+	var we: WorldEnvironment = get_node_or_null("Environment")
+	if we != null and we.environment != null:
+		var env: Environment = we.environment.duplicate(true)
+		var sky_mat: ProceduralSkyMaterial = env.sky.sky_material
+		sky_mat.sky_top_color = e.sky_top
+		sky_mat.sky_horizon_color = e.sky_horizon
+		env.fog_light_color = e.fog
+		env.fog_density = e.fog_density
+		we.environment = env
+	var sun: DirectionalLight3D = get_node_or_null("Sun")
+	if sun != null:
+		sun.light_energy = e.sun
 
 
 func _spawn_player(level: Node) -> void:
@@ -255,7 +337,7 @@ func _refresh() -> void:
 		alert = maxf(alert, g.alert)
 	hud.refresh(state, alert)
 	if state.phase == "playing" and alembic != null and alembic.target_inside:
-		hud.prompt.text = "Press E to craft Scout Tonic" if state.count("scout-tonic") < 1 else "Alembic (tonic ready)"
+		hud.prompt.text = "Press E to craft %s" % state.product_name if state.count(state.product) < 1 else "Alembic (%s ready)" % state.product_name
 	elif state.phase == "playing":
 		hud.prompt.text = ""
 
@@ -265,7 +347,7 @@ func _process(_delta: float) -> void:
 		return
 	if state.phase == "playing" and player.global_position.y < FALL_Y:
 		state.fall()
-		_end("LOST IN THE GROVE", "You fell · press R to retry")
+		_end("YOU FELL", "You fell · press R to retry")
 	_refresh()
 
 

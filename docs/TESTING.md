@@ -1,7 +1,8 @@
 # Testing Shinobi Rx (playable MVP)
 
-One mission, **Bamboo Sea of Sagano**, playable start to finish. Greybox art: the ninja is a white
-capsule, guards are red capsules with a ground-level sight cone.
+Two missions, each playable start to finish: **Bamboo Sea of Sagano** and **Courtyard of Castle Kurogane**.
+Pick one from the title screen. Greybox art: the ninja is a white capsule, guards are red capsules with a
+ground-level sight cone.
 
 ## Launch
 
@@ -31,7 +32,7 @@ From source: `tools/package_linux.sh` builds the tarball into `dist/`; or run in
 
 ## Cross-progression (Pallet Runner unlocks)
 
-On launch, the title screen and Sagano mission check for Pallet Runner unlock drop files (`<key>.json`) in this order:
+On launch, the title screen and each mission check for Pallet Runner unlock drop files (`<key>.json`) in this order:
 
 1. `--unlocks-dir=<path>` or `--unlocks-dir <path>` after `--` (e.g. `./run.sh -- --unlocks-dir=/path/to/unlocks`)
 2. `SHINOBI_UNLOCKS_DIR` environment variable
@@ -40,7 +41,7 @@ On launch, the title screen and Sagano mission check for Pallet Runner unlock dr
 
 Valid unlocks appear on the title screen and in the top-right corner of the mission HUD; potion grants add to the starting pack and slot unlocks increment bonus slots.
 
-## The mission
+## Mission 1: Bamboo Sea of Sagano
 
 1. Pick up the **bamboo fiber** (green bar, ahead and to the right of the start).
 2. Walk to the **alembic** (copper still, ahead and to the left) and press **E** to craft a Scout Tonic.
@@ -51,13 +52,28 @@ Two guards patrol: one crosses the middle of the grove, one walks the line in fr
 If a guard's cone touches you, the red **alert bar** at the top fills; when it is full you are spotted.
 Tall bamboo clumps block line of sight. Falling off the world also ends the run. Press **R** to retry.
 
+## Mission 2: Courtyard of Castle Kurogane
+
+A night raid on a walled castle courtyard: more guards and longer sight lines than Sagano.
+
+1. Pick up the **iron moss** (dark green bar) by the south-west wall.
+2. Walk to the **alembic** (south-east of the start) and press **E** to craft a Shade Draught.
+3. Collect **4 Moon-Orchid** (pale blue orbs): one on the garden bed in the middle, one behind the west
+   storehouse, one in the south-east corner, one behind the keep to the north-west.
+4. Reach the **extraction point** in the north-east corner.
+
+Three guards patrol: one crosses the yard in front of the garden, one walks behind the keep, one walks the
+east side. The keep, the storehouses and the stone lanterns block line of sight.
+
+To jump straight in from a terminal: `./run.sh -- --autostart --mission=castle`.
+
 ## What to test and report
 
-- Can you finish the mission? How many tries, how long?
+- Can you finish each mission? How many tries, how long? Which mission felt fairer?
 - Did a guard spot you when you thought you were hidden (or miss you in plain sight)?
 - Any place you got stuck, fell through, or could leave the play area?
 - Is the objective text always clear about what to do next?
-- Camera: did it clip through bamboo or feel wrong?
+- Camera: did it clip through bamboo or castle walls, or feel wrong?
 - Any crash, freeze, or error text in the terminal (run `./run.sh` from a terminal to see it).
 
 Report with: what you did, what you expected, what happened, and the version in the tarball name.

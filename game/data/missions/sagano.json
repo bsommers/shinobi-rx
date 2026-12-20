@@ -1,0 +1,28 @@
+{
+  "id": "sagano",
+  "title": "Bamboo Sea of Sagano",
+  "levelId": "sagano-bamboo",
+  "recipeId": "scout-tonic",
+  "allowedCast": ["neo", "kiko", "benkai", "ned"],
+  "objectives": [
+    {
+      "id": "infiltrate-grove",
+      "kind": "infiltrate",
+      "target": "bamboo-sea"
+    },
+    {
+      "id": "harvest-lotus",
+      "kind": "gather",
+      "target": "night-lotus",
+      "count": 3
+    },
+    {
+      "id": "deliver-lotus",
+      "kind": "deliver",
+      "target": "wholesome-fort"
+    }
+  ],
+  "rewards": [
+    { "itemId": "night-lotus", "count": 3 }
+  ]
+}

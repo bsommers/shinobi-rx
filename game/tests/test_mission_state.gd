@@ -101,3 +101,18 @@ func test_apply_unlock_state_and_summary() -> void:
 	var summary: String = s.unlock_summary()
 	check("Pallet Unlocks (3): a.skin, m.skin +1 more" in summary, "sorted summary: %s" % summary)
 	check("+1 slot" in summary, "slot suffix in summary: %s" % summary)
+
+
+func test_castle_recipe_and_reagent_from_data() -> void:
+	var f := FileAccess.open("res://data/recipes/shade-draught.json", FileAccess.READ)
+	var s: RefCounted = MissionState.new(JSON.parse_string(f.get_as_text()), 4, "moon-orchid")
+	check(s.ingredient == "iron-moss" and s.product == "shade-draught", "ingredient/product from recipe")
+	check(s.objective() == "Find iron moss", "first objective names the ingredient: %s" % s.objective())
+	check(s.deliver().reason == "Craft a Shade Draught first", "deliver needs the draught: %s" % s.last_message)
+	s.pickup("iron-moss")
+	check(s.craft().ok and s.count("shade-draught") == 1, "crafts shade draught: %s" % s.inventory)
+	check(s.objective() == "Gather moon-orchid 0/4", "gather objective: %s" % s.objective())
+	check(s.deliver().reason == "Need Moon-Orchid 0/4", "needs orchids: %s" % s.last_message)
+	for i in 4:
+		s.pickup("moon-orchid")
+	check(s.deliver().ok and s.phase == "won", "delivers 4 orchids")

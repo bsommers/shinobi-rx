@@ -46,11 +46,12 @@ Ends with `VERIFY OK`. `npm test` runs steps 3–6 only.
 ## Play
 
 ```bash
-tools/godot.sh --path game                       # run: title screen → Sagano mission
-tools/godot.sh --path game res://scenes/sagano.tscn    # run the Sagano mission directly
+tools/godot.sh --path game                       # run: title screen → pick a mission
+tools/godot.sh --path game res://scenes/mission.tscn   # run the Sagano mission directly
+tools/godot.sh --path game -- --autostart --mission=castle  # skip the title, play the castle mission
 tools/godot.sh --path game -- --autostart        # skip the title screen
 tools/package_linux.sh                           # dist/shinobi-rx-<version>-linux-x86_64.tar.gz
-tools/smoke_linux.sh                             # unpack the tarball, run title + mission headless
+tools/smoke_linux.sh                             # unpack the tarball, run title + both missions headless
 ```
 
 Controls and the playtest checklist: [TESTING.md](TESTING.md).

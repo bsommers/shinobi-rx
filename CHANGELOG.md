@@ -2,6 +2,18 @@
 
 All notable changes to Mam's Club: Shinobi Rx are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Second mission, **Courtyard of Castle Kurogane** (`data/missions/castle.json`, level `castle-courtyard`): a walled courtyard with a keep, two storehouses, stone lanterns and three patrolling guards. Craft a Shade Draught (new recipe `shade-draught`: spirit-water + iron-moss), steal 4 Moon-Orchid, reach the north-east extraction point. Night sky and fog of its own.
+- Title screen lists every mission with its own Play button and summary; `-- --autostart --mission=<id>` jumps straight into one.
+- Mission contract field `recipeId` (optional, safe id) naming the recipe crafted at the alembic.
+
+### Changed
+- One mission scene for every mission: `scenes/sagano.tscn` / `sagano_scene.gd` are now `scenes/mission.tscn` / `mission_scene.gd`, which read the mission, recipe and level from data instead of hardcoding Sagano. `MissionState` takes the reagent and goal from the mission's gather objective (`lotus_goal` is now `reagent_goal`).
+- The ready line is now `MISSION_READY id=<id> ...` (was `SAGANO_READY`); `tools/smoke_linux.sh` boots both missions from the package.
+- The fall banner reads "YOU FELL" in every mission.
+
 ## [v0.2.0] - 2026-12-20
 
 The first playable release: a keyboard-and-mouse Sagano mission from the title screen to extraction, packaged for Linux testers.

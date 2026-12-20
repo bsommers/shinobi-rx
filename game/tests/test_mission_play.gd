@@ -1,9 +1,10 @@
 extends "res://tests/test_base.gd"
-## SG-01..06: the playable Sagano scene under real physics (teleport-driven, guards frozen where noted).
+## SG-01..06 + CG-01..03: the playable mission scene (Sagano by default, Castle courtyard) under real physics (teleport-driven, guards frozen where noted).
 
 
-func _scene() -> Node3D:
-	var s: Node3D = (load("res://scenes/sagano.tscn") as PackedScene).instantiate()
+func _scene(mission_id: String = "sagano") -> Node3D:
+	var s: Node3D = (load("res://scenes/mission.tscn") as PackedScene).instantiate()
+	s.mission_id = mission_id
 	tree.root.add_child(s)
 	return s
 
@@ -36,7 +37,7 @@ func test_scene_builds() -> void:
 	check(s.pickups.size() == 4, "1 fiber + 3 lotus pickups: %d" % s.pickups.size())
 	check(s.alembic != null, "alembic built")
 	check(s.guards.size() == 2, "2 guards: %d" % s.guards.size())
-	check(s.hud != null and s.state.lotus_goal == 3, "hud + goal 3")
+	check(s.hud != null and s.state.reagent_goal == 3, "hud + goal 3")
 	check(s.state.phase == "playing", "playing at start")
 	await _done(s)
 
@@ -143,16 +144,63 @@ func test_pause_and_resume_freezes_guard() -> void:
 
 func test_unlock_hud_display_and_empty() -> void:
 	var fixtures: String = ProjectSettings.globalize_path("res://").get_base_dir().get_base_dir().path_join("test/fixtures/unlocks")
-	var s: Node3D = (load("res://scenes/sagano.tscn") as PackedScene).instantiate()
+	var s: Node3D = (load("res://scenes/mission.tscn") as PackedScene).instantiate()
 	s.unlock_dir_override = fixtures
 	tree.root.add_child(s)
 	await _frames(4)
 	check(s.hud.unlocks_label.visible, "unlocks label visible with fixture")
 	check("high-bay-bulk-aisle.cleared.neo" in s.hud.unlocks_label.text, "fixture key shown: %s" % s.hud.unlocks_label.text)
 	await _done(s)
-	var s2: Node3D = (load("res://scenes/sagano.tscn") as PackedScene).instantiate()
+	var s2: Node3D = (load("res://scenes/mission.tscn") as PackedScene).instantiate()
 	s2.unlock_dir_override = ""
 	tree.root.add_child(s2)
 	await _frames(4)
 	check(not s2.hud.unlocks_label.visible, "unlocks label hidden when empty")
 	await _done(s2)
+
+
+func test_castle_builds() -> void:
+	var s: Node3D = _scene("castle")
+	await _frames(10)
+	check(s.mission_id == "castle" and s.mission.get("levelId") == "castle-courtyard", "castle mission loaded: %s" % s.mission_id)
+	check(s.player.global_position.distance_to(Vector3(0, 0.1, 16)) < 1.0, "player at castle spawn: %s" % s.player.global_position)
+	check(s.pickups.size() == 5, "1 moss + 4 orchid pickups: %d" % s.pickups.size())
+	check(s.alembic != null and s.guards.size() == 3, "alembic + 3 guards: %d" % s.guards.size())
+	check(s.state.reagent == "moon-orchid" and s.state.reagent_goal == 4, "goal 4 moon-orchid")
+	check(s.state.product == "shade-draught" and "iron moss" in s.state.objective(), "shade draught recipe: %s" % s.state.objective())
+	await _done(s)
+
+
+func test_castle_full_loop_wins() -> void:
+	var s: Node3D = _scene("castle")
+	_freeze_guards(s)
+	await _frames(5)
+	await _go(s, Vector3(-12, 0.1, 14))
+	check(s.state.count("iron-moss") == 1, "moss picked: %s" % s.state.inventory)
+	await _go(s, Vector3(6, 0.1, 15))
+	check("shade draught" in s.hud.prompt.text.to_lower(), "craft prompt names the draught: %s" % s.hud.prompt.text)
+	s.interact()
+	check(s.state.count("shade-draught") == 1, "draught crafted: %s" % s.state.inventory)
+	await _go(s, Vector3(12, 0.1, -16))
+	check(s.state.phase == "playing" and "moon-orchid 0/4" in s.hud.message.text.to_lower(), "early extract needs orchids: %s" % s.hud.message.text)
+	for p: Vector3 in [Vector3(0, 0.5, 8), Vector3(-17, 0.1, -4), Vector3(18, 0.1, 10), Vector3(-6, 0.1, -15)]:
+		await _go(s, p)
+	check(s.state.count("moon-orchid") == 4, "4 orchids: %s" % s.state.inventory)
+	await _go(s, Vector3(12, 0.1, -16))
+	check(s.state.phase == "won", "castle won: %s" % s.state.phase)
+	await _done(s)
+
+
+func test_castle_keep_blocks_sight() -> void:
+	var s: Node3D = _scene("castle")
+	await _frames(3)
+	_freeze_guards(s)
+	var g: Node3D = s.guards[0]
+	g.speed = 0.0
+	g.active = true
+	g.global_position = Vector3(0, 0, -10)
+	g.rotation.y = PI  # faces +Z, toward the keep
+	await _go(s, Vector3(0, 0.1, -2.4))  # 7.6 m away, inside range, keep in between
+	await _frames(90)
+	check(not g.sees_target and s.state.phase == "playing", "keep hides the player: alert=%s" % g.alert)
+	await _done(s)

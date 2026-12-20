@@ -67,9 +67,9 @@ The Node implementation is the source of truth for determinism (TC-05). The Godo
 
 `main_boot.gd` calls `AssetGate.assert_or_quit()` before anything else. The gate resolves the repo root as the parent of `res://` (the lock and library sit beside `game/`, not inside it), then requires `assets.lock.json` and `assets/library/shinobi.neo.reference/bible.json`. If either is missing it logs `AssetGate: <reason>` and quits with exit code 2.
 
-### Sagano level (`scenes/sagano.tscn`)
+### Mission scene (`scenes/mission.tscn`)
 
-`sagano_scene.gd` resolves the mission's `levelId` through `SafePaths` and passes the JSON to `LevelLoader`, which builds:
+One scene runs every mission. `mission_scene.gd` picks the mission id (title screen selection, then `-- --mission=<id>`, then `sagano`), reads `data/missions/<id>.json` and its `data/recipes/<recipeId>.json` through `SafePaths`, and builds `MissionState` from the recipe and the mission's `gather` objective (reagent and count). Missions listed in `MissionScene.MISSIONS` each get a Play button on the title screen. It then resolves the mission's `levelId` through `SafePaths` and passes the JSON to `LevelLoader`, which builds:
 
 | level3d key | Godot node |
 |---|---|

@@ -1,0 +1,19 @@
+{
+  "id": "shade-draught",
+  "name": "Shade Draught",
+  "inputs": [
+    {
+      "itemId": "spirit-water",
+      "count": 1
+    },
+    {
+      "itemId": "iron-moss",
+      "count": 1
+    }
+  ],
+  "output": {
+    "itemId": "shade-draught",
+    "count": 1
+  },
+  "station": "alembic"
+}

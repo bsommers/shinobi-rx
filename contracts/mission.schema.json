@@ -13,6 +13,11 @@
       "pattern": "^[a-z][a-z0-9-]{0,63}$",
       "description": "Single safe path segment under data/levels/<levelId>.json (TC-07)"
     },
+    "recipeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+      "description": "Recipe crafted at the alembic in this mission: data/recipes/<recipeId>.json"
+    },
     "allowedCast": {
       "type": "array",
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$" }

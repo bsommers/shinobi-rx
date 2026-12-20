@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "id": "castle-courtyard",
+  "name": "Courtyard of Castle Kurogane",
+  "bounds": {
+    "min": [
+      -20,
+      -1,
+      -20
+    ],
+    "max": [
+      20,
+      8,
+      20
+    ]
+  },
+  "nav": {
+    "cellSize": 0.5
+  },
+  "pieces": [
+    {
+      "id": "courtyard-floor",
+      "type": "box",
+      "pos": [
+        0,
+        -0.5,
+        0
+      ],
+      "size": [
+        40,
+        1,
+        40
+      ]
+    },
+    {
+      "id": "castle-wall-north",
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        -20.5
+      ],
+      "size": [
+        42,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "castle-wall-south",
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        20.5
+      ],
+      "size": [
+        42,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "castle-wall-west",
+      "type": "box",
+      "pos": [
+        -20.5,
+        2,
+        0
+      ],
+      "size": [
+        1,
+        4,
+        42
+      ]
+    },
+    {
+      "id": "castle-wall-east",
+      "type": "box",
+      "pos": [
+        20.5,
+        2,
+        0
+      ],
+      "size": [
+        1,
+        4,
+        42
+      ]
+    },
+    {
+      "id": "keep",
+      "type": "box",
+      "pos": [
+        0,
+        3,
+        -6
+      ],
+      "size": [
+        10,
+        6,
+        6
+      ]
+    },
+    {
+      "id": "storehouse-1",
+      "type": "box",
+      "pos": [
+        -12,
+        1.5,
+        0
+      ],
+      "size": [
+        5,
+        3,
+        8
+      ]
+    },
+    {
+      "id": "storehouse-2",
+      "type": "box",
+      "pos": [
+        12,
+        1.5,
+        2
+      ],
+      "size": [
+        5,
+        3,
+        8
+      ]
+    },
+    {
+      "id": "garden-bed",
+      "type": "box",
+      "pos": [
+        0,
+        0.2,
+        8
+      ],
+      "size": [
+        6,
+        0.4,
+        4
+      ]
+    },
+    {
+      "id": "stone-lantern-1",
+      "type": "box",
+      "pos": [
+        -3,
+        1,
+        1
+      ],
+      "size": [
+        0.8,
+        2,
+        0.8
+      ]
+    },
+    {
+      "id": "stone-lantern-2",
+      "type": "box",
+      "pos": [
+        3,
+        1,
+        1
+      ],
+      "size": [
+        0.8,
+        2,
+        0.8
+      ]
+    },
+    {
+      "id": "stone-lantern-3",
+      "type": "box",
+      "pos": [
+        -15,
+        1,
+        8
+      ],
+      "size": [
+        0.8,
+        2,
+        0.8
+      ]
+    },
+    {
+      "id": "stone-lantern-4",
+      "type": "box",
+      "pos": [
+        12,
+        1,
+        10
+      ],
+      "size": [
+        0.8,
+        2,
+        0.8
+      ]
+    },
+    {
+      "id": "stone-lantern-5",
+      "type": "box",
+      "pos": [
+        -9,
+        1,
+        -15
+      ],
+      "size": [
+        0.8,
+        2,
+        0.8
+      ]
+    },
+    {
+      "id": "stone-lantern-6",
+      "type": "box",
+      "pos": [
+        8,
+        1,
+        -15
+      ],
+      "size": [
+        0.8,
+        2,
+        0.8
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "id": "player",
+      "kind": "player",
+      "pos": [
+        0,
+        0.1,
+        16
+      ]
+    },
+    {
+      "id": "extract",
+      "kind": "extract",
+      "pos": [
+        12,
+        0.1,
+        -16
+      ]
+    },
+    {
+      "id": "moss-1",
+      "kind": "pickup",
+      "item": "iron-moss",
+      "pos": [
+        -12,
+        0.1,
+        14
+      ]
+    },
+    {
+      "id": "alembic",
+      "kind": "station",
+      "station": "alembic",
+      "pos": [
+        6,
+        0.1,
+        15
+      ]
+    },
+    {
+      "id": "orchid-1",
+      "kind": "pickup",
+      "item": "moon-orchid",
+      "pos": [
+        0,
+        0.5,
+        8
+      ]
+    },
+    {
+      "id": "orchid-2",
+      "kind": "pickup",
+      "item": "moon-orchid",
+      "pos": [
+        -17,
+        0.1,
+        -4
+      ]
+    },
+    {
+      "id": "orchid-3",
+      "kind": "pickup",
+      "item": "moon-orchid",
+      "pos": [
+        18,
+        0.1,
+        10
+      ]
+    },
+    {
+      "id": "orchid-4",
+      "kind": "pickup",
+      "item": "moon-orchid",
+      "pos": [
+        -6,
+        0.1,
+        -15
+      ]
+    },
+    {
+      "id": "guard-yard",
+      "kind": "guard",
+      "route": [
+        [
+          -8,
+          4
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "speed": 2.0,
+      "pos": [
+        -8,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "guard-keep",
+      "kind": "guard",
+      "route": [
+        [
+          -8,
+          -12
+        ],
+        [
+          8,
+          -12
+        ]
+      ],
+      "speed": 1.6,
+      "pos": [
+        8,
+        0,
+        -12
+      ]
+    },
+    {
+      "id": "guard-east",
+      "kind": "guard",
+      "route": [
+        [
+          15.5,
+          -12
+        ],
+        [
+          15.5,
+          8
+        ]
+      ],
+      "speed": 1.8,
+      "pos": [
+        15.5,
+        0,
+        -12
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "extract-zone",
+      "shape": "box",
+      "event": "deliver",
+      "pos": [
+        12,
+        0.5,
+        -16
+      ],
+      "size": [
+        3,
+        2,
+        3
+      ],
+      "once": false
+    }
+  ],
+  "hazards": [],
+  "checkpoints": []
+}

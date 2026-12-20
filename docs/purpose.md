@@ -10,6 +10,7 @@ The current build is an MVP vertical slice:
 |---|---|
 | Wholesome Fort hub with an alembic craft station | Logic + Godot mirror |
 | Sagano bamboo infiltration level | Greybox scene loaded from `data/levels/sagano-bamboo.json` |
+| Castle courtyard infiltration level | Greybox scene loaded from `data/levels/castle-courtyard.json` |
 | Loop: scout → craft scout-tonic → infiltrate → gather Night-Lotus → deliver | Deterministic headless sim + Godot bot |
 | Cast: Ned, Neo, Kiko, Benkai (playable) and Orochi (antagonist) | Loaded from the shared asset library |
 | Cross-progression from [Pallet Runner](https://github.com/bsommers/pallet-runner) | Unlock drops consumed into Shinobi save state |

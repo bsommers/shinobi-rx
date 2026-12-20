@@ -8,7 +8,7 @@ import { missionLevelRel } from './paths.js';
 const ID_RE = /^[a-z][a-z0-9-]{0,63}$/;
 const CAST_ID_RE = /^[a-z][a-z0-9-]{0,31}$/;
 const OBJ_KINDS = new Set(['gather', 'infiltrate', 'rescue', 'deliver', 'synthesize', 'eliminate']);
-const ALLOWED_KEYS = new Set(['id', 'title', 'levelId', 'allowedCast', 'objectives', 'rewards']);
+const ALLOWED_KEYS = new Set(['id', 'title', 'levelId', 'recipeId', 'allowedCast', 'objectives', 'rewards']);
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 /** Schema-shaped validation only (no cast roster). */
@@ -28,6 +28,9 @@ export function validateMissionShape(def) {
     errors.push('levelId must be a non-empty string');
   } else if (missionLevelRel(def.levelId) == null) {
     errors.push('levelId failed safe path rules (must be a single safe segment; no traversal)');
+  }
+  if (def.recipeId !== undefined && (typeof def.recipeId !== 'string' || !ID_RE.test(def.recipeId))) {
+    errors.push('recipeId must match ^[a-z][a-z0-9-]{0,63}$');
   }
   if (def.allowedCast !== undefined) {
     if (!Array.isArray(def.allowedCast)) errors.push('allowedCast must be an array');

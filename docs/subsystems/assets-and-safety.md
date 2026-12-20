@@ -38,7 +38,7 @@ Mission JSON names its level by id; the id becomes a file path, so it is treated
 | `missionLevelRel(levelId)` | `levelId` must match `^[a-z][a-z0-9-]{0,63}$`; returns `<levelId>.json`, else `null` |
 | `resolveMissionLevelPath(levelsRoot, levelId)` | Both of the above under `data/levels/`; never throws, returns `{ ok, path, rel }` or `{ ok: false, error }` |
 
-`SafePaths` (`game/scripts/core/safe_paths.gd`) mirrors these rules; `sagano_scene.gd` resolves the level through it before `LevelLoader` reads anything. GDScript cannot use `"\0"`, so the NUL check uses `String.chr(0)`.
+`SafePaths` (`game/scripts/core/safe_paths.gd`) mirrors these rules; `mission_scene.gd` resolves the mission, recipe and level ids through it before `LevelLoader` reads anything. GDScript cannot use `"\0"`, so the NUL check uses `String.chr(0)`.
 
 | Test | Covers |
 |---|---|

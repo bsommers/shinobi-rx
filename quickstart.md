@@ -27,7 +27,7 @@ node tools/botplay-sagano.mjs --seed 1 --cast neo
 # → {"status":"cleared","nightLotus":N,"lotusGoal":3,...}
 
 # Godot level scene
-tools/godot.sh --path game game/scenes/sagano.tscn
+tools/godot.sh --path game game/scenes/mission.tscn
 ```
 
 Loop: scout hub → craft `scout-tonic` → infiltrate `sagano-bamboo` → gather Night-Lotus → deliver to Wholesome Fort.

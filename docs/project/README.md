@@ -23,7 +23,7 @@ git clone https://github.com/bsommers/shinobi-rx && cd shinobi-rx
 tools/install_godot.sh                          # once: Godot 4.7 into .tools/
 FACTORY_BIN=/path/to/factory scripts/verify.sh  # full gate → VERIFY OK
 node tools/botplay-sagano.mjs --seed 1          # headless mission run → JSON
-tools/godot.sh --path game                      # play (title → Sagano mission)
+tools/godot.sh --path game                      # play (title → pick a mission)
 tools/package_linux.sh && tools/smoke_linux.sh  # tester tarball in dist/
 ```
 
