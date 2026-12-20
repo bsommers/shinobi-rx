@@ -2,6 +2,8 @@
 
 # Mam's Club: Shinobi Rx
 
+> **Part of the Game Factory ecosystem** — see the [Game Factory Handbook](https://github.com/bsommers/game-factory-handbook) ([this repo's page](https://github.com/bsommers/game-factory-handbook/blob/HEAD/handbook/02-repos/shinobi-rx.md)) for how this repo fits with the others.
+
 **The Prescription of Shadows** — 3D third-person cyber-shinobi stealth on Godot 4.7. Cyber-shinobi pharmacists infiltrate feudal fortresses, gather reagents, synthesize antidotes and deliver the cure for Shogun Orochi's Shadow Plague.
 
 **Site:** [bsommers.github.io/shinobi-rx](https://bsommers.github.io/shinobi-rx/) — gallery, cast, searchable explorer, and every doc rendered in-page (source in [`docs/index.html`](docs/index.html), built by [`site-src/`](site-src/)).
