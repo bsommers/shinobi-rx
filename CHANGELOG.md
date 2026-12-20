@@ -2,6 +2,24 @@
 
 All notable changes to Mam's Club: Shinobi Rx are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [v0.2.0] - 2026-12-20
+
+The first playable release: a keyboard-and-mouse Sagano mission from the title screen to extraction, packaged for Linux testers.
+
+### Added
+- Title screen (`game/scenes/title.tscn`) as the new main scene; `-- --autostart` skips it.
+- Playable Sagano mission (`sagano.tscn`): pickups and the alembic (E crafts), two guards with sight cones, line-of-sight occlusion and an alert meter, sky and fog, and an extraction beacon. R restarts the mission.
+- Pure mission rules in `mission_state.gd` (gather fiber, craft Scout Tonic, collect three Night-Lotus, then deliver; the run fails if you are caught or fall) and guard vision in `guard_vision.gd`.
+- HUD showing objectives and alert state.
+- Pallet Runner unlocks shown on the title screen and in the mission HUD; `mission_state` applies unlock state and bonus slots. Unlock lookup order: `--unlocks-dir`, `SHINOBI_UNLOCKS_DIR`, `unlocks/` next to the binary, `../pallet-runner/out/unlocks`.
+- Esc pause menu: resume, restart, return to title, quit.
+- Linux tester package: `tools/package_linux.sh` builds `dist/shinobi-rx-<version>-linux-x86_64.tar.gz` (binary, `run.sh`, asset lock, locked library, `TESTING.md`); `tools/smoke_linux.sh` unpacks it and runs the mission headless.
+- `docs/TESTING.md` playtest guide; the Pages site gains playable screenshots and a tester packaging recipe.
+
+### Changed
+- `AssetGate` resolves the asset root next to the executable in exported builds; the export includes `data/*.json`.
+- `smoke_linux.sh` runs with isolated `XDG_DATA_HOME`/`XDG_CONFIG_HOME`.
+
 ## [v0.1.0] - 2026-12-19
 
 First tagged release: the contract-first MVP vertical slice. Pre-1.0, so the slice is verified headless but not yet a player-driven loop.
@@ -22,3 +40,4 @@ First tagged release: the contract-first MVP vertical slice. Pre-1.0, so the sli
 - Site dependencies pinned to patched versions (`npm audit`: 0 vulnerabilities); Markdown is sanitized with DOMPurify before insertion.
 
 [v0.1.0]: https://github.com/bsommers/shinobi-rx/releases/tag/v0.1.0
+[v0.2.0]: https://github.com/bsommers/shinobi-rx/releases/tag/v0.2.0
