@@ -2,7 +2,9 @@
 
 All notable changes to Mam's Club: Shinobi Rx are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [v0.3.0] - 2026-12-20
+
+Two missions: Sagano and the new Castle Kurogane courtyard, chosen from the title screen.
 
 ### Added
 - Second mission, **Courtyard of Castle Kurogane** (`data/missions/castle.json`, level `castle-courtyard`): a walled courtyard with a keep, two storehouses, stone lanterns and three patrolling guards. Craft a Shade Draught (new recipe `shade-draught`: spirit-water + iron-moss), steal 4 Moon-Orchid, reach the north-east extraction point. Night sky and fog of its own.
@@ -53,3 +55,4 @@ First tagged release: the contract-first MVP vertical slice. Pre-1.0, so the sli
 
 [v0.1.0]: https://github.com/bsommers/shinobi-rx/releases/tag/v0.1.0
 [v0.2.0]: https://github.com/bsommers/shinobi-rx/releases/tag/v0.2.0
+[v0.3.0]: https://github.com/bsommers/shinobi-rx/releases/tag/v0.3.0
