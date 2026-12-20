@@ -1,43 +1,47 @@
 {
   "$schema": "tools/library/schemas/asset.schema.json",
-  "id": "model.prop-bamboo-clump",
-  "type": "model",
-  "name": "Bamboo clump",
-  "description": "Bamboo clump prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
-  "version": "1.0.0",
-  "license": "NOASSERTION",
   "author": "Non",
+  "contentId": "476f5f9709c3329eaaf641b9996e63cf32d791fc29ea0d384a216f0372746084",
+  "description": "Bamboo clump prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
+  "files": [
+    {
+      "bytes": 2509144,
+      "path": "bamboo_clump.glb",
+      "sha256": "0cb4e95c36d31e9d2d0e72c932b1fed5c7d447f7ff5ea1df8257f1a70f96e090"
+    }
+  ],
+  "format": "glb",
+  "hash": "476f5f9709c3329eaaf641b9996e63cf32d791fc29ea0d384a216f0372746084",
+  "id": "model.prop-bamboo-clump",
+  "license": "Apache-2.0",
+  "licenseInfo": {
+    "commercialUse": true,
+    "evidence": [
+      "Generated with Meshy (Pro plan) 2026-12-20; owner confirmed paid-plan ownership and Apache-2.0 on 2026-12-20."
+    ],
+    "redistribute": true,
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "verifiedAt": "2026-12-20",
+    "verifiedBy": "user"
+  },
+  "name": "Bamboo clump",
+  "provenance": {
+    "game": "shinobi-rx",
+    "generator": "meshy",
+    "jobId": "preview / refine 01a295af-fa7a-77b2-bdd3-1a7a25daab74 / 01a295b1-1855-7477-832a-622149791c40",
+    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt.",
+    "plan": "pro",
+    "prompt": "A tall dense clump of green bamboo stalks with leaves at the top, stylized hand-painted game prop, feudal Japan, standing upright, roughly square footprint",
+    "source": "Meshy API 2026-12-20",
+    "tool": "meshy-mcp",
+    "visibility": "private"
+  },
   "tags": [
     "game:shinobi-rx",
     "prop",
     "period:feudal-japan"
   ],
-  "format": "glb",
-  "provenance": {
-    "game": "shinobi-rx",
-    "source": "Meshy API 2026-12-20",
-    "generator": "meshy",
-    "tool": "meshy-mcp",
-    "plan": "unknown",
-    "visibility": "private",
-    "jobId": "preview / refine 01a295af-fa7a-77b2-bdd3-1a7a25daab74 / 01a295b1-1855-7477-832a-622149791c40",
-    "prompt": "A tall dense clump of green bamboo stalks with leaves at the top, stylized hand-painted game prop, feudal Japan, standing upright, roughly square footprint",
-    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt."
-  },
-  "licenseInfo": {
-    "spdx": "NOASSERTION",
-    "status": "unknown",
-    "evidence": [
-      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
-    ]
-  },
-  "files": [
-    {
-      "path": "bamboo_clump.glb",
-      "sha256": "0cb4e95c36d31e9d2d0e72c932b1fed5c7d447f7ff5ea1df8257f1a70f96e090",
-      "bytes": 2509144
-    }
-  ],
-  "hash": "476f5f9709c3329eaaf641b9996e63cf32d791fc29ea0d384a216f0372746084",
-  "contentId": "476f5f9709c3329eaaf641b9996e63cf32d791fc29ea0d384a216f0372746084"
+  "type": "model",
+  "version": "1.0.0"
 }

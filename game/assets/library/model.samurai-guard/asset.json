@@ -1,12 +1,49 @@
 {
   "$schema": "tools/library/schemas/asset.schema.json",
-  "id": "model.samurai-guard",
-  "type": "model",
-  "name": "Samurai guard — rigged model",
-  "description": "Rigged armored cat samurai guard (Meshy smart topology ~15k, 2K texture) with idle (model clip) and walk clips. Faces +Z.",
-  "version": "1.0.0",
-  "license": "NOASSERTION",
   "author": "Non",
+  "contentId": "d3d2ac0d1258ff338079754847fd13e0bae2f65b1c0830f6b96c23110e1acf55",
+  "description": "Rigged armored cat samurai guard (Meshy smart topology ~15k, 2K texture) with idle (model clip) and walk clips. Faces +Z.",
+  "files": [
+    {
+      "bytes": 6888436,
+      "path": "samurai_idle.glb",
+      "sha256": "1bd1e5305d1e0a20c672bac277bf2e16601c6e0be26b44f6fa39598a5dd375bf"
+    },
+    {
+      "bytes": 6809640,
+      "path": "samurai_walk.glb",
+      "sha256": "d4896ba6a0f88565eb1123509896132bdfc06ceb4a98b2fbf06183c254a21952"
+    }
+  ],
+  "format": "glb",
+  "hash": "d3d2ac0d1258ff338079754847fd13e0bae2f65b1c0830f6b96c23110e1acf55",
+  "id": "model.samurai-guard",
+  "license": "Apache-2.0",
+  "licenseInfo": {
+    "commercialUse": true,
+    "evidence": [
+      "Generated with Meshy (Pro plan) 2026-12-20; owner confirmed paid-plan ownership and Apache-2.0 on 2026-12-20."
+    ],
+    "redistribute": true,
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "verifiedAt": "2026-12-20",
+    "verifiedBy": "user"
+  },
+  "name": "Samurai guard — rigged model",
+  "provenance": {
+    "derivedFrom": [
+      "look.shogun-samurai-armor"
+    ],
+    "game": "shinobi-rx",
+    "generator": "meshy",
+    "jobId": "i2d 01a295a2-b212-7582-ac2e-ead914a15592; rig 01a295a3-9d34-7648-83db-a973a27a0a7e; idle 01a295a4-051e-7741-ad78-1b26866fffb9",
+    "note": "image-to-3d meshy-t2.5 + meshy-n1 from the look preview, t-pose; auto-rig height 1.8; Idle action 0.",
+    "plan": "pro",
+    "source": "Meshy API 2026-12-20",
+    "tool": "meshy-mcp",
+    "visibility": "private"
+  },
   "tags": [
     "game:shinobi-rx",
     "role:guard",
@@ -15,39 +52,6 @@
     "clip:walk",
     "look:shogun"
   ],
-  "format": "glb",
-  "provenance": {
-    "game": "shinobi-rx",
-    "source": "Meshy API 2026-12-20",
-    "generator": "meshy",
-    "tool": "meshy-mcp",
-    "plan": "unknown",
-    "visibility": "private",
-    "jobId": "i2d 01a295a2-b212-7582-ac2e-ead914a15592; rig 01a295a3-9d34-7648-83db-a973a27a0a7e; idle 01a295a4-051e-7741-ad78-1b26866fffb9",
-    "derivedFrom": [
-      "look.shogun-samurai-armor"
-    ],
-    "note": "image-to-3d meshy-t2.5 + meshy-n1 from the look preview, t-pose; auto-rig height 1.8; Idle action 0."
-  },
-  "licenseInfo": {
-    "spdx": "NOASSERTION",
-    "status": "unknown",
-    "evidence": [
-      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
-    ]
-  },
-  "files": [
-    {
-      "path": "samurai_idle.glb",
-      "sha256": "1bd1e5305d1e0a20c672bac277bf2e16601c6e0be26b44f6fa39598a5dd375bf",
-      "bytes": 6888436
-    },
-    {
-      "path": "samurai_walk.glb",
-      "sha256": "d4896ba6a0f88565eb1123509896132bdfc06ceb4a98b2fbf06183c254a21952",
-      "bytes": 6809640
-    }
-  ],
-  "hash": "d3d2ac0d1258ff338079754847fd13e0bae2f65b1c0830f6b96c23110e1acf55",
-  "contentId": "d3d2ac0d1258ff338079754847fd13e0bae2f65b1c0830f6b96c23110e1acf55"
+  "type": "model",
+  "version": "1.0.0"
 }

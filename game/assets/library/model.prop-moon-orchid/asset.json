@@ -1,43 +1,47 @@
 {
   "$schema": "tools/library/schemas/asset.schema.json",
-  "id": "model.prop-moon-orchid",
-  "type": "model",
-  "name": "Moon-Orchid",
-  "description": "Moon-Orchid prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
-  "version": "1.0.0",
-  "license": "NOASSERTION",
   "author": "Non",
+  "contentId": "03942359864b94a499ebf58f2aabce4fc922097d2915c58411e8706171ddf3d8",
+  "description": "Moon-Orchid prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
+  "files": [
+    {
+      "bytes": 2859992,
+      "path": "moon_orchid.glb",
+      "sha256": "51e70a3aba3d145ab047d5910acb6f329310f8d8a4bfbac6f1833af96acea872"
+    }
+  ],
+  "format": "glb",
+  "hash": "03942359864b94a499ebf58f2aabce4fc922097d2915c58411e8706171ddf3d8",
+  "id": "model.prop-moon-orchid",
+  "license": "Apache-2.0",
+  "licenseInfo": {
+    "commercialUse": true,
+    "evidence": [
+      "Generated with Meshy (Pro plan) 2026-12-20; owner confirmed paid-plan ownership and Apache-2.0 on 2026-12-20."
+    ],
+    "redistribute": true,
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "verifiedAt": "2026-12-20",
+    "verifiedBy": "user"
+  },
+  "name": "Moon-Orchid",
+  "provenance": {
+    "game": "shinobi-rx",
+    "generator": "meshy",
+    "jobId": "preview / refine 01a295b0-3fed-70ec-b48a-2da9858a776d / 01a295b1-5e07-73db-b0db-de7d207db175",
+    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt.",
+    "plan": "pro",
+    "prompt": "A single pale blue moon orchid flower stem with three blossoms and two leaves, stylized magical collectible game item",
+    "source": "Meshy API 2026-12-20",
+    "tool": "meshy-mcp",
+    "visibility": "private"
+  },
   "tags": [
     "game:shinobi-rx",
     "prop",
     "period:feudal-japan"
   ],
-  "format": "glb",
-  "provenance": {
-    "game": "shinobi-rx",
-    "source": "Meshy API 2026-12-20",
-    "generator": "meshy",
-    "tool": "meshy-mcp",
-    "plan": "unknown",
-    "visibility": "private",
-    "jobId": "preview / refine 01a295b0-3fed-70ec-b48a-2da9858a776d / 01a295b1-5e07-73db-b0db-de7d207db175",
-    "prompt": "A single pale blue moon orchid flower stem with three blossoms and two leaves, stylized magical collectible game item",
-    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt."
-  },
-  "licenseInfo": {
-    "spdx": "NOASSERTION",
-    "status": "unknown",
-    "evidence": [
-      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
-    ]
-  },
-  "files": [
-    {
-      "path": "moon_orchid.glb",
-      "sha256": "51e70a3aba3d145ab047d5910acb6f329310f8d8a4bfbac6f1833af96acea872",
-      "bytes": 2859992
-    }
-  ],
-  "hash": "03942359864b94a499ebf58f2aabce4fc922097d2915c58411e8706171ddf3d8",
-  "contentId": "03942359864b94a499ebf58f2aabce4fc922097d2915c58411e8706171ddf3d8"
+  "type": "model",
+  "version": "1.0.0"
 }

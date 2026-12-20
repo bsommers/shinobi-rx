@@ -1,43 +1,47 @@
 {
   "$schema": "tools/library/schemas/asset.schema.json",
-  "id": "model.prop-alembic",
-  "type": "model",
-  "name": "Alembic",
-  "description": "Alembic prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
-  "version": "1.0.0",
-  "license": "NOASSERTION",
   "author": "Non",
+  "contentId": "af9f0f340de55cefa049698f189655a60c9ce4dd086756e13ea5b7471b69c273",
+  "description": "Alembic prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
+  "files": [
+    {
+      "bytes": 2925740,
+      "path": "alembic.glb",
+      "sha256": "0baa8004c780ca8a397943b5ea61d654be81f554021979ed260b7fce989c7754"
+    }
+  ],
+  "format": "glb",
+  "hash": "af9f0f340de55cefa049698f189655a60c9ce4dd086756e13ea5b7471b69c273",
+  "id": "model.prop-alembic",
+  "license": "Apache-2.0",
+  "licenseInfo": {
+    "commercialUse": true,
+    "evidence": [
+      "Generated with Meshy (Pro plan) 2026-12-20; owner confirmed paid-plan ownership and Apache-2.0 on 2026-12-20."
+    ],
+    "redistribute": true,
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "verifiedAt": "2026-12-20",
+    "verifiedBy": "user"
+  },
+  "name": "Alembic",
+  "provenance": {
+    "game": "shinobi-rx",
+    "generator": "meshy",
+    "jobId": "preview / refine 01a295b0-2a04-7056-86b2-0f4291413fdd / 01a295b1-4d09-7699-9042-c7e8a71f740a",
+    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt.",
+    "plan": "pro",
+    "prompt": "Antique copper alchemy alembic still on a small charcoal brazier, round pot with long curved spout, stylized hand-painted game prop",
+    "source": "Meshy API 2026-12-20",
+    "tool": "meshy-mcp",
+    "visibility": "private"
+  },
   "tags": [
     "game:shinobi-rx",
     "prop",
     "period:feudal-japan"
   ],
-  "format": "glb",
-  "provenance": {
-    "game": "shinobi-rx",
-    "source": "Meshy API 2026-12-20",
-    "generator": "meshy",
-    "tool": "meshy-mcp",
-    "plan": "unknown",
-    "visibility": "private",
-    "jobId": "preview / refine 01a295b0-2a04-7056-86b2-0f4291413fdd / 01a295b1-4d09-7699-9042-c7e8a71f740a",
-    "prompt": "Antique copper alchemy alembic still on a small charcoal brazier, round pot with long curved spout, stylized hand-painted game prop",
-    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt."
-  },
-  "licenseInfo": {
-    "spdx": "NOASSERTION",
-    "status": "unknown",
-    "evidence": [
-      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
-    ]
-  },
-  "files": [
-    {
-      "path": "alembic.glb",
-      "sha256": "0baa8004c780ca8a397943b5ea61d654be81f554021979ed260b7fce989c7754",
-      "bytes": 2925740
-    }
-  ],
-  "hash": "af9f0f340de55cefa049698f189655a60c9ce4dd086756e13ea5b7471b69c273",
-  "contentId": "af9f0f340de55cefa049698f189655a60c9ce4dd086756e13ea5b7471b69c273"
+  "type": "model",
+  "version": "1.0.0"
 }

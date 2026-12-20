@@ -1,43 +1,47 @@
 {
   "$schema": "tools/library/schemas/asset.schema.json",
-  "id": "model.prop-keep",
-  "type": "model",
-  "name": "Castle keep",
-  "description": "Castle keep prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
-  "version": "1.0.0",
-  "license": "NOASSERTION",
   "author": "Non",
+  "contentId": "0f8ab2ab33716adca601ee03117ce77fa6c65947c29d6f480facce9fc797edc1",
+  "description": "Castle keep prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
+  "files": [
+    {
+      "bytes": 2967688,
+      "path": "keep.glb",
+      "sha256": "fc540aee79eb20246e7a19e9eaaac8eae2e24c1b3807895be7864a562e1dc915"
+    }
+  ],
+  "format": "glb",
+  "hash": "0f8ab2ab33716adca601ee03117ce77fa6c65947c29d6f480facce9fc797edc1",
+  "id": "model.prop-keep",
+  "license": "Apache-2.0",
+  "licenseInfo": {
+    "commercialUse": true,
+    "evidence": [
+      "Generated with Meshy (Pro plan) 2026-12-20; owner confirmed paid-plan ownership and Apache-2.0 on 2026-12-20."
+    ],
+    "redistribute": true,
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "verifiedAt": "2026-12-20",
+    "verifiedBy": "user"
+  },
+  "name": "Castle keep",
+  "provenance": {
+    "game": "shinobi-rx",
+    "generator": "meshy",
+    "jobId": "preview / refine 01a295b0-1eec-76c2-b027-ec6c507bbe1a / 01a295b1-3d8b-74f2-953d-4c15f95a8257",
+    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt.",
+    "plan": "pro",
+    "prompt": "Feudal Japanese castle keep (tenshu), wide rectangular two-tier tower on a stone base, dark wooden walls, black tiled curved roofs with gold trim, stylized hand-painted game prop",
+    "source": "Meshy API 2026-12-20",
+    "tool": "meshy-mcp",
+    "visibility": "private"
+  },
   "tags": [
     "game:shinobi-rx",
     "prop",
     "period:feudal-japan"
   ],
-  "format": "glb",
-  "provenance": {
-    "game": "shinobi-rx",
-    "source": "Meshy API 2026-12-20",
-    "generator": "meshy",
-    "tool": "meshy-mcp",
-    "plan": "unknown",
-    "visibility": "private",
-    "jobId": "preview / refine 01a295b0-1eec-76c2-b027-ec6c507bbe1a / 01a295b1-3d8b-74f2-953d-4c15f95a8257",
-    "prompt": "Feudal Japanese castle keep (tenshu), wide rectangular two-tier tower on a stone base, dark wooden walls, black tiled curved roofs with gold trim, stylized hand-painted game prop",
-    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt."
-  },
-  "licenseInfo": {
-    "spdx": "NOASSERTION",
-    "status": "unknown",
-    "evidence": [
-      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
-    ]
-  },
-  "files": [
-    {
-      "path": "keep.glb",
-      "sha256": "fc540aee79eb20246e7a19e9eaaac8eae2e24c1b3807895be7864a562e1dc915",
-      "bytes": 2967688
-    }
-  ],
-  "hash": "0f8ab2ab33716adca601ee03117ce77fa6c65947c29d6f480facce9fc797edc1",
-  "contentId": "0f8ab2ab33716adca601ee03117ce77fa6c65947c29d6f480facce9fc797edc1"
+  "type": "model",
+  "version": "1.0.0"
 }

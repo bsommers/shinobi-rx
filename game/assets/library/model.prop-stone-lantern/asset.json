@@ -1,43 +1,47 @@
 {
   "$schema": "tools/library/schemas/asset.schema.json",
-  "id": "model.prop-stone-lantern",
-  "type": "model",
-  "name": "Stone lantern",
-  "description": "Stone lantern prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
-  "version": "1.0.0",
-  "license": "NOASSERTION",
   "author": "Non",
+  "contentId": "3a4204c0f04dc1c0901d474e5b330a50a84780d9b8a30f6486d15b8b6bca612d",
+  "description": "Stone lantern prop (Meshy text-to-3d smart topology meshy-t2, textured refine, 2K). Static mesh.",
+  "files": [
+    {
+      "bytes": 2672036,
+      "path": "stone_lantern.glb",
+      "sha256": "5165b438f71dc0711a6ec7c4b5e24e887b7b6ce0dd2e1d91f4e0a16079b9f0d5"
+    }
+  ],
+  "format": "glb",
+  "hash": "3a4204c0f04dc1c0901d474e5b330a50a84780d9b8a30f6486d15b8b6bca612d",
+  "id": "model.prop-stone-lantern",
+  "license": "Apache-2.0",
+  "licenseInfo": {
+    "commercialUse": true,
+    "evidence": [
+      "Generated with Meshy (Pro plan) 2026-12-20; owner confirmed paid-plan ownership and Apache-2.0 on 2026-12-20."
+    ],
+    "redistribute": true,
+    "spdx": "Apache-2.0",
+    "status": "self-owned",
+    "verifiedAt": "2026-12-20",
+    "verifiedBy": "user"
+  },
+  "name": "Stone lantern",
+  "provenance": {
+    "game": "shinobi-rx",
+    "generator": "meshy",
+    "jobId": "preview / refine 01a295b0-0472-7526-96a3-d25cf3adfeca / 01a295b1-2031-7762-b69e-c7edfc575b21",
+    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt.",
+    "plan": "pro",
+    "prompt": "Japanese granite stone lantern (toro) with square base, pillar, fire box and curved roof cap, stylized hand-painted game prop",
+    "source": "Meshy API 2026-12-20",
+    "tool": "meshy-mcp",
+    "visibility": "private"
+  },
   "tags": [
     "game:shinobi-rx",
     "prop",
     "period:feudal-japan"
   ],
-  "format": "glb",
-  "provenance": {
-    "game": "shinobi-rx",
-    "source": "Meshy API 2026-12-20",
-    "generator": "meshy",
-    "tool": "meshy-mcp",
-    "plan": "unknown",
-    "visibility": "private",
-    "jobId": "preview / refine 01a295b0-0472-7526-96a3-d25cf3adfeca / 01a295b1-2031-7762-b69e-c7edfc575b21",
-    "prompt": "Japanese granite stone lantern (toro) with square base, pillar, fire box and curved roof cap, stylized hand-painted game prop",
-    "note": "text-to-3d meshy-t2 smart topology preview + refine with a texture prompt."
-  },
-  "licenseInfo": {
-    "spdx": "NOASSERTION",
-    "status": "unknown",
-    "evidence": [
-      "Generated with Meshy 2026-12-20; account plan not recorded. Owner must confirm plan and license before any public release."
-    ]
-  },
-  "files": [
-    {
-      "path": "stone_lantern.glb",
-      "sha256": "5165b438f71dc0711a6ec7c4b5e24e887b7b6ce0dd2e1d91f4e0a16079b9f0d5",
-      "bytes": 2672036
-    }
-  ],
-  "hash": "3a4204c0f04dc1c0901d474e5b330a50a84780d9b8a30f6486d15b8b6bca612d",
-  "contentId": "3a4204c0f04dc1c0901d474e5b330a50a84780d9b8a30f6486d15b8b6bca612d"
+  "type": "model",
+  "version": "1.0.0"
 }
