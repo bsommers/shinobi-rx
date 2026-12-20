@@ -71,3 +71,11 @@ func test_consume_fixture_dir() -> void:
 func test_missing_dir_is_empty() -> void:
 	var r: Dictionary = UnlockReader.consume_dir(_fixtures_dir().path_join("no-such-dir"))
 	check(r.applied.is_empty() and r.skipped.is_empty(), "empty")
+
+
+func test_pick_unlock_dir_precedence() -> void:
+	var fake_root: String = _fixtures_dir().path_join("no-such-root")
+	check(UnlockReader.pick_unlock_dir(fake_root, PackedStringArray(["--unlocks-dir=/cli/eq"]), "/env/dir") == "/cli/eq", "--unlocks-dir= wins")
+	check(UnlockReader.pick_unlock_dir(fake_root, PackedStringArray(["--unlocks-dir", "/cli/arg"]), "/env/dir") == "/cli/arg", "--unlocks-dir arg wins")
+	check(UnlockReader.pick_unlock_dir(fake_root, PackedStringArray([]), "/env/dir") == "/env/dir", "env wins when no CLI flag")
+	check(UnlockReader.pick_unlock_dir(fake_root, PackedStringArray([]), "") == "", "empty when nothing present")

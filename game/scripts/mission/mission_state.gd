@@ -6,6 +6,8 @@ const CraftStation: GDScript = preload("res://scripts/hub/craft_station.gd")
 
 var phase: String = "playing"
 var inventory: Dictionary = {"spirit-water": 1}
+var unlocks: Dictionary = {}
+var bonus_slots: int = 0
 var lotus_goal: int = 3
 var last_message: String = ""
 var _recipe: Dictionary
@@ -14,6 +16,43 @@ var _recipe: Dictionary
 func _init(recipe: Dictionary, goal: int = 3) -> void:
 	_recipe = recipe
 	lotus_goal = goal
+
+
+func apply_unlock_state(unlock_state: Dictionary) -> void:
+	var raw_unlocks: Variant = unlock_state.get("unlocks")
+	if typeof(raw_unlocks) == TYPE_DICTIONARY:
+		var u: Dictionary = raw_unlocks
+		for k: String in u.keys():
+			unlocks[k] = u[k]
+	bonus_slots += int(unlock_state.get("slots", 0))
+	var raw_inv: Variant = unlock_state.get("inventory")
+	if typeof(raw_inv) == TYPE_DICTIONARY:
+		var inv: Dictionary = raw_inv
+		for item_id: String in inv.keys():
+			var amt: int = int(inv[item_id])
+			if amt > 0:
+				inventory[item_id] = count(item_id) + amt
+
+
+func unlock_summary() -> String:
+	if unlocks.is_empty() and bonus_slots <= 0:
+		return ""
+	var parts: PackedStringArray = []
+	if not unlocks.is_empty():
+		var keys: Array = unlocks.keys()
+		keys.sort()
+		var shown: PackedStringArray = []
+		var limit: int = mini(keys.size(), 2)
+		for i in range(limit):
+			shown.append(str(keys[i]))
+		var key_text: String = ", ".join(shown)
+		if keys.size() > 2:
+			key_text += " +%d more" % (keys.size() - 2)
+		parts.append("Pallet Unlocks (%d): %s" % [keys.size(), key_text])
+	if bonus_slots > 0:
+		var suffix: String = "s" if bonus_slots != 1 else ""
+		parts.append("+%d slot%s" % [bonus_slots, suffix])
+	return " · ".join(parts)
 
 
 func count(item_id: String) -> int:

@@ -3,12 +3,14 @@ extends Node3D
 ## pickups, alembic and guards from level spawns, and drives MissionState + HUD from gameplay events.
 
 const SafePathsScript: GDScript = preload("res://scripts/core/safe_paths.gd")
+const UnlockReader: GDScript = preload("res://scripts/core/unlock_reader.gd")
 const MissionState: GDScript = preload("res://scripts/mission/mission_state.gd")
 const Guard: GDScript = preload("res://scripts/mission/guard.gd")
 const Pickup: GDScript = preload("res://scripts/mission/pickup.gd")
 const Hud: GDScript = preload("res://scripts/mission/hud.gd")
 const LEVEL_ID := "sagano-bamboo"
 const RECIPE_PATH := "res://data/recipes/scout-tonic.json"
+const TITLE_SCENE := "res://scenes/title.tscn"
 const FALL_Y := -10.0
 
 var state: RefCounted
@@ -18,12 +20,16 @@ var hud: CanvasLayer
 var guards: Array[Node3D] = []
 var pickups: Array[Area3D] = []
 var alembic: Area3D
+var paused: bool = false
+var unlock_dir_override: Variant = null
+var unlock_report: Dictionary = {}
 
 
 static func ensure_actions() -> void:
 	var defs: Dictionary = {
 		"interact": [_key(KEY_E), _btn(JOY_BUTTON_X)],
 		"restart": [_key(KEY_R), _btn(JOY_BUTTON_START)],
+		"pause": [_key(KEY_ESCAPE), _btn(JOY_BUTTON_BACK)],
 		"confirm": [_key(KEY_ENTER), _key(KEY_KP_ENTER), _key(KEY_SPACE), _btn(JOY_BUTTON_A)],
 	}
 	for action: String in defs:
@@ -65,6 +71,12 @@ func _ready() -> void:
 	_dress_level(level)
 	var lotus_spawns: Array = level.spawns_of("pickup").filter(func(m: Node3D) -> bool: return m.get_meta("item", "") == "night-lotus")
 	state = MissionState.new(recipe, lotus_spawns.size())
+	var udir: String = str(unlock_dir_override) if unlock_dir_override != null else UnlockReader.default_unlock_dir()
+	if not udir.is_empty():
+		unlock_report = UnlockReader.consume_dir(udir)
+		state.apply_unlock_state(unlock_report.state)
+	else:
+		unlock_report = {"applied": PackedStringArray(), "skipped": [], "state": UnlockReader.empty_state()}
 	_spawn_player(level)
 	for m: Node3D in level.spawns_of("pickup") + level.spawns_of("station"):
 		var p: Area3D = Pickup.from_spawn(m)
@@ -85,6 +97,11 @@ func _ready() -> void:
 	level.trigger_entered.connect(_on_trigger)
 	hud = Hud.new()
 	add_child(hud)
+	hud.pause_toggle_requested.connect(toggle_pause)
+	hud.resume_requested.connect(func() -> void: set_paused(false))
+	hud.restart_requested.connect(restart_mission)
+	hud.title_requested.connect(return_to_title)
+	hud.quit_requested.connect(quit_game)
 	_refresh()
 	hud.flash("Sneak in. Gather the Night-Lotus. Don't get seen.")
 	print("SAGANO_READY pickups=%d guards=%d goal=%d" % [pickups.size(), guards.size(), state.lotus_goal])
@@ -173,7 +190,55 @@ func _on_spotted(_g: Node3D) -> void:
 	_end("SPOTTED", "A guard saw you · press R to retry")
 
 
+func toggle_pause() -> void:
+	if state == null or state.phase != "playing":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
+	set_paused(not paused)
+
+
+func set_paused(flag: bool) -> void:
+	if flag and (state == null or state.phase != "playing"):
+		return
+	paused = flag
+	if is_inside_tree():
+		get_tree().paused = flag
+	if hud != null:
+		hud.set_paused(flag)
+	if flag:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif DisplayServer.get_name() != "headless" and rig != null and rig.capture_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func restart_mission() -> void:
+	set_paused(false)
+	if is_inside_tree() and get_tree().current_scene == self:
+		get_tree().reload_current_scene()
+
+
+func return_to_title() -> void:
+	set_paused(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if is_inside_tree() and get_tree().current_scene == self:
+		get_tree().change_scene_to_file(TITLE_SCENE)
+
+
+func quit_game() -> void:
+	set_paused(false)
+	if is_inside_tree() and get_tree().current_scene == self:
+		get_tree().quit()
+
+
+func _exit_tree() -> void:
+	if paused and is_inside_tree():
+		get_tree().paused = false
+	paused = false
+
+
 func _end(title: String, sub: String) -> void:
+	if paused:
+		set_paused(false)
 	for g: Node3D in guards:
 		g.active = false
 	player.input_override = Vector2.ZERO
@@ -205,7 +270,7 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("interact") and not paused:
 		interact()
-	elif event.is_action_pressed("restart") and is_inside_tree() and get_tree().current_scene == self:
-		get_tree().reload_current_scene()
+	elif event.is_action_pressed("restart"):
+		restart_mission()

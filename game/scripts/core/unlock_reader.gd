@@ -3,10 +3,39 @@ extends RefCounted
 ## State: {inventory: {itemId: count}, unlocks: {key: record}, slots: int}. Grants happen once per key.
 
 const CrossProgression: GDScript = preload("res://scripts/core/cross_progression.gd")
+const AssetGateScript: GDScript = preload("res://scripts/bootstrap/asset_gate.gd")
 
 const MAX_UNLOCK_FILES := 256
 const MAX_UNLOCK_BYTES := 16384
 const MAX_GRANT := 99
+
+
+static func pick_unlock_dir(project_root: String, cmdline_args: PackedStringArray, env_dir: String) -> String:
+	var n: int = cmdline_args.size()
+	for i in range(n):
+		var a: String = cmdline_args[i]
+		if a.begins_with("--unlocks-dir="):
+			var v: String = a.substr(14).strip_edges()
+			if not v.is_empty():
+				return v
+		elif a == "--unlocks-dir" and i + 1 < n:
+			var v2: String = cmdline_args[i + 1].strip_edges()
+			if not v2.is_empty():
+				return v2
+	var env_clean: String = env_dir.strip_edges()
+	if not env_clean.is_empty():
+		return env_clean
+	var local_dir: String = project_root.path_join("unlocks")
+	if DirAccess.dir_exists_absolute(local_dir):
+		return local_dir
+	var sibling_dir: String = project_root.get_base_dir().path_join("pallet-runner/out/unlocks")
+	if DirAccess.dir_exists_absolute(sibling_dir):
+		return sibling_dir
+	return ""
+
+
+static func default_unlock_dir() -> String:
+	return pick_unlock_dir(AssetGateScript.project_root(), OS.get_cmdline_user_args(), OS.get_environment("SHINOBI_UNLOCKS_DIR"))
 
 
 static func empty_state() -> Dictionary:

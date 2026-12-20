@@ -10,9 +10,10 @@ tar -xzf "$TB" -C "$T"
 BIN="$(find "$T" -maxdepth 2 -name '*.x86_64' | head -1)"
 [ -n "$BIN" ] || { echo "no .x86_64 in $TB" >&2; exit 1; }
 cd "$(dirname "$BIN")"
+mkdir -p "$T/xdg"
 set +e
-timeout 120 "$BIN" --headless --quit-after 600 > "$T/run.log" 2>&1; RC=$?
-timeout 120 "$BIN" --headless --quit-after 600 -- --autostart > "$T/mission.log" 2>&1; RC2=$?
+timeout 120 env XDG_DATA_HOME="$T/xdg" XDG_CONFIG_HOME="$T/xdg" "$BIN" --headless --quit-after 600 > "$T/run.log" 2>&1; RC=$?
+timeout 120 env XDG_DATA_HOME="$T/xdg" XDG_CONFIG_HOME="$T/xdg" "$BIN" --headless --quit-after 600 -- --autostart > "$T/mission.log" 2>&1; RC2=$?
 set -e
 ERRS="$(cat "$T/run.log" "$T/mission.log" | grep -ciE 'SCRIPT ERROR|Parse Error|Failed loading|Cannot open|ERROR:' || true)"
 READY="$(grep -c '^SAGANO_READY pickups=4 guards=2 goal=3' "$T/mission.log" || true)"

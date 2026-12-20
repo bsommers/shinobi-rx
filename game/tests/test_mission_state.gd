@@ -81,3 +81,23 @@ func test_catch_and_fall() -> void:
 	s.fall()
 	check(s.phase == "fell", "fell")
 	check(not s.deliver().ok, "no deliver after fail")
+
+
+func test_apply_unlock_state_and_summary() -> void:
+	var s: RefCounted = _ms()
+	check(s.unlock_summary() == "", "empty unlock summary by default")
+	s.apply_unlock_state({
+		"unlocks": {
+			"z.skin": {"sourceGame": "pallet-runner", "key": "z.skin", "kind": "cosmetic"},
+			"a.skin": {"sourceGame": "pallet-runner", "key": "a.skin", "kind": "cosmetic"},
+			"m.skin": {"sourceGame": "pallet-runner", "key": "m.skin", "kind": "cosmetic"},
+		},
+		"inventory": {"scout-tonic": 2},
+		"slots": 1,
+	})
+	check(s.count("spirit-water") == 1, "spirit-water preserved")
+	check(s.count("scout-tonic") == 2, "potion grant added")
+	check(s.bonus_slots == 1, "bonus slot added")
+	var summary: String = s.unlock_summary()
+	check("Pallet Unlocks (3): a.skin, m.skin +1 more" in summary, "sorted summary: %s" % summary)
+	check("+1 slot" in summary, "slot suffix in summary: %s" % summary)

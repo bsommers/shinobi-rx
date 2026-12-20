@@ -2,15 +2,19 @@ extends Control
 ## Title screen (run/main_scene): AssetGate (TC-06) first, then Play starts the Sagano mission.
 
 const AssetGateScript: GDScript = preload("res://scripts/bootstrap/asset_gate.gd")
+const UnlockReader: GDScript = preload("res://scripts/core/unlock_reader.gd")
 const SaganoScene: GDScript = preload("res://scripts/mission/sagano_scene.gd")
 const MISSION_SCENE := "res://scenes/sagano.tscn"
 
 var play_button: Button
+var unlocks_label: Label
+var unlock_dir_override: Variant = null
 
 
 func _ready() -> void:
 	if not AssetGateScript.assert_or_quit(get_tree()):
 		return
+	get_tree().paused = false
 	SaganoScene.ensure_actions()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -49,7 +53,27 @@ func _ready() -> void:
 	quit.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	quit.pressed.connect(func() -> void: get_tree().quit())
 	box.add_child(quit)
-	box.add_child(_label("WASD move · Mouse look · Space jump · Shift sprint · E interact · R restart", 14, Color(0.7, 0.7, 0.75)))
+	var udir: String = str(unlock_dir_override) if unlock_dir_override != null else UnlockReader.default_unlock_dir()
+	var applied: PackedStringArray = PackedStringArray()
+	if not udir.is_empty():
+		var rep: Dictionary = UnlockReader.consume_dir(udir)
+		applied = rep.applied
+	unlocks_label = _label("", 14, Color(0.65, 0.92, 1.0))
+	if not applied.is_empty():
+		var keys: Array = Array(applied)
+		keys.sort()
+		var shown: PackedStringArray = []
+		for i in range(mini(keys.size(), 2)):
+			shown.append(str(keys[i]))
+		var key_text: String = ", ".join(shown)
+		if keys.size() > 2:
+			key_text += " +%d more" % (keys.size() - 2)
+		unlocks_label.text = "Pallet Runner unlocks active (%d): %s" % [keys.size(), key_text]
+		unlocks_label.visible = true
+	else:
+		unlocks_label.visible = false
+	box.add_child(unlocks_label)
+	box.add_child(_label("WASD move · Mouse look · Space jump · Shift sprint · E interact · R restart · Esc pause", 14, Color(0.7, 0.7, 0.75)))
 	play_button.grab_focus.call_deferred()
 	if "--autostart" in OS.get_cmdline_user_args():
 		start.call_deferred()

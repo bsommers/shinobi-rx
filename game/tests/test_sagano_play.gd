@@ -58,6 +58,7 @@ func test_full_loop_wins() -> void:
 	await _go(s, Vector3(0, 0.1, -14))
 	check(s.state.phase == "won", "won: %s" % s.state.phase)
 	check(s.hud.banner.visible and "COMPLETE" in s.hud.banner_title.text, "win banner")
+	check(s.hud.banner_restart_button.visible and s.hud.banner_title_button.visible, "banner buttons visible")
 	await _done(s)
 
 
@@ -119,3 +120,39 @@ func test_falling_fails() -> void:
 	await tree.process_frame
 	check(s.state.phase == "fell", "fell: %s" % s.state.phase)
 	await _done(s)
+
+
+func test_pause_and_resume_freezes_guard() -> void:
+	var s: Node3D = _scene()
+	await _frames(3)
+	var g: Node3D = _lone_guard(s)
+	await _go(s, Vector3(-3, 0.1, 1))
+	var alert_before: float = g.alert
+	s.set_paused(true)
+	check(s.paused and tree.paused, "paused state set")
+	check(s.hud.pause_panel.visible, "pause panel visible")
+	await _frames(30)
+	check(g.alert == alert_before, "guard frozen while paused: %s -> %s" % [alert_before, g.alert])
+	s.set_paused(false)
+	check(not s.paused and not tree.paused, "resumed")
+	check(not s.hud.pause_panel.visible, "pause panel hidden")
+	s.set_paused(true)
+	await _done(s)
+	check(not tree.paused, "exit_tree clears leaked pause")
+
+
+func test_unlock_hud_display_and_empty() -> void:
+	var fixtures: String = ProjectSettings.globalize_path("res://").get_base_dir().get_base_dir().path_join("test/fixtures/unlocks")
+	var s: Node3D = (load("res://scenes/sagano.tscn") as PackedScene).instantiate()
+	s.unlock_dir_override = fixtures
+	tree.root.add_child(s)
+	await _frames(4)
+	check(s.hud.unlocks_label.visible, "unlocks label visible with fixture")
+	check("high-bay-bulk-aisle.cleared.neo" in s.hud.unlocks_label.text, "fixture key shown: %s" % s.hud.unlocks_label.text)
+	await _done(s)
+	var s2: Node3D = (load("res://scenes/sagano.tscn") as PackedScene).instantiate()
+	s2.unlock_dir_override = ""
+	tree.root.add_child(s2)
+	await _frames(4)
+	check(not s2.hud.unlocks_label.visible, "unlocks label hidden when empty")
+	await _done(s2)

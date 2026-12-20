@@ -27,7 +27,18 @@ From source: `tools/package_linux.sh` builds the tarball into `dist/`; or run in
 | Jump / sprint / dodge | Space / Shift / Ctrl or C | A / L3 / B |
 | Interact (alembic) | E | X |
 | Restart mission | R | Start |
-| Free the mouse | Esc | — |
+| Pause / menu | Esc | Back |
+
+## Cross-progression (Pallet Runner unlocks)
+
+On launch, the title screen and Sagano mission check for Pallet Runner unlock drop files (`<key>.json`) in this order:
+
+1. `--unlocks-dir=<path>` or `--unlocks-dir <path>` after `--` (e.g. `./run.sh -- --unlocks-dir=/path/to/unlocks`)
+2. `SHINOBI_UNLOCKS_DIR` environment variable
+3. `unlocks/` next to the game binary / repo root
+4. Sibling checkout `../pallet-runner/out/unlocks`
+
+Valid unlocks appear on the title screen and in the top-right corner of the mission HUD; potion grants add to the starting pack and slot unlocks increment bonus slots.
 
 ## The mission
 
