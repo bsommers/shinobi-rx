@@ -12,6 +12,7 @@ const Pickup: GDScript = preload("res://scripts/mission/pickup.gd")
 const Hud: GDScript = preload("res://scripts/mission/hud.gd")
 const PropFit: GDScript = preload("res://scripts/props/prop_fit.gd")
 const LookApply: GDScript = preload("res://scripts/look/look_apply.gd")
+const CameraZoom: GDScript = preload("res://scripts/mission/camera_zoom.gd")
 const LOOK_DIR := "res://data/look/"
 const DEFAULT_MISSION := "sagano"
 ## Playable missions in title-screen order; each has data/missions/<id>.json.
@@ -42,6 +43,9 @@ var props: Dictionary = {}
 ## The level's look/v1 lighting (empty when the level has no look file) and the lantern lights it added.
 var look: Dictionary = {}
 var lamps: Array[OmniLight3D] = []
+## Camera follow distance the player picked (mouse wheel, -/= keys, D-pad); `zoom_m` eases toward it.
+var zoom_target_m: float = CameraZoom.DEFAULT_M
+var zoom_m: float = CameraZoom.DEFAULT_M
 
 
 static func ensure_actions() -> void:
@@ -50,6 +54,8 @@ static func ensure_actions() -> void:
 		"restart": [_key(KEY_R), _btn(JOY_BUTTON_START)],
 		"pause": [_key(KEY_ESCAPE), _btn(JOY_BUTTON_BACK)],
 		"confirm": [_key(KEY_ENTER), _key(KEY_KP_ENTER), _key(KEY_SPACE), _btn(JOY_BUTTON_A)],
+		"zoom_in": [_wheel(MOUSE_BUTTON_WHEEL_UP), _key(KEY_EQUAL), _key(KEY_KP_ADD), _btn(JOY_BUTTON_DPAD_UP)],
+		"zoom_out": [_wheel(MOUSE_BUTTON_WHEEL_DOWN), _key(KEY_MINUS), _key(KEY_KP_SUBTRACT), _btn(JOY_BUTTON_DPAD_DOWN)],
 	}
 	for action: String in defs:
 		if InputMap.has_action(action):
@@ -57,6 +63,12 @@ static func ensure_actions() -> void:
 		InputMap.add_action(action, 0.2)
 		for ev: InputEvent in defs[action]:
 			InputMap.action_add_event(action, ev)
+
+
+static func _wheel(b: MouseButton) -> InputEventMouseButton:
+	var e := InputEventMouseButton.new()
+	e.button_index = b
+	return e
 
 
 static func _key(code: Key) -> InputEventKey:
@@ -409,9 +421,10 @@ func _refresh() -> void:
 		hud.prompt.text = ""
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if state == null:
 		return
+	_apply_zoom(delta)
 	if player_model != null and not paused:
 		player_model.drive(player.output)
 	if state.phase == "playing" and player.global_position.y < FALL_Y:
@@ -420,8 +433,26 @@ func _process(_delta: float) -> void:
 	_refresh()
 
 
+## Steps the camera zoom by `notches` (positive = farther). Ignored while paused.
+func zoom(notches: int) -> void:
+	if paused:
+		return
+	zoom_target_m = CameraZoom.step(zoom_target_m, notches)
+
+
+func _apply_zoom(delta: float) -> void:
+	if rig == null or rig.core == null:
+		return
+	zoom_m = CameraZoom.ease_to(zoom_m, zoom_target_m, delta)
+	rig.core.cfg.follow.distance = zoom_m
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and not paused:
+	if event.is_action_pressed("zoom_in"):
+		zoom(-1)
+	elif event.is_action_pressed("zoom_out"):
+		zoom(1)
+	elif event.is_action_pressed("interact") and not paused:
 		interact()
 	elif event.is_action_pressed("restart"):
 		restart_mission()

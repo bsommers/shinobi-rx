@@ -168,6 +168,32 @@ func test_pause_and_resume_freezes_guard() -> void:
 	check(not tree.paused, "exit_tree clears leaked pause")
 
 
+func test_camera_zoom() -> void:
+	var CZ: GDScript = load("res://scripts/mission/camera_zoom.gd")
+	check(is_equal_approx(CZ.step(4.5, 1), 4.5 * CZ.RATIO), "one notch out")
+	check(CZ.step(4.5, 50) == CZ.MAX_M and CZ.step(4.5, -50) == CZ.MIN_M, "clamped to [MIN_M, MAX_M]")
+	check(CZ.ease_to(4.5, 9.0, 0.0) == 9.0, "dt 0 snaps")
+	var e: float = CZ.ease_to(4.5, 9.0, 1.0 / 60.0)
+	check(e > 4.5 and e < 9.0, "eases part way: %s" % e)
+	var s: Node3D = _scene("castle")
+	await _frames(3)
+	check(is_equal_approx(s.rig.core.cfg.follow.distance, CZ.DEFAULT_M), "default distance")
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	wheel.pressed = true
+	for i in 3:
+		s._unhandled_input(wheel)
+	check(is_equal_approx(s.zoom_target_m, CZ.step(CZ.DEFAULT_M, 3)), "wheel down zooms out: %s" % s.zoom_target_m)
+	for i in 60:
+		await tree.process_frame
+	check(absf(s.rig.core.cfg.follow.distance - s.zoom_target_m) < 0.05, "rig distance reaches target: %s" % s.rig.core.cfg.follow.distance)
+	s.set_paused(true)
+	s.zoom(-5)
+	check(is_equal_approx(s.zoom_target_m, CZ.step(CZ.DEFAULT_M, 3)), "zoom ignored while paused")
+	s.set_paused(false)
+	await _done(s)
+
+
 func test_unlock_hud_display_and_empty() -> void:
 	var fixtures: String = ProjectSettings.globalize_path("res://").get_base_dir().get_base_dir().path_join("test/fixtures/unlocks")
 	var s: Node3D = (load("res://scenes/mission.tscn") as PackedScene).instantiate()
@@ -248,6 +274,26 @@ func test_castle_full_loop_wins() -> void:
 	await _done(s)
 
 
+func test_castle_guard_sight_tuning() -> void:
+	var GV: GDScript = load("res://scripts/mission/guard_vision.gd")
+	var s: Node3D = _scene("castle")
+	await _frames(3)
+	for g: Node3D in s.guards:
+		check(g.range_m == 7.0 and g.fov_deg == 60.0 and g.fill_s == 1.2, "%s uses castle sight: %s m %s deg %s s" % [g.name, g.range_m, g.fov_deg, g.fill_s])
+	var yard: Node3D = s.guards.filter(func(g: Node3D) -> bool: return g.name == "guard-yard")[0]
+	# The garden orchid must be out of the yard guard's cone at every point of its patrol, facing either way.
+	var orchid := Vector3(0, 0.5 + 1.2, 8)
+	for i in 15:
+		var x: float = -7.0 + i
+		for fwd: Vector3 in [Vector3(1, 0, 0), Vector3(-1, 0, 0)]:
+			check(not GV.in_cone(Vector3(x, 1.6, 2), fwd, orchid, yard.range_m, yard.fov_deg), "orchid hidden from yard guard at x=%s facing %s" % [x, fwd.x])
+	await _done(s)
+	var sg: Node3D = _scene()
+	await _frames(3)
+	check(sg.guards.all(func(g: Node3D) -> bool: return g.range_m == 9.0 and g.fov_deg == 80.0 and g.fill_s == 0.8), "Sagano guards keep the defaults")
+	await _done(sg)
+
+
 func test_castle_keep_blocks_sight() -> void:
 	var s: Node3D = _scene("castle")
 	await _frames(3)
@@ -257,6 +303,7 @@ func test_castle_keep_blocks_sight() -> void:
 	g.active = true
 	g.global_position = Vector3(0, 0, -10)
 	g.rotation.y = PI  # faces +Z, toward the keep
+	g.range_m = 9.0  # long enough to reach the player, so only the keep can hide them
 	await _go(s, Vector3(0, 0.1, -2.4))  # 7.6 m away, inside range, keep in between
 	await _frames(90)
 	check(not g.sees_target and s.state.phase == "playing", "keep hides the player: alert=%s" % g.alert)

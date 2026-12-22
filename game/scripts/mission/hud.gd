@@ -45,7 +45,7 @@ func _ready() -> void:
 	unlocks_label.modulate = Color(0.65, 0.92, 1.0)
 	unlocks_label.visible = false
 	var help := _label(root, Vector2(24, 0), 15)
-	help.text = "WASD move · Mouse look (click to capture) · Space jump · Shift sprint · E interact · R restart · Esc pause"
+	help.text = "WASD move · Mouse look (click to capture) · Space jump · Shift sprint · Wheel or -/= zoom · E interact · R restart · Esc pause"
 	help.anchor_top = 1.0
 	help.anchor_bottom = 1.0
 	help.offset_top = -36

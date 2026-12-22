@@ -4,7 +4,11 @@ All notable changes to Mam's Club: Shinobi Rx are documented here. The format fo
 
 ## [Unreleased]
 
+### Changed
+- Castle courtyard is easier after play-testing ("almost no place to move without getting caught"). Guards see 7 m in a 60° fan (was 9 m, 80°) and need 1.2 s of sight to raise the alarm (was 0.8 s). The yard guard patrols 2 m farther north (z 2, x −7 to 7), so the garden orchid is outside its fan from every point of the patrol. Lantern lights glow less in the fog (volumetric energy 0.6, was 2.0), so they no longer look like searchlights. Guard spawns can set `sightRange`, `sightFov` and `alertFill`; Sagano keeps the defaults.
+
 ### Added
+- Camera zoom: mouse wheel, `=`/`-` (or keypad +/-) and D-pad up/down move the follow camera between 2 m and 16 m (default 4.5 m), eased over about a tenth of a second. Zoom out for a tactical view of the guards' sight cones. Rules in `scripts/mission/camera_zoom.gd`; `mission_scene.gd` writes the distance into the factory-shared camera rig without editing it.
 - Neo is a real rigged 3D model instead of a capsule: generated with Meshy from `assets/library/shinobi.neo.reference/reference.png` (smart topology, 12k vertices, 2K texture), auto-rigged, with idle, walk and run clips (library asset `model.shinobi-neo`). `scripts/characters/character_model.gd` merges the clips and picks one from the locomotion state (sprint plays run faster).
 - Guards are armored samurai instead of red capsules: a Meshy model from `assets/library/look.shogun-samurai-armor/preview.png` (smart topology, 2K texture), auto-rigged, with idle and walk clips (library asset `model.samurai-guard`, `scenes/characters/samurai.tscn`). A patrolling guard plays walk (scaled to its speed) and a stopped or frozen guard plays idle; the sight cone is unchanged. If the model is missing, `guard.gd` falls back to the capsule.
 - Level props are Meshy models instead of coloured boxes: bamboo clumps, stone lanterns, storehouses and the keep (library assets `model.prop-*`). `scripts/props/prop_fit.gd` stretches each model to its greybox piece and hides the box; collision is still the box, so cover and sight lines are unchanged. Night-Lotus and Moon-Orchid pickups and the alembic are models too, and the flower pickups keep a soft glow light. Missing models fall back to the greybox.

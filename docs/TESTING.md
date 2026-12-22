@@ -26,6 +26,7 @@ From source: `tools/package_linux.sh` builds the tarball into `dist/`; or run in
 | Move | WASD / arrows | Left stick |
 | Look | Mouse (click the window to capture it) | Right stick |
 | Jump / sprint / dodge | Space / Shift / Ctrl or C | A / L3 / B |
+| Zoom camera in / out | Mouse wheel, or = / - | D-pad up / down |
 | Interact (alembic) | E | X |
 | Restart mission | R | Start |
 | Pause / menu | Esc | Back |
@@ -62,7 +63,7 @@ A night raid on a walled castle courtyard: more guards and longer sight lines th
    storehouse, one in the south-east corner, one behind the keep to the north-west.
 4. Reach the **extraction point** in the north-east corner.
 
-Three guards patrol: one crosses the yard in front of the garden, one walks behind the keep, one walks the
+Three guards patrol: one crosses the yard between the stone lanterns and the garden, one walks behind the keep, one walks the
 east side. The keep, the storehouses and the stone lanterns block line of sight.
 
 To jump straight in from a terminal: `./run.sh -- --autostart --mission=castle`.

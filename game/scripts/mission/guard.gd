@@ -32,6 +32,10 @@ static func from_spawn(m: Node3D) -> Node3D:
 	for p: Array in m.get_meta("route", []):
 		g.route.append(Vector3(float(p[0]), 0.0, float(p[1])))
 	g.speed = float(m.get_meta("speed", 2.0))
+	# Optional per-guard sight tuning from the level spawn (defaults above when absent).
+	g.range_m = float(m.get_meta("sightRange", g.range_m))
+	g.fov_deg = float(m.get_meta("sightFov", g.fov_deg))
+	g.fill_s = float(m.get_meta("alertFill", g.fill_s))
 	g.position = g.route[0] if not g.route.is_empty() else m.position
 	return g
 

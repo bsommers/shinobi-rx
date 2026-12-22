@@ -313,20 +313,23 @@
       "kind": "guard",
       "route": [
         [
-          -8,
-          4
+          -7,
+          2
         ],
         [
-          8,
-          4
+          7,
+          2
         ]
       ],
       "speed": 2.0,
       "pos": [
-        -8,
+        -7,
         0,
-        4
-      ]
+        2
+      ],
+      "sightRange": 7.0,
+      "sightFov": 60.0,
+      "alertFill": 1.2
     },
     {
       "id": "guard-keep",
@@ -346,7 +349,10 @@
         8,
         0,
         -12
-      ]
+      ],
+      "sightRange": 7.0,
+      "sightFov": 60.0,
+      "alertFill": 1.2
     },
     {
       "id": "guard-east",
@@ -366,7 +372,10 @@
         15.5,
         0,
         -12
-      ]
+      ],
+      "sightRange": 7.0,
+      "sightFov": 60.0,
+      "alertFill": 1.2
     }
   ],
   "triggers": [

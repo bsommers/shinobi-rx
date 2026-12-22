@@ -36,5 +36,5 @@
   "tonemap": { "mode": "agx", "exposure": 1.0, "white": 6.0 },
   "ssao": { "enabled": true, "radius": 1.2, "intensity": 1.6, "power": 1.5 },
   "moon": { "color": "#9DB4D8", "energy": 0.6 },
-  "lamp": { "color": "#D5A951", "energy": 2.6, "range": 7.0, "volumetric_fog_energy": 2.0, "y_offset": 0.5 }
+  "lamp": { "color": "#D5A951", "energy": 2.6, "range": 7.0, "volumetric_fog_energy": 0.6, "y_offset": 0.5 }
 }
